@@ -30,7 +30,7 @@ Read which RACHE you are facing before you read where the key is. Her mood shows
    - Key: one stage of her heart's lock opens
    - Empty: a miss. She teases you
    - Trap: you lose one heart
-4. Open all 3 stages of the lock to clear the game, and RACHE shares one of her true feelings (8 patterns)
+4. Open all 3 stages of the lock to clear the game; a dedicated ending screen shows one of her true feelings (8 patterns)
 5. Lose all your hearts and it ends with "See you tomorrow"
 
 Finding the key with at most one action restores one heart. Sometimes trusting your gut beats probing forever.
