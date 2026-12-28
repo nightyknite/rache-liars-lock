@@ -1,6 +1,6 @@
 # RACHE: LIAR'S LOCK
 
-A face-to-face psychological browser game against RACHE, a dark-punk girl with a subculture streak. She hides a golden key in her right hand, her left hand, or her hair. Each time you find it, one stage of the lock on her heart opens, and the girl who had you wrapped around her finger slowly loses her composure and starts to open up.
+A face-to-face psychological browser game against RACHE, a dark-punk girl. She hides a golden key in her right hand, her left hand, or her hair. Each time you find it, one stage of the lock on her heart opens, and the girl who had you wrapped around her finger slowly loses her composure and starts to open up.
 
 **[Play in your browser](https://nightyknite.github.io/rache-liars-lock/)** (PC and mobile, no install needed — Japanese / English toggle in game)
 
