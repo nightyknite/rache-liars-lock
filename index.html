@@ -415,7 +415,13 @@
     display:grid; grid-template-columns:1fr 1fr; gap:12px;
     margin:12px auto 0; max-width:760px;
   }
-  @media (min-width:700px){ .actions{ grid-template-columns:repeat(4,1fr); } }
+  @media (min-width:700px){
+    .actions{ grid-template-columns:repeat(4,1fr); }
+    .actions.callout-unlocked{ grid-template-columns:repeat(5,1fr); }
+  }
+  @media (max-width:699px){
+    .actions.callout-unlocked #calloutBtn{ grid-column:1 / -1; min-height:76px; }
+  }
   .act-btn{
     cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
     font-size:1.02rem; letter-spacing:.03em; color:#fff;
@@ -429,6 +435,8 @@
   #askBtn{ background:linear-gradient(180deg,#5a8fe8,#3455b8); }
   #provokeBtn{ background:linear-gradient(180deg,#e88a3d,#b85a1f); }
   #waitBtn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  #calloutBtn{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+  #calloutBtn small{ opacity:.88; }
   #openBtn{ max-width:760px; margin-left:auto; margin-right:auto; }
   #openBtn:disabled{ opacity:.4; cursor:default; transform:none; box-shadow:0 6px 0 #000; }
 
@@ -463,6 +471,18 @@
   }
   .clue-list li.new{ background:rgba(242,179,61,.45); border-radius:6px; animation:clueNew .5s ease; }
   .clue-interp{ display:block; color:#8a4b12; font-size:.86rem; font-weight:700; line-height:1.55; }
+  .clue-tag{
+    display:inline-block; margin-left:8px; padding:0 9px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.74rem; letter-spacing:.06em;
+    border:2px solid #000; border-radius:999px; background:#fff;
+  }
+  .clue-tag.exposed{ background:var(--red); color:#fff; }
+  .clue-tag.phase{ background:#e2d8f5; color:#4a3570; }
+  .mood-phase-tag{
+    display:inline-block; margin-right:8px; padding:0 10px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem;
+    border:2px solid #000; border-radius:999px; background:#e2d8f5; color:#4a3570;
+  }
   @keyframes clueNew{ from{ transform:scale(.97); } to{ transform:scale(1); } }
   .clue-empty{ color:#7a63a8; font-size:.9rem; margin:6px 0 0; }
 
@@ -771,6 +791,7 @@
       <button class="act-btn" id="askBtn" type="button"><span id="askName">質問する</span><small id="askDesc"></small></button>
       <button class="act-btn" id="provokeBtn" type="button"><span id="provokeName">挑発する</span><small id="provokeDesc"></small></button>
       <button class="act-btn" id="waitBtn" type="button"><span id="waitName">黙って待つ</span><small id="waitDesc"></small></button>
+      <button class="act-btn hidden" id="calloutBtn" type="button"><span id="calloutName">イカサマ指摘</span><small id="calloutDesc"></small></button>
     </div>
     <button class="big-btn" id="openBtn" type="button">隠し場所を選んでね</button>
 
@@ -1279,6 +1300,54 @@ var JA_DATA = {
     "あんた、素直すぎるんだよ。",
     "はい、あたしの勝ち。……悔しい？"
   ],
+  calloutUnlockLines: [
+    "……1つ開いたから、特別だよ。次からは「イカサマ指摘」が使える。あたしの嘘、1つだけ暴けるかも。……暴けたら、ね。",
+    "……ふーん、やるじゃん。次からは「イカサマ指摘」も使っていいよ。嘘を1つ暴ける。……空振りしたら笑うけど。",
+    "……認める。次からは「イカサマ指摘」が解禁。手がかりの中の嘘を、1つだけ暴いてあげる。……見つけられたら、ね。",
+    "……心が少し開いたから、教えてあげる。次からは「イカサマ指摘」が使えるよ。あたしのブラフ、暴いてみな。"
+  ],
+  stage3UnlockLines: [
+    "……あと1つ。次からは、あたしの気分が途中で変わることもあるよ。様子、見逃さないでね。",
+    "……ここまで来たんだ。次からは気まぐれが増えるよ。途中で気が変わったら、読み方も変えてね。",
+    "……最後の錠前だね。次からは、あたしの様子が途中で変わるかも。……ついてこられる？",
+    "……あと少し。次からは、あたしが途中で気が変わることもある。反応の意味、置いていかれないでね。"
+  ],
+  calloutHitLines: [
+    "……ちっ、バレた？ {clue}。あれは嘘だったよ。",
+    "……は？ なんで分かったの。{clue}、あれは嘘。……悔しい。",
+    "……くっ。認めるよ。{clue}は嘘だった。あんた、鋭いね。",
+    "……あーあ、暴かれた。{clue}、あれはブラフ。……次はもっと上手くやる。",
+    "……ちっ。{clue}、嘘だったよ。……あたしのこと、読みすぎ。",
+    "……分かった、分かった。{clue}は嘘。……認めるから、そんな顔しないで。"
+  ],
+  calloutMissLines: [
+    "ぷっ。疑いすぎだよ。……嘘なんて、なかったでしょ。",
+    "あは、空振り。あんた、あたしを疑いすぎ。",
+    "……へえ、そこまで疑うんだ。残念、嘘はなかったよ。",
+    "ふふ、ハズレ。あたし、今回は正直だったのに。",
+    "……疑いすぎ。あんたの負けだね、その1回は。",
+    "あはは、空振り。……あたしを信じられないんだ、ふーん。"
+  ],
+  moodShiftLines: {
+    careless: [
+      "……やっぱ、気が変わった。（大きな欠伸をして、拳の力が緩んだ）\nはあ……。眠くなってきた。続き、どうぞ。",
+      "……ん、ちょっと待って。（目をこすって、だらっと肘をついた）\n気が変わった。……今のあたし、緩んでるよ。",
+      "……はあ、だるい。（欠伸をかみ殺して、拳をゆるく突き出した）\n気が変わったんだよね。……読み方、変えてね。",
+      "……やっぱ無理。（目を半分閉じて、頬杖をついた）\n眠い。……でも勝負は続けるよ。"
+    ],
+    guarded: [
+      "……やっぱ、気が変わった。（肩に力が入り、拳をぎゅっと握り直した）\nここからは騙されないよ。",
+      "……ちょっと待って。（背筋を伸ばし、目つきが鋭くなった）\n気が変わった。……あたしの様子、よく見なよ。",
+      "……ふーん、あんた本気だね。（唇を結んで、身構えた）\nあたしも本気出す。読み方、変えてね。",
+      "……やっぱ甘くない。（距離を取って、まっすぐ見据えてきた）\nここからは、そう簡単には漏らさない。"
+    ],
+    clingy: [
+      "……やっぱ、気が変わった。（身を乗り出して、距離が近くなった）\nねえ、もっと付き合って。……続き、どうぞ。",
+      "……ん、ちょっと待って。（袖口を掴んで、じっと見つめてきた）\n気が変わった。……帰さないつもりだよ。",
+      "……ねえねえ。（そわそわと距離を詰めてきた）\nやっぱ、もっと構って。読み方、変えてね。",
+      "……やっぱ無理、離れたくない。（頬を寄せるくらい近づいて、小さく笑った）\n続き、付き合って。"
+    ]
+  },
   askFatigueLines: [
     "……また聞くの？ 慣れたよ。\n",
     "はいはい、質問ね。……答えるけど。\n",
@@ -1739,6 +1808,54 @@ var EN_DATA = {
     "You're way too trusting.",
     "And that's my win. ...Does it sting?"
   ],
+  calloutUnlockLines: [
+    "...One lock is open, so here's something special. From now on you can Call out a bluff. You might expose one of my lies. ...If you can.",
+    "...Huh, not bad. From now on you can Call out a bluff, too. Expose one lie. ...I'll laugh if you miss, though.",
+    "...Fine, I admit it. Calling out a bluff is unlocked. I'll expose one lie among your clues. ...If you can find it.",
+    "...My heart opened a little, so I'll tell you. From now on you can Call out a bluff. Go on, expose me."
+  ],
+  stage3UnlockLines: [
+    "...One to go. From now on, my mood might change partway through. Don't miss how I'm acting, okay?",
+    "...You made it this far. From now on I get moodier. If I change my mind partway, change how you read me.",
+    "...The last lock. From now on, how I'm acting might change partway through. ...Think you can keep up?",
+    "...Almost there. From now on, I might change my mind partway through. Don't get left behind on what my reactions mean."
+  ],
+  calloutHitLines: [
+    "...Tch, caught me? {clue} — that was a lie.",
+    "...Huh? How did you know? {clue} was a lie. ...That stings.",
+    "...Ugh. Fine, I admit it. {clue} was a lie. You're sharp.",
+    "...Ah, exposed. {clue} was a bluff. ...I'll do it better next time.",
+    "...Tch. {clue} was a lie. ...You read me too well.",
+    "...Okay, okay. {clue} was a lie. ...I admit it, so stop making that face."
+  ],
+  calloutMissLines: [
+    "Pfft. You're too suspicious. ...There was no lie, was there?",
+    "Ha, a miss. You suspect me too much.",
+    "...Huh, you doubt me that much? Too bad, there was no lie.",
+    "Heh, wrong. I was being honest this time, too.",
+    "...Too suspicious. That action goes to me.",
+    "Ahaha, a miss. ...You really can't trust me, huh."
+  ],
+  moodShiftLines: {
+    careless: [
+      "...Actually, I changed my mind. (She yawns hugely, her fists going loose)\nHaah... I'm getting sleepy. Go on, continue.",
+      "...Hm, wait a second. (She rubs her eyes and leans lazily on her elbow)\nI changed my mind. ...I'm all loose now.",
+      "...Sigh, I'm so tired. (Stifling a yawn, she holds out her fists loosely)\nI changed my mind. ...Change how you read me, okay?",
+      "...Nope, can't do it. (Half-closing her eyes, she rests her chin in her hand)\nI'm sleepy. ...But we're still playing."
+    ],
+    guarded: [
+      "...Actually, I changed my mind. (Her shoulders tense and she clenches her fists tight again)\nFrom here on, I won't be fooled.",
+      "...Wait a second. (She straightens up, her eyes going sharp)\nI changed my mind. ...Watch how I'm acting.",
+      "...Huh, you're serious. (She presses her lips together and braces herself)\nI'll get serious too. Change how you read me.",
+      "...Nope, no more going easy. (She puts some distance between you and stares straight at you)\nFrom here on, I won't give anything away so easily."
+    ],
+    clingy: [
+      "...Actually, I changed my mind. (She leans in close)\nHey, stay with me longer. ...Go on, continue.",
+      "...Hm, wait a second. (She grabs your sleeve and stares at you)\nI changed my mind. ...I'm not letting you leave.",
+      "...Hey, hey. (Fidgeting, she moves closer)\nActually, pay more attention to me. Change how you read me.",
+      "...Nope, I don't want to be apart. (She comes close enough to press her cheek near yours and smiles a little)\nStay with me for the rest."
+    ]
+  },
   askFatigueLines: [
     "...Asking again? I'm used to it.\n",
     "Yeah, yeah, a question. ...I'll answer, though.\n",
@@ -1801,6 +1918,9 @@ ja: {
     '<li><b>黙って待つ</b>：視線が向く場所が分かる。鍵を見る日と、わざと外す日がある</li></ul>' +
     '<p><b>1ラウンド目は練習</b>で、気が緩んだ様子に固定され、反応が素直に出る。読み方の解説は練習と第1錠の間だけ付き、その後は手がかりメモに事実だけが残る。選ぶふりは1回だけ。同じ行動ばかり繰り返すと慣れて反応が薄くなる。</p>' +
     '<p>開けた後は、3か所の中身と、そのラウンドの気分、手がかり1つ1つが気分のルール通りだったかを明かす。外れた理由もそこで分かるよ。</p>' +
+    '<h2>錠前が開くほど変わるルール</h2>' +
+    '<ul><li><b>2段目</b>（錠前を1段開けた後）：新アクション<b>イカサマ指摘</b>が解禁。1ラウンドに1回、行動を1回消費する。行動で手がかりを1つ以上集めた後に使え、それまでの手がかりに嘘の発言や気分のルールから外れた反応（ブラフ）があれば、1つを暴いて「嘘だった」と明示する。ブラフがなければ空振り。反応が薄い・何も漏らさない手がかりはブラフに数えない</li>' +
+    '<li><b>3段目</b>（錠前を2段開けた後）：約半分のラウンドで、1回目か2回目の行動の後に彼女の気分が一度だけ変わることがある。変わる時は台詞と表情で知らせるので、変化前の手がかりは前の気分で、変化後の反応は新しい気分で読み直してね。開けた後のネタバレでは、気分の変化前後と各手がかりがどちらの気分で出たかも明かす</li></ul>' +
     '<h2>本音図鑑</h2>' +
     '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>',
   startBtn: "彼女の前に座る",
@@ -1816,9 +1936,13 @@ ja: {
   askName: function(name){ return "「" + name + "には何がある？」"; },
   provokeName: "挑発する", provokeDesc: "意地になって、避けている場所を口走る。避けるのが鍵か罠かは気分次第",
   waitName: "黙って待つ", waitDesc: "視線が向く場所が分かる。鍵を見る日と、わざと外す日がある",
+  calloutName: "イカサマ指摘",
+  calloutDescReady: "1ラウンド1回。手がかりの中の嘘・ブラフを1つ暴く。なければ空振り",
+  calloutDescNeedClue: "先に行動で手がかりを1つ集めてね。1ラウンド1回",
+  calloutDescUsed: "使用済み。イカサマ指摘は1ラウンド1回まで",
   cluesTitle: "手がかり",
   cluesSubGuide: "反応は傾向であって確定ではない。「→」の先が読み方。選ぶふりは1回だけ。開始時の様子を思い出して",
-  cluesSubFacts: "事実だけを残している。読み方は自分で。選ぶふりは1回だけ",
+  cluesSubFacts: function(calloutUnlocked){ return "事実だけを残している。読み方は自分で。選ぶふりは1回だけ" + (calloutUnlocked ? "。イカサマ指摘も1回だけ" : ""); },
   clueEmpty: "まだ何もない。RACHEの様子と反応を集めよう。",
   cluesAria: "このラウンドの手がかり",
   unlockText: "錠前が開いた",
@@ -1867,9 +1991,11 @@ ja: {
       ? "<b>" + name + "</b>を選んだ。選ぶふりは使用済み。質問・挑発・待つで手がかりを集めるか、そのまま開けてもいい。" + early
       : "<b>" + name + "</b>を選んだ。選ぶふり（1回だけ）や質問で反応を見るか、そのまま開けてもいい。" + early;
   },
-  phaseAfterAction: function(left, feintUsed, tut, used){
+  phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left > 0){
       var feintNote = feintUsed ? "選ぶふりは使用済み。" : "選ぶふりはあと1回だけ使える。";
+      if (calloutState === "ready") feintNote += "イカサマ指摘も1回使える。";
+      else if (calloutState === "used") feintNote += "イカサマ指摘は使用済み。";
       var early = used <= 1 ? "今開けて当てれば<b>ハートが1回復</b>。もう1回探るか、勘で行くか。" : "";
       return tut
         ? "行動はあと<b>" + left + "回</b>。" + feintNote + "練習では反応が素直に出る。種類の違う行動も試してみよう。" + early
@@ -1971,6 +2097,10 @@ ja: {
       : "様子次第。気が緩んでいる日・距離が近い日は" + name + "が鍵寄り、身構えている日は視線が鍵を外すので" + name + "は鍵以外寄り。";
   },
   clueWaitVague: "黙って待つ：慣れて、視線は動かなかった",
+  clueCalloutHit: function(label){ return "イカサマ指摘：" + label + "は嘘だった"; },
+  clueCalloutMiss: "イカサマ指摘：嘘・ブラフは見つからなかった（空振り）",
+  clueExposedTag: "嘘だった",
+  cluePhaseBefore: "気分の変化前", cluePhaseAfter: "気分の変化後",
   clueNoInfoInterp: "情報なし。同じ行動の繰り返しは薄くなる。別の行動を使おう。",
   clueGeneric: "手がかり",
   revealChip: function(name, content, opened){ return name + "：" + content + (opened ? "（開けた）" : ""); },
@@ -1985,9 +2115,11 @@ ja: {
   },
   labelWait: function(name){ return "視線が" + name + "へ泳いだこと"; },
   labelWaitVague: "黙って待っても視線が動かなかったこと",
+  labelCalloutHit: function(label){ return "イカサマ指摘で暴いた" + label; },
+  labelCalloutMiss: "イカサマ指摘（空振り）",
   labelGeneric: "手がかり",
   vTrue: "本当", vLie: "嘘", vRule: "気分通り", vOff: "外れ",
-  vNoInfo: "情報なし", vHidden: "ごまかし",
+  vNoInfo: "情報なし", vHidden: "ごまかし", vCallout: "指摘",
   verdictClaimTrue: function(name, content, note){ return "本当だった。" + name + "は本当に" + content + "。" + note; },
   verdictClaimLie: function(name, content, note){ return "嘘だった。" + name + "は本当は" + content + "。" + note; },
   noteContradict: function(which){
@@ -2026,6 +2158,14 @@ ja: {
   verdictFeintNeutralHidden: function(name, content){ return name + "は" + content + "なのに、反応を薄くしてごまかしていた。"; },
   signalWords: { stop: "止めに入る", encourage: "勧めてくる" },
   verdictGeneric: "何も漏らさなかった。中身の手がかりにはならない。",
+  verdictCalloutHit: function(label){ return "イカサマ指摘が当たった。" + label + "は嘘・ブラフだったので、その手がかりは逆に読むのが正解。"; },
+  verdictCalloutMiss: "イカサマ指摘は空振り。その時点までの手がかりに、嘘の発言もルール外れの反応もなかった。",
+  revealMoodShiftHead: function(fromName, toName){
+    return "今回の気分：<span class=\"mood-name\">" + fromName + " → " + toName + "</span>（途中で変化）";
+  },
+  revealMoodRuleLabel: function(phase, moodName){ return (phase === 0 ? "変化前" : "変化後") + "・" + moodName + "："; },
+  revealClueMood: function(phase, moodName){ return (phase === 0 ? "変化前" : "変化後") + "・" + moodName; },
+  revealExposedSuffix: "（イカサマ指摘で暴いた）",
   conclKeyLuck: "当てたが、<b>運</b>だよ。行動を使わずに開けたので、読みではない。次は様子と反応を読んでから開けよう。",
   conclKeyRead: function(openedName, keyClueLabel, moodName){
     return "<b>読みが当たっていた。</b>" + moodName + "の日の読み方で、手がかりは" + openedName + "を一番鍵らしく指していた" +
@@ -2089,6 +2229,9 @@ en: {
     '<li><b>Wait in silence</b>: see where her eyes drift. Some days she looks at the key; some days she deliberately looks away</li></ul>' +
     '<p><b>Round 1 is practice</b>, fixed to her loose, drowsy mood, with reactions coming out straight. Reading guides appear only during practice and the first lock; after that, the clue memo keeps facts only. Fake a pick works once, and repeating the same other action makes her reactions go flat.</p>' +
     '<p>After you open a spot, everything is revealed: what was in all three spots, that round\'s mood, and whether each clue followed her mood\'s rules. That\'s where you\'ll see why you missed.</p>' +
+    '<h2>Rules that change as locks open</h2>' +
+    '<ul><li><b>Second lock</b> (after opening one lock): the new action <b>Call out a bluff</b> unlocks. Once per round, it uses one action. After you have gathered at least one clue from an action, use it and — if any clue so far was a false statement or an off-rule reaction (a bluff) — one of them is exposed as a lie. If there was no bluff, it misses. Flat reactions and clues that gave nothing away do not count as bluffs</li>' +
+    '<li><b>Third lock</b> (after opening two locks): in about half of rounds, her mood may change once, after your first or second action. She announces it with a line and her expression, so read clues from before the change under the old mood and reactions after it under the new one. The reveal after opening a spot shows the mood before and after, and which mood each clue came from</li></ul>' +
     '<h2>Confession Collection</h2>' +
     '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>',
   startBtn: "Take your seat across from her",
@@ -2104,9 +2247,13 @@ en: {
   askName: function(name){ return "\"What's in your " + name + "?\""; },
   provokeName: "Provoke her", provokeDesc: "Worked up, she blurts out the spot she avoids. Key or trap depends on her mood",
   waitName: "Wait in silence", waitDesc: "See where her eyes drift. Some days she looks at the key, some days she looks away on purpose",
+  calloutName: "Call out a bluff",
+  calloutDescReady: "Once per round. Expose one lie or bluff among your clues — or miss if there is none",
+  calloutDescNeedClue: "Gather one clue with an action first. Once per round",
+  calloutDescUsed: "Used up. Calling out a bluff works once per round",
   cluesTitle: "Clues",
   cluesSubGuide: "Her reactions are tendencies, not certainties. The text after \"→\" is how to read each line. Fake a pick works once. Remember how she acted at the start",
-  cluesSubFacts: "Facts only now — the reading is up to you. Fake a pick works once",
+  cluesSubFacts: function(calloutUnlocked){ return "Facts only now — the reading is up to you. Fake a pick works once" + (calloutUnlocked ? ". Calling out a bluff works once, too" : ""); },
   clueEmpty: "Nothing yet. Gather how RACHE is acting and how she reacts.",
   cluesAria: "Clues from this round",
   unlockText: "A lock opened",
@@ -2155,9 +2302,11 @@ en: {
       ? "You picked her <b>" + name + "</b>. Fake a pick is used up. Gather clues by asking, provoking, or waiting — or just open it." + early
       : "You picked her <b>" + name + "</b>. Fake a pick (once only) or ask her to see how she reacts — or just open it." + early;
   },
-  phaseAfterAction: function(left, feintUsed, tut, used){
+  phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left > 0){
       var feintNote = feintUsed ? "Fake a pick is used up." : "You still have your one fake pick.";
+      if (calloutState === "ready") feintNote += " You can also call out a bluff once.";
+      else if (calloutState === "used") feintNote += " Calling out a bluff is used up.";
       var early = used <= 1 ? " Open it now and find the key to <b>recover 1 heart</b>. Probe once more, or go on instinct?" : "";
       return tut
         ? "Actions left: <b>" + left + "</b>. " + feintNote + " In practice her reactions come out straight. Try different kinds of actions." + early
@@ -2270,6 +2419,10 @@ en: {
       : "Depends on how she's acting. On loose or close days her " + name + " leans key; on on-guard days her eyes avoid the key, so her " + name + " leans not-key.";
   },
   clueWaitVague: "Waited in silence: she's used to it and her eyes didn't move",
+  clueCalloutHit: function(label){ return "Called out a bluff: " + label + " was a lie"; },
+  clueCalloutMiss: "Called out a bluff: no lie or bluff found (a miss)",
+  clueExposedTag: "Was a lie",
+  cluePhaseBefore: "Before mood shift", cluePhaseAfter: "After mood shift",
   clueNoInfoInterp: "No information. Repeating the same action goes flat. Use a different action.",
   clueGeneric: "Clue",
   revealChip: function(name, content, opened){ return name + ": " + content + (opened ? " (opened)" : ""); },
@@ -2284,9 +2437,11 @@ en: {
   },
   labelWait: function(name){ return "the way her eyes drifted to her " + name; },
   labelWaitVague: "her eyes not moving while you waited",
+  labelCalloutHit: function(label){ return "your callout exposing " + label; },
+  labelCalloutMiss: "your callout (a miss)",
   labelGeneric: "that clue",
   vTrue: "True", vLie: "Lie", vRule: "On-rule", vOff: "Off-rule",
-  vNoInfo: "No info", vHidden: "Cover-up",
+  vNoInfo: "No info", vHidden: "Cover-up", vCallout: "Callout",
   verdictClaimTrue: function(name, content, note){ return "It was true. Her " + name + " really is " + enContent(content) + "." + note; },
   verdictClaimLie: function(name, content, note){ return "It was a lie. Her " + name + " is actually " + enContent(content) + "." + note; },
   noteContradict: function(which){
@@ -2325,6 +2480,14 @@ en: {
   verdictFeintNeutralHidden: function(name, content){ return "Her " + name + " was " + enContent(content) + ", but she kept her reaction flat to cover it up."; },
   signalWords: { stop: "steps in", encourage: "encourages you" },
   verdictGeneric: "She gave nothing away. No clue about the contents.",
+  verdictCalloutHit: function(label){ return "Your callout landed. " + enCap(label) + " was a lie or bluff, so reading that clue in reverse was right."; },
+  verdictCalloutMiss: "Your callout missed. Up to that point, no clue was a false statement or an off-rule reaction.",
+  revealMoodShiftHead: function(fromName, toName){
+    return "This round's mood: <span class=\"mood-name\">" + fromName + " \u2192 " + toName + "</span> (changed partway)";
+  },
+  revealMoodRuleLabel: function(phase, moodName){ return (phase === 0 ? "Before" : "After") + " \u00b7 " + moodName + ": "; },
+  revealClueMood: function(phase, moodName){ return (phase === 0 ? "Before" : "After") + " \u00b7 " + moodName; },
+  revealExposedSuffix: " (exposed by your callout)",
   conclKeyLuck: "You got it, but that was <b>luck</b>. You opened it without using any actions, so it wasn't a read. Next time, read how she's acting and her reactions first.",
   conclKeyRead: function(openedName, keyClueLabel, moodName){
     return "<b>Your read was right.</b> Reading her the " + moodName + " way, the clues pointed to her " + openedName + " as the most likely key" +
@@ -2421,7 +2584,7 @@ function $(id){ return document.getElementById(id); }
 var poseImg = $("poseImg"), stageBox = $("stageBox");
 var dialogueBox = $("dialogueBox"), dialogueText = $("dialogueText"), nextHint = $("nextHint");
 var phaseNote = $("phaseNote"), spotsEl = $("spots");
-var feintBtn = $("feintBtn"), askBtn = $("askBtn"), provokeBtn = $("provokeBtn"), waitBtn = $("waitBtn");
+var feintBtn = $("feintBtn"), askBtn = $("askBtn"), provokeBtn = $("provokeBtn"), waitBtn = $("waitBtn"), calloutBtn = $("calloutBtn");
 var openBtn = $("openBtn"), nextRoundBtn = $("nextRoundBtn");
 var clueList = $("clueList"), clueEmpty = $("clueEmpty");
 
@@ -2465,6 +2628,11 @@ var mood = "careless";                   /* このラウンドの隠れた気分
 /* 罠の仕掛け（画鋲・びっくり虫など）は罠を開けたときに抽選する */
 var selected = -1, actionsLeft = 3, actionCounts = {};
 var feintUsed = false;                   /* 選ぶふりは1ラウンドに1回だけ */
+var calloutUsed = false;                 /* イカサマ指摘は2段目から、1ラウンドに1回だけ */
+/* 3段目：ラウンド途中で一度だけ気分が変わることがある（約5割） */
+var moodInitial = "careless", moodShifted = false;
+var moodShiftFrom = null, moodShiftTo = null;
+var moodShiftPlanned = false, moodShiftAfter = 0; /* 何回目の行動の後に変わるか（1か2） */
 var busy = false, resolved = false, started = false;
 var tutorial = false;                    /* 1ラウンド目だけ：油断固定で反応が素直に出る */
 var roundGuide = false;                  /* このラウンドに読み方解説を付けるか（練習と第1錠の間） */
@@ -2567,7 +2735,11 @@ function actionsUsed(){ return 3 - actionsLeft; }
      逆の場所では勧めてくる。空では反応が薄いことが多い
    検証（各段4万ラウンド）：固定手順「挑発→待つ→有力な場所に選ぶふり」を
    気分を無視して従来通り読むと鍵を引ける率は約43/44/43%（旧・箱版79/71/64%）。
-   気分を読んで読み替えると約83/79/75%。 */
+   気分を読んで読み替えると約83/79/75%。
+   2段目のイカサマ指摘と3段目の気分変化を入れた検証（各段10万ラウンド、
+   気分を読み、事後確率で最適に開けるプレイヤー）：1段目約82.0%、
+   2段目約88.9%（挑発→待つ→イカサマ指摘）、3段目約86.6%（気分変化は約49.7%で発生）。
+   95%超・40%未満にはならない。 */
 var GAZE_Q = [0.72, 0.68, 0.64];        /* 油断・甘えで視線が鍵へ向く確率（警戒では鍵を見る確率が (1-q)/2） */
 var PROVOKE_Q = [0.78, 0.74, 0.70];     /* 挑発で避ける場所が気分のルール通りである確率 */
 var FEINT_Q = [0.78, 0.74, 0.70];       /* 選ぶふりでルール通りの反応が出る確率（薄い反応0.12、逆は残り） */
@@ -2587,11 +2759,41 @@ function claimFor(spot, honestRate){
   return pick(others);
 }
 /* 気分のルール：挑発で避ける中身／選ぶふりで止める中身 */
-function provokeTargetContent(){ return mood === "clingy" ? "trap" : "key"; }
-function feintStopContent(){ return mood === "careless" ? "key" : "trap"; }
-function feintRuleSignal(content){
+function provokeTargetContent(moodValue){
+  return (moodValue || mood) === "clingy" ? "trap" : "key";
+}
+function feintStopContent(moodValue){
+  return (moodValue || mood) === "careless" ? "key" : "trap";
+}
+function feintRuleSignal(content, moodValue){
   if (content === "empty") return "neutral";
-  return content === feintStopContent() ? "stop" : "encourage";
+  return content === feintStopContent(moodValue) ? "stop" : "encourage";
+}
+/* イカサマ指摘で暴ける「ブラフ」：嘘の発言と、気分のルールから
+   外れた反応。反応が薄い（ごまかし）・何も漏らさない手がかりは数えない。
+   手がかりが出た時点の気分（clue.mood）で判定する */
+function isBluffClue(clue){
+  if (!clue || clue.box < 0) return false;
+  var actual = contents[clue.box];
+  var clueMood = clue.mood || mood;
+  if (clue.type === "opening" || clue.type === "ask") return clue.claim !== actual;
+  if (clue.type === "provoke") return actual !== provokeTargetContent(clueMood);
+  if (clue.type === "wait"){
+    return clueMood === "guarded" ? actual === "key" : actual !== "key";
+  }
+  if (clue.type === "feint"){
+    return clue.signal !== "neutral" && clue.signal !== feintRuleSignal(actual, clueMood);
+  }
+  return false;
+}
+function actionClueCount(){
+  return roundClues.filter(function(c){ return c.type !== "opening" && c.type !== "callout"; }).length;
+}
+function calloutState(){
+  if (locks < 1) return "locked";
+  if (calloutUsed) return "used";
+  if (actionClueCount() < 1) return "needClue";
+  return "ready";
 }
 
 /* ================= HUD ================= */
@@ -2901,6 +3103,13 @@ function updateButtons(){
   $("askDesc").textContent = selected < 0 ? t("askDescNone") : t("askDesc");
   provokeBtn.disabled = !canAct;
   waitBtn.disabled = !canAct;
+  var cState = calloutState();
+  calloutBtn.classList.toggle("hidden", cState === "locked");
+  $("actions").classList.toggle("callout-unlocked", cState !== "locked");
+  calloutBtn.disabled = !canAct || cState !== "ready";
+  $("calloutName").textContent = t("calloutName");
+  $("calloutDesc").textContent = cState === "used" ? t("calloutDescUsed")
+    : cState === "needClue" ? t("calloutDescNeedClue") : t("calloutDescReady");
   openBtn.disabled = !started || busy || resolved || selected < 0;
   openBtn.textContent = selected < 0 ? t("chooseSpot") : t("spotOpen")[selected];
   for (var j = 0; j < 3; j++){
@@ -2973,17 +3182,35 @@ function clueDisplay(clue){
     }
     return { text: t("clueWaitVague"), interp: roundGuide ? t("clueNoInfoInterp") : "" };
   }
+  if (clue.type === "callout"){
+    if (clue.hit && roundClues[clue.targetIndex]){
+      return { text: t("clueCalloutHit")(clueLabel(roundClues[clue.targetIndex])), interp: "" };
+    }
+    return { text: t("clueCalloutMiss"), interp: "" };
+  }
   return { text: t("clueGeneric"), interp: "" };
 }
 function renderClues(){
   clueList.innerHTML = "";
   clueEmpty.classList.toggle("hidden", roundClues.length > 0);
-  $("cluesSub").textContent = t(roundGuide ? "cluesSubGuide" : "cluesSubFacts");
+  $("cluesSub").textContent = roundGuide ? t("cluesSubGuide") : t("cluesSubFacts")(locks >= 1);
   roundClues.forEach(function(clue, idx){
     var d = clueDisplay(clue);
     var li = document.createElement("li");
     if (lastClueNew && idx === roundClues.length - 1) li.className = "new";
     li.textContent = d.text;
+    if (moodShifted){
+      var phaseTag = document.createElement("span");
+      phaseTag.className = "clue-tag phase";
+      phaseTag.textContent = t(clue.phase === 1 ? "cluePhaseAfter" : "cluePhaseBefore");
+      li.appendChild(phaseTag);
+    }
+    if (clue.exposed){
+      var exposedTag = document.createElement("span");
+      exposedTag.className = "clue-tag exposed";
+      exposedTag.textContent = t("clueExposedTag");
+      li.appendChild(exposedTag);
+    }
     if (d.interp){
       var span = document.createElement("span");
       span.className = "clue-interp";
@@ -3050,13 +3277,26 @@ function clueLabel(clue){
   if (clue.type === "wait"){
     return clue.box >= 0 ? t("labelWait")(name) : t("labelWaitVague");
   }
+  if (clue.type === "callout"){
+    return clue.hit && roundClues[clue.targetIndex]
+      ? t("labelCalloutHit")(clueLabel(roundClues[clue.targetIndex]))
+      : t("labelCalloutMiss");
+  }
   return t("labelGeneric");
 }
 function clueVerdict(clue){
   var name = clue.box >= 0 ? D.spotNames[clue.box] : "";
   var actual = clue.box >= 0 ? contents[clue.box] : null;
   var keyName = D.spotNames[contents.indexOf("key")];
-  var moodName = D.moodNames[mood];
+  var clueMood = clue.mood || mood;
+  var moodName = D.moodNames[clueMood];
+  if (clue.type === "callout"){
+    if (clue.hit && roundClues[clue.targetIndex]){
+      return { kind: "true", label: t("vCallout"),
+               text: t("verdictCalloutHit")(clueLabel(roundClues[clue.targetIndex])) };
+    }
+    return { kind: "vague", label: t("vCallout"), text: t("verdictCalloutMiss") };
+  }
   if (clue.type === "opening" || clue.type === "ask"){
     var note = "";
     if (clue.type === "ask"){
@@ -3087,19 +3327,19 @@ function clueVerdict(clue){
     if (clue.box < 0){
       return { kind: "vague", label: t("vNoInfo"), text: t("verdictProvokeVague") };
     }
-    if (actual === provokeTargetContent()){
+    if (actual === provokeTargetContent(clueMood)){
       return { kind: "true", label: t("vRule"),
                text: t("verdictProvokeRule")(name, D.contentNames[actual], moodName) };
     }
     return { kind: "bluff", label: t("vOff"),
              text: t("verdictProvokeOff")(name, D.contentNames[actual], moodName,
-               D.contentNames[provokeTargetContent()]) };
+               D.contentNames[provokeTargetContent(clueMood)]) };
   }
   if (clue.type === "wait"){
     if (clue.box < 0){
       return { kind: "vague", label: t("vNoInfo"), text: t("verdictWaitVague") };
     }
-    if (mood === "guarded"){
+    if (clueMood === "guarded"){
       if (actual !== "key"){
         return { kind: "true", label: t("vRule"),
                  text: t("verdictWaitRuleOff")(name, D.contentNames[actual], keyName) };
@@ -3120,8 +3360,8 @@ function clueVerdict(clue){
       return { kind: "vague", label: t("vHidden"),
                text: t("verdictFeintNeutralHidden")(name, D.contentNames[actual]) };
     }
-    var ruleContent = clue.signal === "stop" ? feintStopContent()
-      : (feintStopContent() === "key" ? "trap" : "key");
+    var ruleContent = clue.signal === "stop" ? feintStopContent(clueMood)
+      : (feintStopContent(clueMood) === "key" ? "trap" : "key");
     var signalWord = t("signalWords")[clue.signal];
     if (actual === ruleContent){
       return { kind: "true", label: t("vRule"),
@@ -3137,19 +3377,20 @@ function clueVerdict(clue){
    「どの場所が鍵らしいか」をどれだけ指していたか */
 function clueKeyScore(clue){
   var scores = [0, 0, 0];
-  if (clue.box < 0) return scores;
+  if (clue.box < 0 || clue.type === "callout") return scores;
+  var clueMood = clue.mood || mood;
   if (clue.type === "feint"){
     if (clue.signal === "stop"){
-      scores[clue.box] = mood === "careless" ? 2.5 : -2.5;
+      scores[clue.box] = clueMood === "careless" ? 2.5 : -2.5;
     } else if (clue.signal === "encourage"){
-      scores[clue.box] = mood === "careless" ? -2.5 : 2.5;
+      scores[clue.box] = clueMood === "careless" ? -2.5 : 2.5;
     } else {
       scores[clue.box] = -1.2;
     }
   } else if (clue.type === "provoke"){
-    scores[clue.box] = mood === "clingy" ? -1.6 : 1.6;
+    scores[clue.box] = clueMood === "clingy" ? -1.6 : 1.6;
   } else if (clue.type === "wait"){
-    scores[clue.box] = mood === "guarded" ? -1.4 : 1.4;
+    scores[clue.box] = clueMood === "guarded" ? -1.4 : 1.4;
   } else if (clue.claim){
     var weight = clue.type === "ask" ? 1.2 : 0.75;
     scores[clue.box] = clue.claim === "key" ? weight : -weight;
@@ -3158,13 +3399,34 @@ function clueKeyScore(clue){
 }
 /* 開けた場所が、このラウンドの気分の読み方で手がかりが
    一番鍵らしく指していた場所と一致していたか（行動なしの勘は数えない） */
-function readHerMood(opened){
-  if (actionsUsed() <= 0) return false;
+/* イカサマ指摘の結果まで含めた読みのスコア。
+   当たれば暴いた手がかりを逆に読み、空振りなら
+   その時点までの手がかりが全部本当・ルール通りだと強まる */
+function effectiveClueScores(){
   var scores = [0, 0, 0];
   roundClues.forEach(function(clue){
     var s = clueKeyScore(clue);
     for (var j = 0; j < 3; j++) scores[j] += s[j];
   });
+  roundClues.forEach(function(clue, idx){
+    if (clue.type !== "callout") return;
+    if (clue.hit && roundClues[clue.targetIndex]){
+      var ts = clueKeyScore(roundClues[clue.targetIndex]);
+      for (var j = 0; j < 3; j++) scores[j] -= 2 * ts[j];
+    } else if (!clue.hit){
+      var prior = [0, 0, 0];
+      roundClues.slice(0, idx).forEach(function(c){
+        var s = clueKeyScore(c);
+        for (var j = 0; j < 3; j++) prior[j] += s[j];
+      });
+      for (var k = 0; k < 3; k++) scores[k] += 0.5 * prior[k];
+    }
+  });
+  return scores;
+}
+function readHerMood(opened){
+  if (actionsUsed() <= 0) return false;
+  var scores = effectiveClueScores();
   return scores[opened] > 0 &&
     scores[opened] >= scores[0] && scores[opened] >= scores[1] && scores[opened] >= scores[2];
 }
@@ -3175,7 +3437,9 @@ function showReveal(opened, keepGuide){
   var openedContent = contents[opened];
   var used = roundClues.filter(function(c){ return c.type !== "opening"; }).length;
   var feintUsedClue = roundClues.some(function(c){ return c.type === "feint"; });
-  var moodName = D.moodNames[mood];
+  var moodName = moodShifted
+    ? D.moodNames[moodShiftFrom] + " → " + D.moodNames[moodShiftTo]
+    : D.moodNames[mood];
 
   var contentsEl = $("revealContents");
   contentsEl.innerHTML = "";
@@ -3185,7 +3449,11 @@ function showReveal(opened, keepGuide){
     chip.textContent = t("revealChip")(D.spotLabels[i], D.contentNames[contents[i]], i === opened);
     contentsEl.appendChild(chip);
   }
-  $("revealMood").innerHTML = t("revealMoodHead")(moodName) + "<br>" + D.moodRules[mood];
+  $("revealMood").innerHTML = moodShifted
+    ? t("revealMoodShiftHead")(D.moodNames[moodShiftFrom], D.moodNames[moodShiftTo]) + "<br>" +
+      t("revealMoodRuleLabel")(0, D.moodNames[moodShiftFrom]) + D.moodRules[moodShiftFrom] + "<br>" +
+      t("revealMoodRuleLabel")(1, D.moodNames[moodShiftTo]) + D.moodRules[moodShiftTo]
+    : t("revealMoodHead")(moodName) + "<br>" + D.moodRules[mood];
   /* RACHEの悔しがり（鍵）／得意げ（空・罠）の一言。番号で保持し言語切替でも同じ台詞 */
   $("revealRache").textContent = revealLineKind
     ? (lang === "ja"
@@ -3195,17 +3463,24 @@ function showReveal(opened, keepGuide){
 
   var list = $("revealList");
   list.innerHTML = "";
-  var scores = [0, 0, 0];
+  var scores = effectiveClueScores();
   roundClues.forEach(function(clue){
     var verdict = clueVerdict(clue);
-    var s = clueKeyScore(clue);
-    for (var j = 0; j < 3; j++) scores[j] += s[j];
     var li = document.createElement("li");
+    if (moodShifted){
+      var phaseTag = document.createElement("span");
+      phaseTag.className = "mood-phase-tag";
+      phaseTag.textContent = t("revealClueMood")(clue.phase === 1 ? 1 : 0,
+        D.moodNames[clue.mood || mood]);
+      li.appendChild(phaseTag);
+    }
     var badge = document.createElement("span");
     badge.className = "verdict " + verdict.kind;
     badge.textContent = verdict.label;
     li.appendChild(badge);
-    li.appendChild(document.createTextNode(clueLabel(clue) + " ― " + verdict.text));
+    li.appendChild(document.createTextNode(
+      clueLabel(clue) + " ― " + verdict.text +
+      (clue.exposed ? t("revealExposedSuffix") : "")));
     list.appendChild(li);
   });
 
@@ -3217,7 +3492,7 @@ function showReveal(opened, keepGuide){
     if (clueVerdict(clue).kind === "true" && clueKeyScore(clue)[keySpot] > 0) keyClue = clue;
   });
   var bluffClues = roundClues.filter(function(clue){
-    return clueVerdict(clue).kind === "bluff" && clueKeyScore(clue)[opened] > 0;
+    return !clue.exposed && clueVerdict(clue).kind === "bluff" && clueKeyScore(clue)[opened] > 0;
   });
   var trapWarning = null;
   roundClues.forEach(function(clue){
@@ -3280,7 +3555,25 @@ function spendAction(action){
 }
 function afterActionNote(){
   var left = actionsLeft, usedFeint = feintUsed, tut = tutorial, used = actionsUsed();
-  setPhase(function(){ return t("phaseAfterAction")(left, usedFeint, tut, used); });
+  var cState = calloutState();
+  setPhase(function(){ return t("phaseAfterAction")(left, usedFeint, tut, used, cState); });
+}
+/* 3段目：予定された行動回数の後に一度だけ気分が変わる。
+   台詞と表情で知らせ、以後の反応は新しい気分のルールに従う */
+async function maybeShiftMood(){
+  if (locks !== 2 || tutorial || moodShifted || !moodShiftPlanned) return;
+  if (actionsUsed() !== moodShiftAfter || actionsLeft <= 0 || resolved) return;
+  moodShiftFrom = mood;
+  mood = pick(["careless", "guarded", "clingy"].filter(function(m){ return m !== mood; }));
+  moodShiftTo = mood;
+  moodShifted = true;
+  renderClues();
+  afterActionNote();
+  beep(520, 0.09, "triangle", 0.05); beep(392, 0.12, "triangle", 0.05, 0.11);
+  var newMood = mood;
+  var lineIdx = pickBagIndex("moodShift." + newMood, D.moodShiftLines[newMood].length);
+  await speak(function(){ return D.moodShiftLines[newMood][lineIdx]; },
+    { expr: moodExpression(), waitClick: true });
 }
 
 feintBtn.addEventListener("click", async function(){
@@ -3307,7 +3600,7 @@ feintBtn.addEventListener("click", async function(){
     signal = r2 < q ? rule : (r2 < q + 0.12 ? "neutral" : opposite);
   }
   var expr = signal === "stop" ? "surprise" : signal === "encourage" ? "laugh" : "sleepy";
-  pushClue({ type: "feint", box: spot, signal: signal });
+  pushClue({ type: "feint", box: spot, signal: signal, mood: mood, phase: moodShifted ? 1 : 0 });
   var gestureIdx = pickBagIndex("feintGesture." + signal, D.feintGestures[signal].length);
   var lineIdx = pickBagIndex("feintReaction." + signal, D.feintReactions[signal].length);
   await speak(function(){
@@ -3317,6 +3610,7 @@ feintBtn.addEventListener("click", async function(){
     var guide = t("guideFeint")[signal];
     return guide ? guide(D.spotNames[spot], tutorial) : "";
   });
+  await maybeShiftMood();
   busy = false; updateButtons(); afterActionNote();
 });
 
@@ -3329,7 +3623,7 @@ askBtn.addEventListener("click", async function(){
   beep(600, 0.07, "triangle", 0.05);
   var honest = tutorial ? 1 : ASK_HONEST[stage()] * (1 - fatigue) + (1 / 3) * fatigue;
   var claim = claimFor(spot, honest);
-  pushClue({ type: "ask", box: spot, claim: claim });
+  pushClue({ type: "ask", box: spot, claim: claim, mood: mood, phase: moodShifted ? 1 : 0 });
   var gestureIdx = pickBagIndex("askGesture", D.askGestures.length);
   var lineIdx = pickBagIndex("askAnswer." + claim, D.askAnswers[claim].length);
   var askFatigue = !tutorial && fatigue > 0 && Math.random() < 0.6;
@@ -3341,6 +3635,7 @@ askBtn.addEventListener("click", async function(){
       fillSpot(D.askAnswers[claim][lineIdx], spot);
   }, { expr: "normal", waitClick: true });
   actionGuide(function(){ return t("guideAsk"); });
+  await maybeShiftMood();
   busy = false; updateButtons(); afterActionNote();
 });
 
@@ -3351,7 +3646,7 @@ provokeBtn.addEventListener("click", async function(){
   scrollToStage();
   beep(440, 0.08, "triangle", 0.06); beep(660, 0.08, "triangle", 0.06, 0.1);
   if (!tutorial && Math.random() < fatigue){
-    pushClue({ type: "provoke", box: -1, claim: null });
+    pushClue({ type: "provoke", box: -1, claim: null, mood: mood, phase: moodShifted ? 1 : 0 });
     var vagueIdx = pickBagIndex("provokeVague", D.provokeVague.length);
     await speak(function(){ return D.provokeVague[vagueIdx]; },
       { expr: "pout", waitClick: true });
@@ -3365,7 +3660,7 @@ provokeBtn.addEventListener("click", async function(){
       spot = Math.random() < q ? targetSpot
         : pick([0, 1, 2].filter(function(i){ return i !== targetSpot; }));
     }
-    pushClue({ type: "provoke", box: spot });
+    pushClue({ type: "provoke", box: spot, mood: mood, phase: moodShifted ? 1 : 0 });
     var leadIdx = pickBagIndex("provokeLead", D.provokeLeads.length);
     var slipIdx = pickBagIndex("provokeSlip", D.provokeSlips.length);
     await speak(function(){
@@ -3373,6 +3668,7 @@ provokeBtn.addEventListener("click", async function(){
     }, { expr: "pout", waitClick: true });
     actionGuide(function(){ return t("guideProvoke")(D.spotNames[spot], tutorial); });
   }
+  await maybeShiftMood();
   busy = false; updateButtons(); afterActionNote();
 });
 
@@ -3383,7 +3679,7 @@ waitBtn.addEventListener("click", async function(){
   scrollToStage();
   beep(380, 0.12, "sine", 0.04);
   if (!tutorial && Math.random() < fatigue){
-    pushClue({ type: "wait", box: -1 });
+    pushClue({ type: "wait", box: -1, mood: mood, phase: moodShifted ? 1 : 0 });
     var vagueIdx = pickBagIndex("waitVague", D.waitVague.length);
     await speak(function(){ return D.waitVague[vagueIdx]; },
       { expr: "sleepy", waitClick: true });
@@ -3402,7 +3698,7 @@ waitBtn.addEventListener("click", async function(){
       gaze = Math.random() < q ? keySpot
         : pick([0, 1, 2].filter(function(i){ return i !== keySpot; }));
     }
-    pushClue({ type: "wait", box: gaze });
+    pushClue({ type: "wait", box: gaze, mood: mood, phase: moodShifted ? 1 : 0 });
     var gestureIdx = pickBagIndex("waitGesture", D.waitGestures.length);
     var lineIdx = pickBagIndex("waitLine", D.waitLines.length);
     await speak(function(){
@@ -3410,6 +3706,34 @@ waitBtn.addEventListener("click", async function(){
     }, { expr: "sleepy", waitClick: true });
     actionGuide(function(){ return t("guideWait")(D.spotNames[gaze], tutorial); });
   }
+  await maybeShiftMood();
+  busy = false; updateButtons(); afterActionNote();
+});
+
+calloutBtn.addEventListener("click", async function(){
+  if (busy || resolved || actionsLeft <= 0 || calloutState() !== "ready") return;
+  calloutUsed = true;
+  busy = true; spendAction("callout");
+  scrollToStage();
+  beep(740, 0.08, "triangle", 0.06); beep(988, 0.1, "triangle", 0.06, 0.1);
+  /* これまでの手がかりの中のブラフから1つをランダムに暴く */
+  var bluffIndexes = [];
+  roundClues.forEach(function(clue, idx){ if (isBluffClue(clue)) bluffIndexes.push(idx); });
+  var targetIndex = bluffIndexes.length ? pick(bluffIndexes) : -1;
+  var hit = targetIndex >= 0;
+  if (hit) roundClues[targetIndex].exposed = true;
+  pushClue({ type: "callout", box: -1, hit: hit, targetIndex: targetIndex,
+             mood: mood, phase: moodShifted ? 1 : 0 });
+  renderClues();
+  var lineIdx = hit
+    ? pickBagIndex("calloutHit", D.calloutHitLines.length)
+    : pickBagIndex("calloutMiss", D.calloutMissLines.length);
+  await speak(function(){
+    if (!hit) return D.calloutMissLines[lineIdx];
+    return D.calloutHitLines[lineIdx].split("{clue}").join(
+      clueLabel(roundClues[targetIndex]));
+  }, { expr: hit ? "surprise" : "laugh", waitClick: true });
+  await maybeShiftMood();
   busy = false; updateButtons(); afterActionNote();
 });
 </script>
@@ -3469,8 +3793,15 @@ openBtn.addEventListener("click", async function(){
     var healed = healedThisRound, lockNow = locks;
     setPhase(function(){ return t("phaseKeyOpened")(lockNow, healed); });
     var keyLineIdx = pickBagIndex("keyLine", D.keyLines.length);
-    await speak(function(){ return D.keyLines[keyLineIdx]; },
-      { expr: locks >= 3 ? "shy" : "pout", waitClick: true });
+    /* 1段目→2段目でイカサマ指摘解禁、2段目→3段目で気分変化の予告 */
+    var stageLineKind = locks === 1 ? "calloutUnlockLines"
+      : locks === 2 ? "stage3UnlockLines" : null;
+    var stageLineIdx = stageLineKind
+      ? pickBagIndex(stageLineKind, D[stageLineKind].length) : 0;
+    await speak(function(){
+      return D.keyLines[keyLineIdx] +
+        (stageLineKind ? "\n" + D[stageLineKind][stageLineIdx] : "");
+    }, { expr: locks >= 3 ? "shy" : "pout", waitClick: true });
     if (locks >= 3){
       /* 結果表示の後はクリアエンド画面へ。本音はそこで彼女の台詞として出す */
       showEndScreen({
@@ -3771,7 +4102,7 @@ function playUnlock(){
 /* ================= ラウンド進行 ================= */
 async function nextRound(){
   busy = true; resolved = false; selected = -1;
-  actionsLeft = 3; actionCounts = {}; feintUsed = false;
+  actionsLeft = 3; actionCounts = {}; feintUsed = false; calloutUsed = false;
   healedThisRound = false; earlyThisRound = false; lastOpened = -1;
   revealLineKind = null;
   roundCount++;
@@ -3786,6 +4117,11 @@ async function nextRound(){
   mood = tutorial ? "careless"
     : roundCount === 2 ? pick(["guarded", "clingy"])
     : pick(["careless", "guarded", "clingy"]);
+  moodInitial = mood;
+  moodShifted = false; moodShiftFrom = null; moodShiftTo = null;
+  /* 3段目だけ：約5割のラウンドで、1回目か2回目の行動の後に気分が変わる */
+  moodShiftPlanned = locks === 2 && !tutorial && Math.random() < 0.5;
+  moodShiftAfter = moodShiftPlanned ? pick([1, 2]) : 0;
   buildSpots();
   resetClues();
   /* 開示画像を解除し、このラウンドの気分の表情（欠伸／警戒／甘え）で始める */
@@ -3799,7 +4135,7 @@ async function nextRound(){
   var claimSpot = Math.floor(Math.random() * 3);
   var claim = claimFor(claimSpot, tutorial ? 1 : OPENING_HONEST);
   var claimLineIdx = pickBagIndex("openingClaim." + claim, D.openingClaims[claim].length);
-  pushClue({ type: "opening", box: claimSpot, claim: claim });
+  pushClue({ type: "opening", box: claimSpot, claim: claim, mood: mood, phase: 0 });
   if (tutorial){
     setPhasePlain("phaseRoundPractice");
     showGuide("guidePractice", function(){ return t("guidePracticeIntro"); });
@@ -3852,6 +4188,7 @@ function applyStaticText(){
   $("provokeDesc").textContent = t("provokeDesc");
   $("waitName").textContent = t("waitName");
   $("waitDesc").textContent = t("waitDesc");
+  $("calloutName").textContent = t("calloutName");
   $("cluesTitle").textContent = t("cluesTitle");
   clueEmpty.textContent = t("clueEmpty");
   $("clueBox").setAttribute("aria-label", t("cluesAria"));
