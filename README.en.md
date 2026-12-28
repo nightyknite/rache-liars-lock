@@ -1,46 +1,54 @@
 # RACHE: LIAR'S LOCK
 
-A face-to-face psychological browser game against RACHE, a dark-punk girl with a subculture streak. Three boxes sit on the table between you — find the one with the golden key, and each correct guess opens one stage of the lock on her heart. The girl who had you wrapped around her finger slowly loses her composure and starts to open up.
+A face-to-face psychological browser game against RACHE, a dark-punk girl with a subculture streak. She hides a golden key in her right hand, her left hand, or her hair. Each time you find it, one stage of the lock on her heart opens, and the girl who had you wrapped around her finger slowly loses her composure and starts to open up.
 
 **[Play in your browser](https://nightyknite.github.io/rache-liars-lock/)** (PC and mobile, no install needed — Japanese / English toggle in game)
 
-![RACHE: LIAR'S LOCK title screen](docs/title.svg)
-
 [日本語版 README](README.md)
+
+![RACHE: LIAR'S LOCK title screen](docs/title.svg)
 
 ## Rules
 
-There are three small boxes on the table:
+RACHE hides something in three places:
 
-- One holds the **golden key**
-- One is **empty**
-- One holds a **trap**
+- The **golden key** (right hand, left hand, or hair)
+- An **empty** place
+- A **trap** (a thumbtack, a surprise bug — her idea of a joke)
 
-Only RACHE knows what is inside. She will lie and use her reactions to mislead you.
+Only RACHE knows what is where. She will lie and use her reactions to mislead you. Her mood also changes every round, and the meaning of her gaze and gestures changes with it.
 
-1. RACHE makes one statement about the boxes (it may be true or a lie)
-2. Before opening a box, you may use up to 3 actions to draw out her reactions
-3. Open one box
+- **Careless**: her gaze goes to the key; the place she avoids when provoked, and the place she stops you from picking, are both the key
+- **Guarded**: her gaze deliberately avoids the key; she avoids the key when provoked, but stops you at the trap to lure you in
+- **Clingy**: her gaze goes to the key; she avoids the trap when provoked (she is worried about you), and stops you at the trap
+
+Read which RACHE you are facing before you read where the key is. Her mood shows in her opening line and gestures.
+
+1. RACHE makes one statement (it may be true or a lie)
+2. Before the reveal, you may use up to 3 actions to draw out her reactions
+3. Pick one place and make her reveal it
    - Key: one stage of her heart's lock opens
    - Empty: a miss. She teases you
    - Trap: you lose one heart
 4. Open all 3 stages of the lock to clear the game, and RACHE shares one of her true feelings (8 patterns)
 5. Lose all your hearts and it ends with "See you tomorrow"
 
-The first round is a practice round with no bluffs, explaining how to read her reactions as you go. From the second round on, bluffs are mixed in, and she gets harder to read as the lock opens.
+Finding the key with at most one action restores one heart. Sometimes trusting your gut beats probing forever.
+
+The first round is a practice round that explains how to read her mood as you go. Reading guides stay until the first lock opens; from the second lock on, your clue memo keeps only the facts.
 
 ## Actions
 
 | Action | How it works | How to read it |
 | --- | --- | --- |
-| Feint | Once per round. Point at a box to see her reaction — the strongest information | If she tries to stop you, it might be the key. If she encourages you, it might be the trap |
-| Ask | Ask what is inside a chosen box | Her answer may be a lie. Compare it with her first statement to spot contradictions |
-| Provoke | Get her worked up until she blurts out something close to the truth | Watch which box she avoids — the avoided box tends to hold the key |
-| Wait in silence | Let her get bored until her gaze slips | See which box her eyes drift to — she tends to look at the key |
+| Feint | Once per round. Point at a place to see her reaction — the strongest information | What stopping you means depends on her mood: the key when Careless, the trap when Guarded or Clingy |
+| Ask | Ask what is in a chosen place | Her answer may be a lie. Compare it with her first statement to spot contradictions |
+| Provoke | Get her worked up until she blurts out something close to the truth | Watch which place she avoids — that also depends on her mood |
+| Wait in silence | Let her get bored until her gaze slips | See where her eyes drift. Only when Guarded does she deliberately look away from the key |
 
-Her reactions are tendencies, not guarantees. Repeating the same action makes her reactions duller as she gets used to it, so mix your actions and combine all 3 clues before opening the box that most likely holds the key.
+Her reactions are tendencies, not guarantees. Repeating the same action makes her reactions duller as she gets used to it, so mix your actions and combine your clues.
 
-After you open a box, the game reveals the contents of all three boxes and whether each clue was genuine or a bluff. You can learn why you missed, pick up on her habits, and use them next time.
+After the reveal, the game shows all three places, her mood that round, and whether each clue followed her mood's rules. You can learn why you missed, pick up on her habits, and use them next time.
 
 ![RACHE expression sheet](docs/expressions.svg)
 
