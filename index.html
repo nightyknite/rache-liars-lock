@@ -371,6 +371,13 @@
     font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.08rem;
     color:var(--red-d); letter-spacing:.08em;
   }
+  .reveal-rache{
+    margin:0 0 10px; padding:8px 14px; border-radius:12px;
+    background:rgba(232,58,82,.10); border:2px solid rgba(184,31,56,.45);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:var(--red-d);
+    line-height:1.65;
+  }
+  .reveal-rache:empty{ display:none; }
   .reveal-list{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
   .reveal-list li{
     background:rgba(255,255,255,.65); border:2px solid rgba(43,21,80,.35);
@@ -648,6 +655,7 @@
         <span class="reveal-contents" id="revealContents"></span>
       </div>
       <div class="reveal-mood" id="revealMood"></div>
+      <div class="reveal-rache" id="revealRache" aria-live="polite"></div>
       <ul class="reveal-list" id="revealList"></ul>
       <div class="reveal-conclusion" id="revealConclusion"></div>
     </div>
@@ -730,17 +738,35 @@ var JA_DATA = {
     careless: [
       "（大きな欠伸をして、握った拳の力が緩んでいる）\nふぁ……。鍵、どこに隠したっけ。……嘘、覚えてるよ。両手と髪、どこかだよ。",
       "（眠そうに目をこすって、だらっと机に肘をついた）\n今日は眠いんだよね。……でも鍵は隠した。右手、左手、髪の中。当ててみな。",
-      "（欠伸をかみ殺して、拳をゆるく突き出した）\nはあ……。あたしが油断してると思う？ ……思ってもいいよ。鍵は3か所のどこか。"
+      "（欠伸をかみ殺して、拳をゆるく突き出した）\nはあ……。あたしが油断してると思う？ ……思ってもいいよ。鍵は3か所のどこか。",
+      "（目を半分閉じて、拳をだらりと机に置いた）\n……眠い。でも鍵は隠したよ。右手か左手か髪の中。……当ててみな。起きてるから。",
+      "（あくびをしながら、指先をゆるく曲げ伸ばしした）\nふぁ……。今日は頭が回らないんだよね。……鍵の場所は覚えてる。たぶん。",
+      "（頬杖をついて、ぼんやりこちらを見ている）\n……ねえ、早く当てて。終わったら昼寝する。鍵は3か所のどこかだよ。",
+      "（眠そうに瞬きを繰り返して、拳の力が抜けている）\n……あんたの顔、ぼやけて見える。……嘘。鍵はちゃんと隠した。",
+      "（机に突っ伏しかけて、慌てて起き上がった）\n……寝てない。寝てないってば。両手と髪、どこかに鍵があるよ。",
+      "（だるそうに肩を回して、ゆるく拳を突き出した）\nはあ……。今日は本気出せないかも。……その分、あんたは楽でしょ。"
     ],
     guarded: [
       "（肩に力が入って、拳をぎゅっと握り直した。目つきが鋭い）\n今日は騙されないよ。……鍵は右手、左手、髪の中のどこか。あんたこそ覚悟しな。",
       "（身構えて、視線をまっすぐ向けてきた。拳に力が入っている）\n……見てるよ、あんたの目。鍵の場所は、そう簡単には漏らさない。",
-      "（唇をきっと結んで、拳を固く握っている）\n今日のあたしは本気。……嘘も本当も、全部計算のうちだよ。"
+      "（唇をきっと結んで、拳を固く握っている）\n今日のあたしは本気。……嘘も本当も、全部計算のうちだよ。",
+      "（背筋を伸ばして、拳を固く握っている。視線が鋭い）\n……今日は一歩も引かない。鍵は右手、左手、髪の中のどこか。読み切ってみな。",
+      "（距離を取って座り、まっすぐ見据えてきた）\nあたしの様子、よく見なよ。……見ても分からないようにしてあるけど。",
+      "（指先まで力を入れて、拳を机に置いた）\n……嘘と本当、混ぜてある。鍵は3か所のどこか。惑わされないでね。",
+      "（眉を寄せて、警戒したまま拳を握り直した）\n今日のあたしは甘くないよ。……鍵、当てられるものなら当ててみな。",
+      "（唇を引き結び、視線を逸らさない）\n……あんたが何を見てるか、全部見てる。鍵の場所は漏らさない。",
+      "（身構えたまま、小さく息を吐いた）\n……油断はしない。右手か左手か髪の中。あんたの読み、試してあげる。"
     ],
     clingy: [
       "（机に身を乗り出して、距離が近い。袖を掴みそうにしている）\nねえ、今日は長く付き合って。……鍵は右手、左手、髪の中のどこか。ちゃんと隠したよ。",
       "（近くに寄ってきて、じっと見つめてくる）\n……あんたが来るの、待ってた。鍵、当てられる？ 当てたら、もっと近くに来ていいよ。",
-      "（袖口をいじりながら、そわそわと距離を詰めてきた）\n今日はね、帰さないつもり。……鍵は3か所のどこか。探してみな。"
+      "（袖口をいじりながら、そわそわと距離を詰めてきた）\n今日はね、帰さないつもり。……鍵は3か所のどこか。探してみな。",
+      "（身を乗り出して、袖口をそっと掴んだ）\nねえ、今日はすぐ終わらせないで。……鍵は右手、左手、髪の中のどこかだよ。",
+      "（近くに座り直して、じっと顔を覗き込んできた）\n……あんた、今日も来たんだ。嬉しい。……嘘。鍵、探してみな。",
+      "（指先で机をとんとん叩きながら、距離を詰めてきた）\nねえねえ、構って。……鍵は3か所のどこか。当てたら、もっと構っていいよ。",
+      "（そわそわと髪をいじりながら、近くで見つめている）\n……帰る時間、まだだよね？ 鍵は両手か髪の中。ゆっくり探して。",
+      "（袖を引っ張って、離れようとしない）\n今日はあたしの勝ちでも、もう一回付き合って。……鍵、隠したよ。",
+      "（頬を寄せるくらい近づいて、小さく笑った）\n……あんたの読み方、覚えちゃった。鍵はどこか分かる？ 分かったら、褒めてあげる。"
     ]
   },
   openingClaims: {
@@ -748,17 +774,33 @@ var JA_DATA = {
       "最初に言っとく。鍵は{spot}だよ。……信じる？",
       "{spot}に鍵がある。……嘘かもね。",
       "ヒントあげる。鍵は{spot}。……優しいでしょ、あたし。",
-      "{spot}、見せてって言ってみな。鍵が出てくるよ。たぶんね。"
+      "{spot}、見せてって言ってみな。鍵が出てくるよ。たぶんね。",
+      "先に教えてあげる。{spot}が鍵。……疑うなら、他を開けなよ。",
+      "{spot}、怪しいでしょ。鍵があるからだよ。……たぶんね。",
+      "あたしは正直だよ。鍵は{spot}。……今日は、ね。",
+      "{spot}を開けたら終わり。鍵だもん。……信じない顔してる。",
+      "ヒントは1回だけ。{spot}に鍵。……あとはあんた次第。",
+      "{spot}、見せてほしい？ 鍵が出てくるかも。……かも、だよ。"
     ],
     empty: [
       "最初に言っとく。{spot}は空っぽ。何もないよ。",
       "{spot}には何もない。……無駄足踏みたくなかったら、他にしな。",
-      "ヒント。{spot}は空。……本当かどうかは知らないけど。"
+      "ヒント。{spot}は空。……本当かどうかは知らないけど。",
+      "{spot}は空。開けても何も出ないよ。……時間の無駄。",
+      "先に言うね、{spot}には何もない。……あたし、親切でしょ。",
+      "{spot}は外れ。空っぽ。……信じるかどうかは自由。",
+      "{spot}、開けてもがっかりするだけ。空だよ。",
+      "ヒント。{spot}は空。……他の場所を考えな。"
     ],
     trap: [
       "最初に言っとく。{spot}は罠。いたずらが仕込んであるよ。",
       "{spot}は罠だよ。……あたしが教えてあげるなんて、珍しいでしょ。",
-      "警告しとく。{spot}はやめときな。罠だから。……信じるかどうかは、あんた次第。"
+      "警告しとく。{spot}はやめときな。罠だから。……信じるかどうかは、あんた次第。",
+      "{spot}は罠。開けたらびっくりするよ。……警告したからね。",
+      "先に言う。{spot}にはいたずらが仕込んである。……信じる？",
+      "{spot}はやめときな。罠だよ。……あたしが言うんだから。",
+      "{spot}、開けたらハート減るよ。罠。……自己責任だけど。",
+      "ヒントじゃなくて警告。{spot}は罠。……あとはあんた次第。"
     ]
   },
   feintReactions: {
@@ -768,7 +810,16 @@ var JA_DATA = {
       "……は？ 今、手が止まったの見えた？ 気のせいだよ。",
       "ちょっと、今のなし。……もう一回、考え直したら？",
       "……そこ、ほんとにいいの？ 後悔しても知らないよ。",
-      "待って待って。……あたしが止めるなんて、変だよね。……変じゃないけど。"
+      "待って待って。……あたしが止めるなんて、変だよね。……変じゃないけど。",
+      "……待って。それ、本気？",
+      "あ、ちょっと。……今の、なしにしない？",
+      "……そこ開けるの？ ほんとに？",
+      "待って待って。……あたしが止めるの、珍しいでしょ。",
+      "……は？ 今、手が震えたの見えた？ 気のせい。",
+      "ちょっと待って。……もう少し考えたら？",
+      "……そこ、後悔しない？ しないならどうぞ。",
+      "あ、待って。……何でもない。何でもないってば。",
+      "……本当に開ける気なら、止めないけど。……止めてるけど。"
     ],
     encourage: [
       "いいじゃん、そこ開けなよ。おすすめ。",
@@ -776,14 +827,31 @@ var JA_DATA = {
       "うんうん、それがいいと思う。……あたしは応援してる。",
       "開けな開けな。……面白いもの出てくるかもよ。",
       "その選択、嫌いじゃない。……ほら、遠慮しないで。",
-      "……いい勘してるじゃん。開けてみな。"
+      "……いい勘してるじゃん。開けてみな。",
+      "そこ、いいと思う。開けなよ。",
+      "へえ、その場所？ ……早く開けて。",
+      "うん、そこにしな。あたしは止めない。",
+      "開けちゃいなよ。面白いこと起きるかも。",
+      "……いい勘。ほら、遠慮しないで。",
+      "そこ開けたら、すっきりするよ。たぶん。",
+      "いいじゃん。あたしも見たい、それ。",
+      "……迷ってないで開けな。おすすめだよ。",
+      "その選択、好き。……ほら、早く。"
     ],
     neutral: [
       "……ふーん。開けるなら開ければ。",
       "へえ。……あたしは見てるだけ。",
       "……どうぞ。止めないよ。",
       "ふーん、そこね。……何も言わない。",
-      "……好きにしな。あたしは関係ないし。"
+      "……好きにしな。あたしは関係ないし。",
+      "……ふーん。どうぞ。",
+      "へえ。……あたしは何も言わない。",
+      "……開けるなら、勝手にしな。",
+      "ふーん、そこね。……別に。",
+      "……好きにしなよ。止めない。",
+      "あ、そう。……見てるだけ。",
+      "……どうでもいい。早く決めな。",
+      "へえ。……反応、期待した？"
     ]
   },
   feintGestures: {
@@ -791,17 +859,33 @@ var JA_DATA = {
       "（慌てて身を乗り出した）\n",
       "（視線が一瞬、そこに吸い付いた）\n",
       "（拳をぎゅっと握り直した）\n",
-      "（急に無口になった）\n"
+      "（急に無口になった）\n",
+      "（慌てて手を伸ばしかけた）\n",
+      "（息を呑んで、身を固くした）\n",
+      "（目が一瞬、大きく開いた）\n",
+      "（机に手をついて、身を乗り出した）\n",
+      "（唇を噛んで、視線を逸らした）\n",
+      "（急に笑うのをやめた）\n"
     ],
     encourage: [
       "（大げさに笑いながら、顎で示した）\n",
       "（にやにやしながら、拳を差し出した）\n",
-      "（机を指でとんとん叩いて、急かしている）\n"
+      "（机を指でとんとん叩いて、急かしている）\n",
+      "（にやっと笑って、顎をしゃくった）\n",
+      "（大げさに手を広げて、どうぞと示した）\n",
+      "（楽しそうに机を叩いた）\n",
+      "（拳をこちらへ差し出した）\n",
+      "（目を細めて、笑いをこらえている）\n"
     ],
     neutral: [
       "（そっぽを向いた）\n",
       "（退屈そうに、拳を机に置いた）\n",
-      "（視線をそらして、あくびをした）\n"
+      "（視線をそらして、あくびをした）\n",
+      "（あくびをして、頬杖をついた）\n",
+      "（視線を天井へ逃がした）\n",
+      "（退屈そうに指先を見た）\n",
+      "（肩をすくめて、そっぽを向いた）\n",
+      "（何も言わず、瞬きをした）\n"
     ]
   },
   askAnswers: {
@@ -809,19 +893,37 @@ var JA_DATA = {
       "{spot}？ 鍵があるよ。……聞いたからには、信じなよ。",
       "うん、{spot}は鍵。……あたしが嘘つくと思う？",
       "{spot}ね。鍵だよ、鍵。……開けて確かめな。",
-      "……{spot}は当たり。鍵。……これ以上は言わない。"
+      "……{spot}は当たり。鍵。……これ以上は言わない。",
+      "{spot}は鍵だよ。……聞いたんだから、信じなよ。",
+      "うん、{spot}が当たり。鍵。……嘘だと思う？",
+      "{spot}ね。鍵がある。……開けて確かめたら？",
+      "……{spot}は鍵。以上。文句ある？",
+      "{spot}に鍵、隠したよ。……あたし、正直でしょ。",
+      "あたりは{spot}。鍵だよ。……信じないなら他にしな。"
     ],
     empty: [
       "{spot}は空っぽ。開けたらがっかりするよ。",
       "ううん、{spot}には何もない。……残念でした。",
       "{spot}ね。空だよ。……あたしは嘘ついてない。たぶん。",
-      "……{spot}は外れ。空。信じるかどうかは自由だけど。"
+      "……{spot}は外れ。空。信じるかどうかは自由だけど。",
+      "{spot}は空だよ。何も入ってない。",
+      "ううん、{spot}は外れ。空っぽ。",
+      "{spot}ね。空。……開けても無駄だよ。",
+      "……{spot}には何もない。残念でした。",
+      "{spot}は空。あたしは嘘ついてない。……たぶん。",
+      "外れは{spot}。空だよ。……他を考えな。"
     ],
     trap: [
       "{spot}は罠だよ。開けたら痛い目見る。……警告したからね。",
       "うん、{spot}は罠。……あんたのハート、減っちゃうよ。",
       "{spot}ね。いたずらが仕込んである。……開けるなら自己責任で。",
-      "……{spot}はやめときな。罠だから。ほんとだって。"
+      "……{spot}はやめときな。罠だから。ほんとだって。",
+      "{spot}は罠だよ。開けたら痛い目見るかも。",
+      "うん、{spot}にいたずらが仕込んである。……警告したよ。",
+      "{spot}ね。罠。……開けるなら覚悟して。",
+      "……{spot}はやめときな。罠だから。",
+      "{spot}は罠。ハート、減っちゃうよ。",
+      "罠は{spot}。……あたし、親切に教えたからね。"
     ]
   },
   askGestures: [
@@ -829,7 +931,14 @@ var JA_DATA = {
     "（袖口を引っ張りながら答えた）\n",
     "（視線をそらして答えた）\n",
     "（唇を噛んで答えた）\n",
-    ""
+    "",
+    "（髪先を指で巻きながら答えた）\n",
+    "（机を指で叩きながら答えた）\n",
+    "（目を細めて答えた）\n",
+    "（小さく笑って答えた）\n",
+    "（肩をすくめて答えた）\n",
+    "（拳を見つめたまま答えた）\n",
+    "（頬杖をついて答えた）\n"
   ],
   provokeLeads: [
     "……は？ あたしが焦ってるって？ 違うし。\n",
@@ -837,7 +946,16 @@ var JA_DATA = {
     "挑発のつもり？ ……効いてない。効いてないってば。\n",
     "……うるさい。あたしは全部分かってるの。\n",
     "へえ、言ってくれるじゃん。……じゃあ教えてあげる。\n",
-    "……意地になってない。なってないけど、言うけど。\n"
+    "……意地になってない。なってないけど、言うけど。\n",
+    "……は？ あたしを怒らせたつもり？\n",
+    "言ってくれるじゃん。……じゃあ、言うけど。\n",
+    "……うるさい。あたしは冷静だよ。冷静。\n",
+    "挑発、効いてない。……効いてないってば。\n",
+    "……あんた、性格悪いね。……あたしもだけど。\n",
+    "へえ、余裕だね。……こっちも余裕だよ。\n",
+    "……意地になってない。なってないけど、聞きな。\n",
+    "あんたに言われたくない。……でも、言う。\n",
+    "……くっ。分かった、教える。少しだけ。\n"
   ],
   provokeSlips: [
     "{spot}だけは、やめてって言ってるでしょ。……あ。",
@@ -845,29 +963,61 @@ var JA_DATA = {
     "{spot}はやめときな。理由は言わない。……言っちゃった。",
     "……{spot}には触るな。……何でもない。何でもないってば。",
     "{spot}を選ばれたら、あたしの負け。……口が滑った。",
-    "他にしなよ。{spot}以外なら、どれでもいいから。……あ。"
+    "他にしなよ。{spot}以外なら、どれでもいいから。……あ。",
+    "{spot}だけは開けないで。……あ、今のなし。",
+    "{spot}のことは聞くな。……言っちゃった。",
+    "……{spot}を選ぶのだけは、やめて。理由は秘密。",
+    "{spot}以外にしなよ。……お願いだから。……あ。",
+    "……{spot}、見ないで。……何でもないってば。",
+    "{spot}を開けられたら困るの。……口が滑った。",
+    "他にしな。{spot}は、だめ。……理由は言わない。",
+    "……{spot}には近づくな。……あ、言いすぎた。",
+    "{spot}だけは勘弁して。……今の、聞かなかったことにして。"
   ],
   provokeVague: [
     "……また挑発？ もう慣れた。何も言わないよ。",
     "はいはい。……あたしはもう乗らない。",
-    "……その手はもう効かない。残念でした。"
+    "……その手はもう効かない。残念でした。",
+    "……また挑発？ 慣れたよ。何も言わない。",
+    "はいはい、効いてない。……残念でした。",
+    "……その言い方、もう聞き飽きた。",
+    "へえ。……あたしは乗らないよ。",
+    "……挑発する暇があったら、考えなよ。"
   ],
   waitLines: [
     "……ねえ、まだ？ 退屈なんだけど。",
     "黙って見てるだけ？ ……あんた、変な人。",
     "……はあ。早く選びなよ。……あ、視線、バレた？",
     "待つの、好きなの？ ……あたしは退屈。ほんとに退屈。",
-    "……何見てるの。手を見なよ、手。……あたしの顔じゃないってば。"
+    "……何見てるの。手を見なよ、手。……あたしの顔じゃないってば。",
+    "……ねえ、まだ決まらないの？",
+    "黙ってると、あたしが喋ると思った？",
+    "……はあ。退屈。ほんとに退屈。",
+    "あんた、待つの好きだね。……あたしは嫌い。",
+    "……何か言いなよ。沈黙、苦手なんだけど。",
+    "ねえ、早く。……視線、バレてないよね？",
+    "……じっと見られると、落ち着かない。",
+    "待ってる間に、あたしのこと考えてた？ ……冗談。"
   ],
   waitGestures: [
     "（退屈そうに、視線が{spot}へ泳いだ）\n",
     "（ピアスに触れながら、{spot}を見た）\n",
     "（机を指で叩きながら、{spot}をちらりと見た）\n",
-    "（あくびの途中で、{spot}に目が行った）\n"
+    "（あくびの途中で、{spot}に目が行った）\n",
+    "（頬杖をついたまま、{spot}をちらりと見た）\n",
+    "（髪をいじりながら、{spot}へ視線を落とした）\n",
+    "（退屈そうに伸びをして、{spot}を見た）\n",
+    "（唇を噛んで、{spot}を一瞬だけ見た）\n",
+    "（机を叩く指が止まり、視線が{spot}へ向いた）\n",
+    "（そっぽを向いたつもりが、{spot}を見ていた）\n"
   ],
   waitVague: [
     "……また待つの？ あたしも待つよ。……視線は動かさない。",
-    "はいはい、沈黙ね。……もう慣れた。何も漏らさないよ。"
+    "はいはい、沈黙ね。……もう慣れた。何も漏らさないよ。",
+    "……また待つの？ あたしも黙るよ。",
+    "はいはい、沈黙ね。……視線は動かさない。",
+    "……待っても何も出ないよ。慣れたから。",
+    "へえ、我慢比べ？ ……あたしは負けない。"
   ],
   keyLines: [
     "……は？ 当てたの？ ……ちょっと、今のなし。",
@@ -877,7 +1027,19 @@ var JA_DATA = {
     "……認めるよ、あんたの勝ち。……悔しいけど。",
     "え、今の分かったの？ ……あたしの様子、読んでた？",
     "……心の錠前、開いちゃった。責任取ってよね。",
-    "ふーん。……あんたには敵わないかも。……かも、だからね。"
+    "ふーん。……あんたには敵わないかも。……かも、だからね。",
+    "……くっ。当てられた。……悔しい。",
+    "え、ほんとに当てたの？ ……あんた、怖い。",
+    "……認める。あんたの読み、合ってた。……悔しいけど。",
+    "鍵、出ちゃったね。……照れてないってば。",
+    "……はあ。あたしの嘘、見抜かれた。",
+    "へえ、やるじゃん。……次は騙すから。",
+    "……心の錠前、開いた音がした。……気のせいじゃない。",
+    "あんた、あたしのこと分かりすぎ。……ちょっと嬉しい。嘘。",
+    "……負けた。でも、悪くない気分。……内緒だよ。",
+    "くっ、そこまで読む？ ……あんたには敵わないかも。",
+    "……鍵、渡すよ。……大事にしなよ。",
+    "え、今の分かったの？ ……あたし、漏らしてた？"
   ],
   emptyLines: [
     "あは、空っぽ。あんた、弱すぎ。",
@@ -885,11 +1047,24 @@ var JA_DATA = {
     "え、今の信じたの？ ……空だよ、そこ。",
     "残念でした。……あたしの誘導、効いたみたいだね。",
     "ふーん、そこ選ぶんだ。……センス、ないかも。",
-    "空っぽー。……でもハートは減らないから、優しいでしょ。"
+    "空っぽー。……でもハートは減らないから、優しいでしょ。",
+    "あは、空っぽ。残念でした。",
+    "ぷっ。何もない所、開けちゃったね。",
+    "え、そこ信じたの？ ……空だよ。",
+    "ふーん、外れ。あんた、弱いね。",
+    "空っぽー。……でも、次があるよ。",
+    "残念。あたしの誘導、効いたみたい。",
+    "へえ、そこ選ぶんだ。……センスないかも。",
+    "あはは、空。……顔、面白い。",
+    "外れだよ。……ハートは減らないから、優しいでしょ。"
   ],
   trapFlavors: [
     "（画鋲が立っていて、指に刺さった）\n",
-    "（びっくり虫が飛び出してきた）\n"
+    "（びっくり虫が飛び出してきた）\n",
+    "（紙吹雪が顔に飛んできた）\n",
+    "（ゴムの蛇が飛び出してきた）\n",
+    "（びっくり箱の人形が跳ね上がった）\n",
+    "（水鉄砲の霧がかかった）\n"
   ],
   trapLines: [
     "あははは！ 罠だよ、それ。あんたの顔、最高。",
@@ -897,7 +1072,16 @@ var JA_DATA = {
     "え、今の信じたの？ 罠に一直線じゃん。",
     "はい、ハート1つ没収。……あたしは警告したよ？ してないけど。",
     "あは、見事に罠。……あんた、素直すぎるんだよ。",
-    "罠、開けちゃったね。……大げさに笑うけど、悪気はないよ。たぶん。"
+    "罠、開けちゃったね。……大げさに笑うけど、悪気はないよ。たぶん。",
+    "あはは、罠だよ。見事に引っかかったね。",
+    "はい、罠。……あんた、素直すぎる。",
+    "え、信じちゃったの？ 罠まっしぐらじゃん。",
+    "引っかかった！ ……ごめん、笑いすぎた。",
+    "罠、開けちゃったね。ハート1つ、もらうよ。",
+    "あは、最高の顔。……悪気はないよ、たぶん。",
+    "残念、罠でした。……あたしは警告したよ？ してないけど。",
+    "ふふ、あんたの負け。……大丈夫？ 痛くない？",
+    "罠だよ、それ。……次は気をつけな。"
   ],
   honne: [
     "……錠前、全部開けちゃったね。……今日はね、来てくれて、ちょっと嬉しかったんだよ。",
@@ -907,7 +1091,19 @@ var JA_DATA = {
     "あたしの反応、全部覚えてくれたんだ。……そういうの、弱いんだよ、あたし。",
     "……強がってるだけだよ、あたしは。ほんとは、誰かに分かってほしかった。……あんたで良かった。",
     "次に来たら、プリン半分あげる。……半分だけ。でも、それがあたしの精一杯の本音。",
-    "……錠前、開けっぱなしにしとく。あんただけは、ノックなしで入っていいよ。……特別だからね。"
+    "……錠前、開けっぱなしにしとく。あんただけは、ノックなしで入っていいよ。……特別だからね。",
+    "……錠前、全部開いたね。あんたの前だと、嘘が下手になる。……それでいいのかも。",
+    "あたしのこと、ちゃんと見てくれたんだ。……そういう人、初めてかも。",
+    "……次も来て。待ってるなんて言わないけど、待ってる。……内緒。",
+    "嘘つくのは得意だけど、本音は苦手。……あんたには、少しだけ言える。",
+    "……あんたが来る日は、鍵を隠すのが楽しいんだ。……変だよね、あたし。",
+    "強がってただけだよ。ほんとは、見つけてほしかった。……ありがとう。",
+    "……あたしの反応、覚えてくれたの嬉しい。……照れてないってば。少しだけ。",
+    "次に来たら、隣に座っていいよ。……今日だけ特別。次も特別かも。",
+    "……心の錠前、開けっぱなしにする。あんただけだよ。……約束。",
+    "あんたには敵わないね。……でも、負けるの悪くない。あんたになら。",
+    "……帰る前に、もう少しだけいて。……理由は言わない。",
+    "あたしの本音、聞いたからには責任取って。……また来て、それでいい。"
   ],
   gameoverLines: [
     "ハート、全部なくなっちゃったね。……また明日ね。あたしは逃げないから。",
@@ -915,11 +1111,56 @@ var JA_DATA = {
     "……罠に引っかかりすぎ。でも、諦めないで来たのは認める。……また明日ね。",
     "……もう終わり？ ……あたしはまだ、ここにいるけど。……また明日ね。来なかったら、拗ねるから。",
     "今日はここまで。……帰るの、ちょっと早い気がする。……また明日ね。鍵、隠して待ってる。",
-    "……あんたのハート、全部もらっちゃった。……返してほしかったら、また明日ね。あたし、待ってる。"
+    "……あんたのハート、全部もらっちゃった。……返してほしかったら、また明日ね。あたし、待ってる。",
+    "今日はあたしの勝ち。……また明日ね。鍵、隠して待ってる。",
+    "ハート、なくなっちゃったね。……また明日ね。逃げないから。",
+    "……もう終わり？ また明日ね。来なかったら拗ねるよ。",
+    "罠に引っかかりすぎ。……でも、また明日ね。次は当ててみな。",
+    "今日はここまで。……また明日ね。両手、握って待ってる。",
+    "あんたのハート、全部もらった。……返してほしかったら、また明日ね。",
+    "……帰るの、早い気がする。また明日ね。あたしはここにいる。",
+    "負けちゃったね。……また明日ね。あたし、待ってるかも。",
+    "今日は疲れたでしょ。……また明日ね。ゆっくり休んで。"
   ],
   clearLines: [
     "……もう一回だけ、ね。……あんたとなら、また騙し合ってもいい。",
-    "……帰るの？ ……まあ、また来なよ。鍵、隠して待ってる。"
+    "……帰るの？ ……まあ、また来なよ。鍵、隠して待ってる。",
+    "……もう一回だけ付き合って。……あんたとなら、また騙し合える。",
+    "帰るの？ ……また来なよ。鍵、隠して待ってる。",
+    "……次はもっと難しくする。……それでも来て。",
+    "あたしの本音、内緒だよ。……また明日ね。"
+  ],
+  revealRegret: [
+    "……くっ、読まれてた。",
+    "はあ……。あんた、鋭いね。",
+    "……悔しい。認めるけど、悔しい。",
+    "え、そこまで分かってたの？",
+    "……あたしの負け。……次は騙す。",
+    "くっ、様子まで読むなんて。",
+    "……照れるから、見ないで。",
+    "認めるよ。……あんたの勝ち。",
+    "……嘘、見抜かれた。悔しい。",
+    "へえ、やるじゃん。……悔しいけど。"
+  ],
+  revealSmug: [
+    "ふふ、あたしの勝ち。",
+    "あは、引っかかったね。",
+    "へえ、そこ選ぶんだ。残念。",
+    "ふーん、あんたはまだまだだね。",
+    "あたしの誘導、効いたみたい。",
+    "ぷっ。顔、面白い。",
+    "残念でした。……次、頑張りな。",
+    "ふふ、読めなかったね、あたしのこと。",
+    "あんた、素直すぎるんだよ。",
+    "はい、あたしの勝ち。……悔しい？"
+  ],
+  askFatigueLines: [
+    "……また聞くの？ 慣れたよ。\n",
+    "はいはい、質問ね。……答えるけど。\n",
+    "……しつこいね、あんた。\n",
+    "またそれ？ ……まあ、答えてあげる。\n",
+    "……聞き飽きた、その質問。\n",
+    "へえ、また聞くんだ。……しょうがないな。\n"
   ],
   /* オープニング（タイトルから本編の間、スキップ可）。
      出会い→金の鍵を隠す→当てたら心の錠前が開く、までを7行で。
@@ -957,17 +1198,35 @@ var EN_DATA = {
     careless: [
       "(She yawns hugely, her fists loose and lazy)\nHaah... Where did I hide the key again? ...Kidding, I remember. One of my hands, or my hair. Guess.",
       "(She rubs her sleepy eyes and leans on the table)\nI'm sleepy today... But I hid the key. Right hand, left hand, or in my hair. Take a guess.",
-      "(Stifling a yawn, she holds out her fists loosely)\nSigh... Think I'm off my guard? ...You can think that. The key is in one of three places."
+      "(Stifling a yawn, she holds out her fists loosely)\nSigh... Think I'm off my guard? ...You can think that. The key is in one of three places.",
+      "(Half-closing her eyes, she rests her loose fists on the table)\n...I'm sleepy. But I hid the key. Right hand, left hand, or in my hair. ...Go on, guess. I'm awake.",
+      "(Yawning, she flexes her fingers lazily)\nHaah... My head isn't working today. ...I remember where the key is. Probably.",
+      "(Chin in her hand, she looks at you vaguely)\n...Hey, find it quickly. When we're done, I'm taking a nap. The key is in one of three places.",
+      "(Blinking sleepily, her fists have no strength in them)\n...Your face looks blurry. ...Kidding. I hid the key properly.",
+      "(She almost flops onto the table, then jerks herself upright)\n...I'm not sleeping. I'm not. The key is in one of my hands, or my hair.",
+      "(Rolling her shoulders wearily, she holds out her fists loosely)\nSigh... I might not be able to try my best today. ...That makes it easier for you, right?"
     ],
     guarded: [
       "(Her shoulders are tense, fists clenched tight, eyes sharp)\nYou're not fooling me today. ...The key is in my right hand, my left hand, or my hair. You'd better be ready.",
       "(On guard, she stares straight at you, fists tight)\n...I'm watching your eyes. I'm not leaking where the key is that easily.",
-      "(Lips pressed tight, she grips her fists hard)\nI'm serious today. ...Every lie and every truth is calculated."
+      "(Lips pressed tight, she grips her fists hard)\nI'm serious today. ...Every lie and every truth is calculated.",
+      "(Sitting up straight, fists clenched hard, her eyes are sharp)\n...I'm not backing down today. The key is in my right hand, my left hand, or my hair. Try reading me.",
+      "(She sits at a distance and stares straight at you)\nWatch how I'm acting closely. ...I've made sure watching won't tell you anything, though.",
+      "(Fists tight right down to her fingertips, she sets them on the table)\n...I've mixed lies in with the truth. The key is in one of three places. Don't let me throw you off.",
+      "(Brows drawn together, still on guard, she clenches her fists again)\nI'm not going easy on you today. ...Find the key if you think you can.",
+      "(Lips pressed tight, she doesn't look away)\n...I can see everything you're looking at. I'm not leaking where the key is.",
+      "(Still on guard, she lets out a small breath)\n...I'm not letting my guard down. Right hand, left hand, or hair. Let's test how well you read me."
     ],
     clingy: [
       "(She leans across the table, close, almost grabbing your sleeve)\nHey, stay with me a long time today. ...The key is in my right hand, my left hand, or my hair. I hid it properly.",
       "(She moves closer and stares at you)\n...I was waiting for you to come. Can you find the key? If you do, you can come closer.",
-      "(Fiddling with her sleeve, she fidgets her way closer)\nI'm not letting you leave today. ...The key is in one of three places. Go on, look."
+      "(Fiddling with her sleeve, she fidgets her way closer)\nI'm not letting you leave today. ...The key is in one of three places. Go on, look.",
+      "(Leaning in, she quietly grabs your sleeve)\nHey, don't let this end too quickly today. ...The key is in my right hand, my left hand, or my hair.",
+      "(She moves her seat closer and peers into your face)\n...You came again today. That makes me happy. ...Kidding. Go on, look for the key.",
+      "(Tapping the table with her fingertips, she closes the distance)\nHey, hey, pay attention to me. ...The key is in one of three places. Find it, and you can pay me even more attention.",
+      "(Fidgeting with her hair, she watches you from close by)\n...It's not time for you to leave yet, right? The key is in one of my hands, or my hair. Take your time looking.",
+      "(Tugging your sleeve, she won't let go)\nEven if I win today, stay for one more. ...I hid the key.",
+      "(Close enough to press her cheek to yours, she smiles a little)\n...I've memorized how you read me. Do you know where the key is? Get it right and I'll praise you."
     ]
   },
   openingClaims: {
@@ -975,17 +1234,33 @@ var EN_DATA = {
       "I'll tell you upfront. The key is in my {spot}. ...Believe me?",
       "The key is in my {spot}. ...Or maybe I'm lying.",
       "Here's a hint. The key is in my {spot}. ...Aren't I nice?",
-      "Go on, ask to see my {spot}. The key will come out. Probably."
+      "Go on, ask to see my {spot}. The key will come out. Probably.",
+      "I'll tell you first. My {spot} has the key. ...If you doubt me, open somewhere else.",
+      "My {spot} looks suspicious, doesn't it? That's because the key is there. ...Probably.",
+      "I'm honest, you know. The key is in my {spot}. ...Today, at least.",
+      "Open my {spot} and it's over. It's the key. ...You've got that I-don't-believe-you face.",
+      "One hint only. The key is in my {spot}. ...The rest is up to you.",
+      "Want me to show you my {spot}? The key might come out. ...Might."
     ],
     empty: [
       "I'll tell you upfront. My {spot} is empty. Nothing there.",
       "There's nothing in my {spot}. ...Pick somewhere else unless you like wasting your time.",
-      "Hint: my {spot} is empty. ...No idea if that's true, though."
+      "Hint: my {spot} is empty. ...No idea if that's true, though.",
+      "My {spot} is empty. Open it and nothing comes out. ...A waste of time.",
+      "I'll say it first: there's nothing in my {spot}. ...Aren't I kind?",
+      "My {spot} is a miss. Empty. ...Whether you believe me is up to you.",
+      "My {spot} will only disappoint you. It's empty.",
+      "Hint: my {spot} is empty. ...Think about somewhere else."
     ],
     trap: [
       "I'll tell you upfront. My {spot} is a trap. There's a prank hidden there.",
       "My {spot} is a trap. ...Weird of me to warn you, right?",
-      "Consider yourself warned. Leave my {spot} alone, it's a trap. ...Whether you believe me is up to you."
+      "Consider yourself warned. Leave my {spot} alone, it's a trap. ...Whether you believe me is up to you.",
+      "My {spot} is a trap. Open it and you'll get a surprise. ...I warned you.",
+      "I'll say it first. There's a prank hidden in my {spot}. ...Believe me?",
+      "Leave my {spot} alone. It's a trap. ...I'm the one telling you.",
+      "Open my {spot} and you'll lose a heart. It's a trap. ...At your own risk, though.",
+      "This isn't a hint, it's a warning. My {spot} is a trap. ...The rest is up to you."
     ]
   },
   feintReactions: {
@@ -995,7 +1270,16 @@ var EN_DATA = {
       "...Huh? Did my hand just twitch? You imagined it.",
       "Hey, that doesn't count. ...Think it over one more time?",
       "...Are you sure about that one? Don't blame me if you regret it.",
-      "Wait, wait. ...It's weird that I'd stop you, right? ...It's not weird."
+      "Wait, wait. ...It's weird that I'd stop you, right? ...It's not weird.",
+      "...Wait. Are you serious?",
+      "Oh, hold on. ...Can we pretend that didn't happen?",
+      "...You're opening that one? Really?",
+      "Wait, wait. ...It's rare for me to stop you, isn't it?",
+      "...Huh? Did you see my hand shake? You imagined it.",
+      "Hold on. ...Why don't you think it over a little more?",
+      "...You won't regret that one? If not, go ahead.",
+      "Oh, wait. ...It's nothing. It's nothing, okay?",
+      "...If you really mean to open it, I won't stop you. ...I am stopping you, though."
     ],
     encourage: [
       "Nice, open that one. I recommend it.",
@@ -1003,14 +1287,31 @@ var EN_DATA = {
       "Yeah, yeah, that one sounds good. ...I'm rooting for you.",
       "Open it, open it. ...Something fun might come out.",
       "I don't hate that choice. ...Come on, don't hold back.",
-      "...Good instincts. Open it."
+      "...Good instincts. Open it.",
+      "That one sounds good. Open it.",
+      "Huh, that spot? ...Hurry up and open it.",
+      "Yeah, go with that one. I'm not stopping you.",
+      "Go on, open it. Something fun might happen.",
+      "...Good instincts. Come on, don't hold back.",
+      "Open that one and you'll feel better. Probably.",
+      "Nice. I want to see that too.",
+      "...Stop hesitating and open it. I recommend it.",
+      "I like that choice. ...Come on, hurry."
     ],
     neutral: [
       "...Huh. Open it if you want.",
       "Oh. ...I'm just watching.",
       "...Go ahead. I'm not stopping you.",
       "Huh, that one. ...I'm not saying anything.",
-      "...Do what you want. It's not my problem."
+      "...Do what you want. It's not my problem.",
+      "...Huh. Go ahead.",
+      "Oh. ...I'm not saying anything.",
+      "...Open it if you want. Suit yourself.",
+      "Huh, that one. ...Whatever.",
+      "...Do what you want. I'm not stopping you.",
+      "Oh, really. ...I'm just watching.",
+      "...I don't care. Hurry up and decide.",
+      "Huh. ...Were you expecting a reaction?"
     ]
   },
   feintGestures: {
@@ -1018,17 +1319,33 @@ var EN_DATA = {
       "(She leans forward in a panic)\n",
       "(Her eyes snap to it for a split second)\n",
       "(She clenches her fist tight again)\n",
-      "(She suddenly goes quiet)\n"
+      "(She suddenly goes quiet)\n",
+      "(She almost reaches out in a panic)\n",
+      "(She catches her breath and goes stiff)\n",
+      "(Her eyes widen for a split second)\n",
+      "(She puts a hand on the table and leans in)\n",
+      "(She bites her lip and looks away)\n",
+      "(She suddenly stops laughing)\n"
     ],
     encourage: [
       "(She laughs a little too loud and nods at it)\n",
       "(Smirking, she holds her fist out to you)\n",
-      "(She taps the table, hurrying you along)\n"
+      "(She taps the table, hurrying you along)\n",
+      "(Smirking, she jerks her chin at it)\n",
+      "(She spreads her hands grandly, as if to say go ahead)\n",
+      "(She taps the table, looking delighted)\n",
+      "(She holds her fist out toward you)\n",
+      "(Eyes narrowed, she's holding back a laugh)\n"
     ],
     neutral: [
       "(She looks away)\n",
       "(Looking bored, she rests her fist on the table)\n",
-      "(She looks away and yawns)\n"
+      "(She looks away and yawns)\n",
+      "(She yawns and rests her chin in her hand)\n",
+      "(She lets her gaze escape to the ceiling)\n",
+      "(Looking bored, she studies her fingertips)\n",
+      "(She shrugs and looks away)\n",
+      "(She blinks without saying anything)\n"
     ]
   },
   askAnswers: {
@@ -1036,19 +1353,37 @@ var EN_DATA = {
       "My {spot}? The key is there. ...You asked, so believe me.",
       "Yeah, my {spot} has the key. ...You think I'd lie?",
       "My {spot}, huh. It's the key, the key. ...Open it and see.",
-      "...My {spot} is the winner. The key. ...That's all I'm saying."
+      "...My {spot} is the winner. The key. ...That's all I'm saying.",
+      "My {spot} has the key. ...You asked, so believe me.",
+      "Yeah, my {spot} is the winner. The key. ...Think I'm lying?",
+      "My {spot}, huh. The key is there. ...Why not open it and check?",
+      "...My {spot} has the key. That's all. Got a problem with that?",
+      "I hid the key in my {spot}. ...Aren't I honest?",
+      "The winner is my {spot}. It's the key. ...Pick somewhere else if you don't believe me."
     ],
     empty: [
       "My {spot} is empty. Open it and you'll be disappointed.",
       "Nope, there's nothing in my {spot}. ...Sorry.",
       "My {spot}, huh. It's empty. ...I'm not lying. Probably.",
-      "...My {spot} is a miss. Empty. Believe me or not, your call."
+      "...My {spot} is a miss. Empty. Believe me or not, your call.",
+      "My {spot} is empty. There's nothing in it.",
+      "Nope, my {spot} is a miss. Empty.",
+      "My {spot}, huh. Empty. ...Opening it is pointless.",
+      "...There's nothing in my {spot}. Too bad.",
+      "My {spot} is empty. I'm not lying. ...Probably.",
+      "The miss is my {spot}. It's empty. ...Think about somewhere else."
     ],
     trap: [
       "My {spot} is a trap. Open it and it hurts. ...I warned you.",
       "Yeah, my {spot} is a trap. ...You'll lose a heart, you know.",
       "My {spot}, huh. There's a prank hidden there. ...Open it at your own risk.",
-      "...Leave my {spot} alone. It's a trap. Seriously."
+      "...Leave my {spot} alone. It's a trap. Seriously.",
+      "My {spot} is a trap. Open it and it might hurt.",
+      "Yeah, there's a prank hidden in my {spot}. ...I warned you.",
+      "My {spot}, huh. A trap. ...Be ready if you open it.",
+      "...Leave my {spot} alone. It's a trap.",
+      "My {spot} is a trap. You'll lose a heart.",
+      "The trap is my {spot}. ...I was kind enough to tell you."
     ]
   },
   askGestures: [
@@ -1056,7 +1391,14 @@ var EN_DATA = {
     "(She answers while tugging at her sleeve)\n",
     "(She answers without meeting your eyes)\n",
     "(She answers biting her lip)\n",
-    ""
+    "",
+    "(She answers while twirling a lock of hair around her finger)\n",
+    "(She answers while tapping the table)\n",
+    "(She answers with her eyes narrowed)\n",
+    "(She answers with a small laugh)\n",
+    "(She answers with a shrug)\n",
+    "(She answers staring at her fist)\n",
+    "(She answers with her chin in her hand)\n"
   ],
   provokeLeads: [
     "...Huh? You think I'm panicking? I'm not.\n",
@@ -1064,7 +1406,16 @@ var EN_DATA = {
     "Is that supposed to provoke me? ...It's not working. It's not.\n",
     "...Shut up. I know exactly what's going on.\n",
     "Huh, look at you talking big. ...Fine, I'll tell you.\n",
-    "...I'm not getting worked up. I'm not, but listen.\n"
+    "...I'm not getting worked up. I'm not, but listen.\n",
+    "...Huh? Are you trying to make me angry?\n",
+    "Look at you talking big. ...Fine, I'll say it.\n",
+    "...Shut up. I'm calm. Calm.\n",
+    "Provoking me isn't working. ...It isn't, okay?\n",
+    "...You've got a nasty personality. ...So do I, though.\n",
+    "Huh, you're relaxed. ...So am I.\n",
+    "...I'm not worked up. I'm not, but hear me out.\n",
+    "You're the last person I want to hear that from. ...But I'll say it.\n",
+    "...Ugh. Fine, I'll tell you. Just a little.\n"
   ],
   provokeSlips: [
     "I told you, leave my {spot} alone. ...Ah.",
@@ -1072,29 +1423,61 @@ var EN_DATA = {
     "Leave my {spot} alone. I'm not saying why. ...I just said it, didn't I.",
     "...Don't touch my {spot}. ...It's nothing. It's nothing, okay?",
     "If you pick my {spot}, I lose. ...That slipped out.",
-    "Pick somewhere else. Anything but my {spot} is fine. ...Ah."
+    "Pick somewhere else. Anything but my {spot} is fine. ...Ah.",
+    "Just don't open my {spot}. ...Ah, forget that.",
+    "Don't ask about my {spot}. ...I said it, didn't I.",
+    "...Just don't pick my {spot}. The reason is a secret.",
+    "Pick anywhere but my {spot}. ...Please. ...Ah.",
+    "...Don't look at my {spot}. ...It's nothing, okay?",
+    "It'd be a problem if you opened my {spot}. ...That slipped out.",
+    "Pick somewhere else. My {spot} is off limits. ...I'm not saying why.",
+    "...Stay away from my {spot}. ...Ah, I said too much.",
+    "Spare me my {spot}, at least. ...Forget you heard that."
   ],
   provokeVague: [
     "...Provoking me again? I'm used to it. I'm not saying anything.",
     "Yeah, yeah. ...I'm not taking the bait anymore.",
-    "...That trick doesn't work anymore. Too bad."
+    "...That trick doesn't work anymore. Too bad.",
+    "...Provoking me again? That doesn't work on me anymore.",
+    "Yeah, yeah, it's not working. ...Too bad.",
+    "...I'm tired of hearing you say it like that.",
+    "Huh. ...I'm not taking the bait.",
+    "...If you've got time to provoke me, use it to think."
   ],
   waitLines: [
     "...Hey, are you done yet? I'm bored.",
     "You're just going to stare? ...You're a weird one.",
     "...Sigh. Just pick one already. ...Wait, did you see where I was looking?",
     "You like waiting? ...I'm bored. Seriously bored.",
-    "...What are you looking at? Look at my hands. ...Not my face."
+    "...What are you looking at? Look at my hands. ...Not my face.",
+    "...Hey, still can't decide?",
+    "Did you think staying quiet would make me talk?",
+    "...Sigh. Bored. Seriously bored.",
+    "You like waiting, huh. ...I hate it.",
+    "...Say something. I'm bad with silence.",
+    "Hey, hurry up. ...You didn't see where I was looking, right?",
+    "...Being stared at makes me restless.",
+    "Were you thinking about me while you waited? ...Kidding."
   ],
   waitGestures: [
     "(Looking bored, her eyes drift to her {spot})\n",
     "(Touching her earring, she glances at her {spot})\n",
     "(Tapping the table, she sneaks a look at her {spot})\n",
-    "(Mid-yawn, her eyes land on her {spot})\n"
+    "(Mid-yawn, her eyes land on her {spot})\n",
+    "(Chin in her hand, she glances at her {spot})\n",
+    "(Fiddling with her hair, she lets her gaze fall to her {spot})\n",
+    "(Stretching with boredom, she looks at her {spot})\n",
+    "(Biting her lip, she looks at her {spot} for just a moment)\n",
+    "(Her tapping finger stops, and her gaze turns to her {spot})\n",
+    "(Meaning to look away, she ends up looking at her {spot})\n"
   ],
   waitVague: [
     "...Waiting again? I'll wait too. ...My eyes aren't moving.",
-    "Yeah, yeah, silence. ...I'm used to it. I'm not giving anything away."
+    "Yeah, yeah, silence. ...I'm used to it. I'm not giving anything away.",
+    "...Waiting again? I'll stay quiet too.",
+    "Yeah, yeah, silence. ...My eyes aren't moving.",
+    "...Waiting won't get you anything. I'm used to it.",
+    "Huh, a patience contest? ...I'm not losing."
   ],
   keyLines: [
     "...Huh? You got it? ...Hey, that doesn't count.",
@@ -1104,7 +1487,19 @@ var EN_DATA = {
     "...Fine, I admit it. You win. ...It still stings.",
     "Wait, you figured that out? ...You were reading how I act today?",
     "...A lock on my heart just opened. Take responsibility.",
-    "Huh. ...Maybe I can't beat you. ...Maybe. That's all."
+    "Huh. ...Maybe I can't beat you. ...Maybe. That's all.",
+    "...Ugh. You got it. ...That stings.",
+    "Wait, you really got it? ...You're scary.",
+    "...I admit it. Your read was right. ...It still stings.",
+    "The key came out. ...I'm not blushing, okay?",
+    "...Sigh. You saw through my lie.",
+    "Huh, not bad. ...I'll fool you next time.",
+    "...I heard a lock on my heart open. ...That wasn't my imagination.",
+    "You understand me too well. ...I'm a little happy. Kidding.",
+    "...I lost. But it doesn't feel bad. ...Keep that secret.",
+    "Ugh, you read that far? ...Maybe I can't beat you.",
+    "...I'll give you the key. ...Take good care of it.",
+    "Wait, you figured that out? ...Was I giving it away?"
   ],
   emptyLines: [
     "Ha, it's empty. You're so bad at this.",
@@ -1112,11 +1507,24 @@ var EN_DATA = {
     "Wait, you actually believed that? ...It's empty.",
     "Too bad. ...Looks like my little nudge worked.",
     "Huh, that's the one you picked. ...Your instincts might be hopeless.",
-    "Emptyyy. ...But you don't lose a heart, so aren't I nice?"
+    "Emptyyy. ...But you don't lose a heart, so aren't I nice?",
+    "Ha, empty. Too bad.",
+    "Pfft. You opened the spot with nothing in it.",
+    "Wait, you believed that? ...It's empty.",
+    "Huh, a miss. You're bad at this.",
+    "Emptyyy. ...But there's always next time.",
+    "Too bad. Looks like my little nudge worked.",
+    "Huh, that's your pick? ...Your gut might be hopeless.",
+    "Ahaha, empty. ...Your face is priceless.",
+    "It's a miss. ...But you don't lose a heart, so aren't I nice?"
   ],
   trapFlavors: [
     "(A thumbtack was standing there, and it pricks your finger)\n",
-    "(A surprise bug springs out at you)\n"
+    "(A surprise bug springs out at you)\n",
+    "(Confetti flies into your face)\n",
+    "(A rubber snake springs out at you)\n",
+    "(A jack-in-the-box doll pops up)\n",
+    "(A mist from a water pistol sprays you)\n"
   ],
   trapLines: [
     "Ahahaha! That's a trap. Your face is priceless.",
@@ -1124,7 +1532,16 @@ var EN_DATA = {
     "Wait, you actually believed that? You went straight for the trap.",
     "And that's one heart confiscated. ...I warned you, didn't I? I didn't, though.",
     "Ha, a perfect trap. ...You're way too trusting.",
-    "You opened the trap. ...I laugh big, but I mean no harm. Probably."
+    "You opened the trap. ...I laugh big, but I mean no harm. Probably.",
+    "Ahaha, it's a trap. You fell for it perfectly.",
+    "And that's a trap. ...You're way too trusting.",
+    "Wait, you believed that? Straight for the trap, huh.",
+    "You fell for it! ...Sorry, I laughed too hard.",
+    "You opened the trap. I'll take one heart.",
+    "Ha, that face is the best. ...I mean no harm, probably.",
+    "Too bad, it was a trap. ...I warned you, didn't I? I didn't, though.",
+    "Heh, you lose. ...Are you okay? Does it hurt?",
+    "That's a trap. ...Be careful next time."
   ],
   honne: [
     "...You opened every lock. ...I was actually a little happy you came today.",
@@ -1134,7 +1551,19 @@ var EN_DATA = {
     "You memorized all my reactions. ...I'm weak to that kind of thing.",
     "...I'm just putting on a brave face. I really wanted someone to understand me. ...I'm glad it was you.",
     "Next time you come, I'll give you half my pudding. ...Only half. But that's the most honest I can be.",
-    "...I'll leave the locks open. You can come in without knocking. ...You're special, okay?"
+    "...I'll leave the locks open. You can come in without knocking. ...You're special, okay?",
+    "...You opened every lock. Around you, I get worse at lying. ...Maybe that's fine.",
+    "You really watched me properly. ...You might be the first person like that.",
+    "...Come again. I won't say I'll be waiting, but I'll be waiting. ...Keep that secret.",
+    "I'm good at lying, but bad at being honest. ...With you, I can manage a little.",
+    "...On days you come, hiding the key is fun. ...I'm weird, aren't I?",
+    "I was just putting on a brave face. I really wanted to be found. ...Thank you.",
+    "...I'm happy you memorized my reactions. ...I'm not blushing, okay? Maybe a little.",
+    "Next time you come, you can sit next to me. ...Today only, you're special. Next time might be special too.",
+    "...I'll leave the locks on my heart open. Only for you. ...I promise.",
+    "I can't beat you. ...But losing doesn't feel bad. Not to you.",
+    "...Before you leave, stay just a little longer. ...I'm not saying why.",
+    "Now that you've heard how I really feel, take responsibility. ...Come again. That's enough."
   ],
   gameoverLines: [
     "You lost all your hearts. ...See you tomorrow. I'm not going anywhere.",
@@ -1142,11 +1571,56 @@ var EN_DATA = {
     "...You fell for too many traps. Still, you didn't give up, I'll give you that. ...See you tomorrow.",
     "...It's over already? ...I'm still right here, you know. ...See you tomorrow. If you don't come, I'll sulk.",
     "That's it for today. ...Feels a little early for you to leave. ...See you tomorrow. I'll hide the key and wait.",
-    "...I took all your hearts. ...If you want them back, see you tomorrow. I'll be waiting."
+    "...I took all your hearts. ...If you want them back, see you tomorrow. I'll be waiting.",
+    "I win today. ...See you tomorrow. I'll hide the key and wait.",
+    "You ran out of hearts. ...See you tomorrow. I'm not going anywhere.",
+    "...It's over already? See you tomorrow. If you don't come, I'll sulk.",
+    "You fell for too many traps. ...But see you tomorrow. Find it next time.",
+    "That's it for today. ...See you tomorrow. I'll be waiting, fists clenched.",
+    "I took all your hearts. ...If you want them back, see you tomorrow.",
+    "...Feels early for you to leave. See you tomorrow. I'll be right here.",
+    "You lost. ...See you tomorrow. I might be waiting.",
+    "You're tired today, aren't you? ...See you tomorrow. Rest well."
   ],
   clearLines: [
     "...One more time, okay? ...With you, I don't mind lying to each other again.",
-    "...You're leaving? ...Fine. Come back sometime. I'll hide the key and wait."
+    "...You're leaving? ...Fine. Come back sometime. I'll hide the key and wait.",
+    "...Stay with me one more time. ...With you, I don't mind lying to each other again.",
+    "You're leaving? ...Come back sometime. I'll hide the key and wait.",
+    "...I'll make it harder next time. ...Come anyway.",
+    "How I really feel is a secret. ...See you tomorrow."
+  ],
+  revealRegret: [
+    "...Ugh, you read me.",
+    "Sigh... You're sharp.",
+    "...It stings. I admit it, but it stings.",
+    "Wait, you knew that much?",
+    "...I lose. ...I'll fool you next time.",
+    "Ugh, reading even how I'm acting.",
+    "...Don't look at me, I'm blushing.",
+    "I admit it. ...You win.",
+    "...You saw through my lie. That stings.",
+    "Huh, not bad. ...It stings, though."
+  ],
+  revealSmug: [
+    "Heh, I win.",
+    "Ha, you fell for it.",
+    "Huh, that's the one you picked. Too bad.",
+    "Huh, you've still got a long way to go.",
+    "Looks like my little nudge worked.",
+    "Pfft. Your face is priceless.",
+    "Too bad. ...Try harder next time.",
+    "Heh, you couldn't read me.",
+    "You're way too trusting.",
+    "And that's my win. ...Does it sting?"
+  ],
+  askFatigueLines: [
+    "...Asking again? I'm used to it.\n",
+    "Yeah, yeah, a question. ...I'll answer, though.\n",
+    "...You're persistent, you know that?\n",
+    "That again? ...Fine, I'll answer you.\n",
+    "...I'm tired of hearing that question.\n",
+    "Huh, you're asking again. ...I guess I have no choice.\n"
   ],
   /* Opening (between title and round 1, skippable). Seven lines:
      meeting her, the gold key hidden, locks opening. Same count
@@ -1311,7 +1785,6 @@ ja: {
       ? "視線が" + name + "へ向いたね。気が緩んでいる日は、退屈して鍵の場所を見てしまう。挑発の「避ける場所」と合わせて見よう。"
       : "視線が" + name + "へ向いたね。気が緩んでいる日と距離が近い日は鍵を見てしまうけど、身構えている日は視線をわざと鍵から外す。開始時の様子を思い出して。";
   },
-  askFatiguePrefix: "……また聞くの？ 慣れたよ、その質問。\n",
   clueOpening: function(name, content){ return "最初の発言：「" + name + "は" + content + "」"; },
   clueAsk: function(name, content){ return "質問（" + name + "）：「" + content + "」と言った"; },
   claimTutorial: function(name, content){ return "練習ラウンドでは本当のことを言っている。" + name + "は" + content + "。"; },
@@ -1589,7 +2062,6 @@ en: {
       ? "Her eyes went to her " + name + ". On loose, drowsy days, boredom makes her look at the key spot. Compare it with the spot she avoids when provoked."
       : "Her eyes went to her " + name + ". On loose and close days she looks at the key; on on-guard days she deliberately looks away from it. Remember how she acted at the start.";
   },
-  askFatiguePrefix: "...Asking again? I'm used to that question.\n",
   clueOpening: function(name, content){ return "Opening statement: \"My " + name + " is " + enContent(content) + "\""; },
   clueAsk: function(name, content){ return "Asked about her " + name + ": she said it's " + enContent(content); },
   claimTutorial: function(name, content){ return "In the practice round she's telling the truth. Her " + name + " is " + enContent(content) + "."; },
@@ -1839,7 +2311,7 @@ Object.keys(REVEAL_IMAGES).forEach(function(n){ var im = new Image(); im.src = R
 var locks = 0, hearts = 3, roundCount = 0;
 var contents = ["key", "empty", "trap"]; /* 隠し場所0,1,2の中身 */
 var mood = "careless";                   /* このラウンドの隠れた気分 */
-var trapFlavor = 0;                      /* 0=画鋲 1=びっくり虫 */
+/* 罠の仕掛け（画鋲・びっくり虫など）は罠を開けたときに抽選する */
 var selected = -1, actionsLeft = 3, actionCounts = {};
 var feintUsed = false;                   /* 選ぶふりは1ラウンドに1回だけ */
 var busy = false, resolved = false, started = false;
@@ -1847,6 +2319,7 @@ var tutorial = false;                    /* 1ラウンド目だけ：油断固�
 var roundGuide = false;                  /* このラウンドに読み方解説を付けるか（練習と第1錠の間） */
 var roundClues = [];
 var lastOpened = -1, healedThisRound = false, earlyThisRound = false;
+var revealLineKind = null, revealLineIdx = 0; /* ネタバレ時の悔しがり／得意げ台詞 */
 /* 今回の記録（エンド画面用）。気分読みは、開けた場所が
    そのラウンドの気分の読み方で手がかりの指す先と一致した回数 */
 var runStats = null;
@@ -1856,7 +2329,32 @@ var endState = null; /* { type:"clear"|"bad", honneIdx, clearIdx, gameoverIdx, s
 var openingActive = false, openingIndex = 0, openingTyping = false, openingTimer = null;
 
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
-function pickIndex(arr){ return Math.floor(Math.random() * arr.length); }
+/* 台詞の抽選はシャッフルバッグ方式。カテゴリごとに全行を
+   シャッフルして1巡するまで使い切り、巡の境目でも直前の行と
+   同じ行は引かない。短い間隔で同じ台詞が繰り返されない。
+   番号で引くので、言語を切り替えても同じ台詞の訳が出る。 */
+var lineBags = {};
+function pickBagIndex(key, length){
+  if (length <= 1) return 0;
+  var bag = lineBags[key];
+  if (!bag || bag.size !== length){
+    bag = lineBags[key] = { size: length, queue: [], last: -1 };
+  }
+  if (!bag.queue.length){
+    var idx = [];
+    for (var i = 0; i < length; i++) idx.push(i);
+    bag.queue = shuffle(idx);
+    /* 次に引くのは末尾。直前に引いた行なら先頭側と入れ替える */
+    if (bag.queue[length - 1] === bag.last){
+      var swapAt = Math.floor(Math.random() * (length - 1));
+      var tmp = bag.queue[swapAt];
+      bag.queue[swapAt] = bag.queue[length - 1];
+      bag.queue[length - 1] = tmp;
+    }
+  }
+  bag.last = bag.queue.pop();
+  return bag.last;
+}
 function fillSpot(text, spot){ return text.split("{spot}").join(D.spotNames[spot]); }
 function shuffle(arr){
   var a = arr.slice();
@@ -2494,6 +2992,12 @@ function showReveal(opened, keepGuide){
     contentsEl.appendChild(chip);
   }
   $("revealMood").innerHTML = t("revealMoodHead")(moodName) + "<br>" + D.moodRules[mood];
+  /* RACHEの悔しがり（鍵）／得意げ（空・罠）の一言。番号で保持し言語切替でも同じ台詞 */
+  $("revealRache").textContent = revealLineKind
+    ? (lang === "ja"
+        ? "RACHE「" + D[revealLineKind][revealLineIdx] + "」"
+        : "RACHE: \u201C" + D[revealLineKind][revealLineIdx] + "\u201D")
+    : "";
 
   var list = $("revealList");
   list.innerHTML = "";
@@ -2610,8 +3114,8 @@ feintBtn.addEventListener("click", async function(){
   }
   var expr = signal === "stop" ? "surprise" : signal === "encourage" ? "laugh" : "sleepy";
   pushClue({ type: "feint", box: spot, signal: signal });
-  var gestureIdx = pickIndex(D.feintGestures[signal]);
-  var lineIdx = pickIndex(D.feintReactions[signal]);
+  var gestureIdx = pickBagIndex("feintGesture." + signal, D.feintGestures[signal].length);
+  var lineIdx = pickBagIndex("feintReaction." + signal, D.feintReactions[signal].length);
   await speak(function(){
     return D.feintGestures[signal][gestureIdx] + D.feintReactions[signal][lineIdx];
   }, { expr: expr, waitClick: true });
@@ -2632,12 +3136,14 @@ askBtn.addEventListener("click", async function(){
   var honest = tutorial ? 1 : ASK_HONEST[stage()] * (1 - fatigue) + (1 / 3) * fatigue;
   var claim = claimFor(spot, honest);
   pushClue({ type: "ask", box: spot, claim: claim });
-  var gestureIdx = pickIndex(D.askGestures);
-  var lineIdx = pickIndex(D.askAnswers[claim]);
+  var gestureIdx = pickBagIndex("askGesture", D.askGestures.length);
+  var lineIdx = pickBagIndex("askAnswer." + claim, D.askAnswers[claim].length);
   var askFatigue = !tutorial && fatigue > 0 && Math.random() < 0.6;
+  var askFatigueIdx = askFatigue
+    ? pickBagIndex("askFatigue", D.askFatigueLines.length) : 0;
   await speak(function(){
     return D.askGestures[gestureIdx] +
-      (askFatigue ? t("askFatiguePrefix") : "") +
+      (askFatigue ? D.askFatigueLines[askFatigueIdx] : "") +
       fillSpot(D.askAnswers[claim][lineIdx], spot);
   }, { expr: "normal", waitClick: true });
   actionGuide(function(){ return t("guideAsk"); });
@@ -2652,7 +3158,7 @@ provokeBtn.addEventListener("click", async function(){
   beep(440, 0.08, "triangle", 0.06); beep(660, 0.08, "triangle", 0.06, 0.1);
   if (!tutorial && Math.random() < fatigue){
     pushClue({ type: "provoke", box: -1, claim: null });
-    var vagueIdx = pickIndex(D.provokeVague);
+    var vagueIdx = pickBagIndex("provokeVague", D.provokeVague.length);
     await speak(function(){ return D.provokeVague[vagueIdx]; },
       { expr: "pout", waitClick: true });
   } else {
@@ -2666,8 +3172,8 @@ provokeBtn.addEventListener("click", async function(){
         : pick([0, 1, 2].filter(function(i){ return i !== targetSpot; }));
     }
     pushClue({ type: "provoke", box: spot });
-    var leadIdx = pickIndex(D.provokeLeads);
-    var slipIdx = pickIndex(D.provokeSlips);
+    var leadIdx = pickBagIndex("provokeLead", D.provokeLeads.length);
+    var slipIdx = pickBagIndex("provokeSlip", D.provokeSlips.length);
     await speak(function(){
       return D.provokeLeads[leadIdx] + fillSpot(D.provokeSlips[slipIdx], spot);
     }, { expr: "pout", waitClick: true });
@@ -2684,7 +3190,7 @@ waitBtn.addEventListener("click", async function(){
   beep(380, 0.12, "sine", 0.04);
   if (!tutorial && Math.random() < fatigue){
     pushClue({ type: "wait", box: -1 });
-    var vagueIdx = pickIndex(D.waitVague);
+    var vagueIdx = pickBagIndex("waitVague", D.waitVague.length);
     await speak(function(){ return D.waitVague[vagueIdx]; },
       { expr: "sleepy", waitClick: true });
   } else {
@@ -2703,8 +3209,8 @@ waitBtn.addEventListener("click", async function(){
         : pick([0, 1, 2].filter(function(i){ return i !== keySpot; }));
     }
     pushClue({ type: "wait", box: gaze });
-    var gestureIdx = pickIndex(D.waitGestures);
-    var lineIdx = pickIndex(D.waitLines);
+    var gestureIdx = pickBagIndex("waitGesture", D.waitGestures.length);
+    var lineIdx = pickBagIndex("waitLine", D.waitLines.length);
     await speak(function(){
       return fillSpot(D.waitGestures[gestureIdx], gaze) + D.waitLines[lineIdx];
     }, { expr: "sleepy", waitClick: true });
@@ -2743,6 +3249,8 @@ openBtn.addEventListener("click", async function(){
   revealSpots();
 
   if (content === "key"){
+    revealLineKind = "revealRegret";
+    revealLineIdx = pickBagIndex("revealRegret", D.revealRegret.length);
     /* 鍵を当てたら、場所ごとの開示画像を優先して表示する */
     setRevealPose(spot === 0 ? "right" : spot === 1 ? "left" : "hair");
     setExpression("surprise");
@@ -2766,32 +3274,36 @@ openBtn.addEventListener("click", async function(){
     updateHUD();
     var healed = healedThisRound, lockNow = locks;
     setPhase(function(){ return t("phaseKeyOpened")(lockNow, healed); });
-    var keyLineIdx = pickIndex(D.keyLines);
+    var keyLineIdx = pickBagIndex("keyLine", D.keyLines.length);
     await speak(function(){ return D.keyLines[keyLineIdx]; },
       { expr: locks >= 3 ? "shy" : "pout", waitClick: true });
     if (locks >= 3){
       /* 結果表示の後はクリアエンド画面へ。本音はそこで彼女の台詞として出す */
       showEndScreen({
         type: "clear",
-        honneIdx: pickIndex(D.honne),
-        clearIdx: pickIndex(D.clearLines)
+        honneIdx: pickBagIndex("honne", D.honne.length),
+        clearIdx: pickBagIndex("clearLine", D.clearLines.length)
       });
     } else {
       setPhaseText("phaseLocksProgress", locks);
       showNextButton("next", false);
     }
   } else if (content === "empty"){
+    revealLineKind = "revealSmug";
+    revealLineIdx = pickBagIndex("revealSmug", D.revealSmug.length);
     /* 空：メイン画像の笑いの表情と台詞で見せる */
     setExpression("laugh");
     showReveal(spot);
     beep(240, 0.2, "sine", 0.05);
     setPhasePlain("phaseEmpty");
     await wait(450);
-    var emptyLineIdx = pickIndex(D.emptyLines);
+    var emptyLineIdx = pickBagIndex("emptyLine", D.emptyLines.length);
     await speak(function(){ return D.emptyLines[emptyLineIdx]; }, { expr: "laugh", waitClick: true });
     setPhaseText("phaseEmptyNext", locks, hearts);
     showNextButton("next", false);
   } else {
+    revealLineKind = "revealSmug";
+    revealLineIdx = pickBagIndex("revealSmug", D.revealSmug.length);
     /* 罠：メイン画像の笑いの表情と台詞で見せる */
     setExpression("laugh");
     showReveal(spot);
@@ -2803,14 +3315,15 @@ openBtn.addEventListener("click", async function(){
     beep(140, 0.35, "sawtooth", 0.035, 0.12);
     setPhasePlain("phaseTrap");
     await wait(450);
-    var flavor = trapFlavor, trapLineIdx = pickIndex(D.trapLines);
+    var flavor = pickBagIndex("trapFlavor", D.trapFlavors.length),
+      trapLineIdx = pickBagIndex("trapLine", D.trapLines.length);
     await speak(function(){ return D.trapFlavors[flavor] + D.trapLines[trapLineIdx]; },
       { expr: "laugh", waitClick: true });
     if (hearts <= 0){
       /* 結果表示の後はバッドエンド画面へ。「また明日ね」はそこで出す */
       showEndScreen({
         type: "bad",
-        gameoverIdx: pickIndex(D.gameoverLines)
+        gameoverIdx: pickBagIndex("gameoverLine", D.gameoverLines.length)
       });
     } else {
       setPhaseText("phaseTrapNext", hearts);
@@ -2955,6 +3468,7 @@ async function nextRound(){
   busy = true; resolved = false; selected = -1;
   actionsLeft = 3; actionCounts = {}; feintUsed = false;
   healedThisRound = false; earlyThisRound = false; lastOpened = -1;
+  revealLineKind = null;
   roundCount++;
   tutorial = roundCount === 1;
   /* 読み方解説は練習ラウンドと第1錠の間だけ。第2錠以降は事実だけ */
@@ -2963,7 +3477,6 @@ async function nextRound(){
   hideGuide();
   hideReveal();
   contents = shuffle(["key", "empty", "trap"]);
-  trapFlavor = Math.floor(Math.random() * 2);
   /* 練習は油断固定。2ラウンド目は様子の変化を覚えてもらうため警戒か甘え */
   mood = tutorial ? "careless"
     : roundCount === 2 ? pick(["guarded", "clingy"])
@@ -2977,10 +3490,10 @@ async function nextRound(){
   scrollToStage();
 
   var moodNow = mood;
-  var introIdx = pickIndex(D.moodIntros[moodNow]);
+  var introIdx = pickBagIndex("moodIntro." + moodNow, D.moodIntros[moodNow].length);
   var claimSpot = Math.floor(Math.random() * 3);
   var claim = claimFor(claimSpot, tutorial ? 1 : OPENING_HONEST);
-  var claimLineIdx = pickIndex(D.openingClaims[claim]);
+  var claimLineIdx = pickBagIndex("openingClaim." + claim, D.openingClaims[claim].length);
   pushClue({ type: "opening", box: claimSpot, claim: claim });
   if (tutorial){
     setPhasePlain("phaseRoundPractice");
