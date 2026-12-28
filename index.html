@@ -130,9 +130,13 @@
   }
   .title-actions{ display:grid; gap:12px; margin-top:22px; width:min(380px,100%); }
   .title-actions .big-btn{ margin-top:0; }
-  .title-actions .howto-btn{
-    background:linear-gradient(180deg,#4a3570,#2e1c4d);
-    font-size:1.05rem; min-height:52px; padding:12px;
+  .title-sub-actions{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .title-actions .howto-btn, .title-actions .collection-btn{
+    font-size:.98rem; letter-spacing:.04em; min-height:52px; padding:12px 6px;
+  }
+  .title-actions .howto-btn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  .title-actions .collection-btn{
+    background:linear-gradient(180deg,#ffd166,#e09a1f); color:#2b1800;
   }
   @media (max-width:759px){
     .title-hero{ min-height:520px; height:min(720px, calc(100dvh - 118px)); }
@@ -525,9 +529,102 @@
   .end-actions{
     display:grid; gap:12px; max-width:760px; margin:18px auto 0;
   }
-  @media (min-width:700px){ .end-actions{ grid-template-columns:1fr 1fr; } }
-  .end-actions .big-btn{ margin-top:0; }
+  @media (min-width:700px){
+    .end-actions{ grid-template-columns:1fr 1fr; }
+    #endScreen.clear .end-actions{ grid-template-columns:repeat(3,1fr); }
+  }
+  .end-actions .big-btn{ margin-top:0; font-size:1.12rem; padding:14px 8px; }
   .end-title-btn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  .end-collection-btn{ background:linear-gradient(180deg,#ffd166,#e09a1f); color:#2b1800; }
+  /* クリア時の本音の番号・NEW・図鑑の収集率 */
+  .end-honne-meta{
+    display:none; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;
+  }
+  .end-honne-meta.show{ display:flex; }
+  .end-honne-no{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.88rem; letter-spacing:.1em;
+    color:var(--purple-l); border:2px solid rgba(195,155,255,.55);
+    border-radius:999px; padding:1px 12px;
+  }
+  .new-badge{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.14em;
+    background:var(--red); color:#fff; border:3px solid #000; border-radius:999px;
+    padding:1px 12px 1px 14px; transform:rotate(-3deg); box-shadow:0 3px 0 #000;
+    animation:newPop .55s ease;
+  }
+  @keyframes newPop{ 0%{ transform:rotate(-3deg) scale(.4);} 60%{ transform:rotate(2deg) scale(1.25);} 100%{ transform:rotate(-3deg) scale(1);} }
+  .end-collection-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.92rem; letter-spacing:.06em;
+    color:var(--gold);
+  }
+
+  /* ---------- 本音コレクション図鑑 ---------- */
+  #collectionScreen{ display:none; padding-top:14px; }
+  #collectionScreen.show{ display:block; animation:endIn .45s ease; }
+  .collection-head{
+    position:relative; max-width:760px; margin:0 auto;
+    background:rgba(20,8,38,.88); border:3px solid #000; border-radius:18px;
+    box-shadow:0 5px 0 #000; padding:20px 20px 18px; text-align:center;
+  }
+  .collection-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:clamp(1.5rem,5.4vw,2.1rem); letter-spacing:.1em; line-height:1.35;
+    margin:0; color:var(--ink); text-shadow:3px 3px 0 var(--red-d);
+  }
+  .collection-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.6rem; letter-spacing:.08em; color:var(--gold); margin-top:8px;
+  }
+  .collection-bar{
+    height:18px; margin:10px auto 0; max-width:440px;
+    background:#160826; border:3px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .collection-bar-fill{
+    height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#e09a1f,var(--gold),#ffd166);
+    transition:width .6s ease;
+  }
+  .collection-note{ margin:12px 0 0; color:var(--ink-dim); line-height:1.7; font-size:.95rem; }
+  .collection-complete{
+    display:none; margin:12px auto 0; max-width:440px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; letter-spacing:.05em;
+    background:var(--gold); color:#2b1800; border:3px solid #000; border-radius:999px;
+    padding:6px 16px; box-shadow:0 3px 0 #000; transform:rotate(-1deg);
+  }
+  .collection-complete.show{ display:block; }
+  .collection-grid{
+    display:grid; grid-template-columns:1fr; gap:14px;
+    max-width:760px; margin:20px auto 0; padding:0; list-style:none;
+  }
+  @media (min-width:700px){ .collection-grid{ grid-template-columns:1fr 1fr; } }
+  .honne-card{
+    position:relative; border:3px solid #000; border-radius:6px 18px 18px 18px;
+    box-shadow:0 4px 0 #000; padding:14px 16px 15px; min-height:104px;
+  }
+  .honne-card.collected{ background:#efe6ff; color:#2b1550; transform:rotate(-.35deg); }
+  .honne-card.collected:nth-child(even){ transform:rotate(.35deg); }
+  .honne-card.locked{
+    background:rgba(20,8,38,.72); color:var(--ink-dim);
+    border-style:dashed; border-color:rgba(195,155,255,.5);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .honne-card.highlight{ outline:4px solid var(--gold); outline-offset:2px; }
+  .honne-no{
+    display:inline-block; margin-bottom:8px; padding:0 12px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.12em;
+    background:var(--purple); color:#fff; border:3px solid #000; border-radius:999px;
+  }
+  .honne-card.locked .honne-no{ background:#3a2456; color:var(--ink-dim); align-self:flex-start; }
+  .honne-card .new-badge{ position:absolute; top:-13px; right:12px; }
+  .honne-text{ margin:0; line-height:1.75; font-weight:500; font-size:1rem; }
+  .honne-keyhole{ width:34px; color:#57406e; }
+  .honne-keyhole svg{ width:100%; display:block; }
+  .honne-locked-text{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.25rem; letter-spacing:.3em; color:#8a76b8; margin:0;
+  }
+  .collection-back{ max-width:760px; margin:22px auto 0; }
+  .collection-back .big-btn{ margin-top:0; background:linear-gradient(180deg,#4a3570,#2e1c4d); }
 
   /* ---------- Key unlock overlay ---------- */
   #unlockOverlay{
@@ -566,7 +663,9 @@
     .bg-gear svg, .next-hint{ animation:none; }
     .stage-box.trap-hit, .spot-btn.feinting .spot-ring, .heart-ico.healed{ animation:none; }
     .stage-box img.pose.fade-in{ animation:none; }
-    #endScreen.show, #openingScreen.show{ animation:none; }
+    #endScreen.show, #openingScreen.show, #collectionScreen.show{ animation:none; }
+    .new-badge{ animation:none; }
+    .collection-bar-fill{ transition:none; }
     .opening-frame img.pose.fade-in{ animation:none; }
   }
 </style>
@@ -606,7 +705,10 @@
         <p class="catchcopy" id="protoNote">嘘つきの彼女と、3つの隠し場所。鍵を当てて、心を開け。</p>
         <div class="title-actions">
           <button class="big-btn" id="startBtn" type="button">彼女の前に座る</button>
-          <button class="big-btn howto-btn" id="howtoBtn" type="button" aria-expanded="false" aria-controls="howto">遊び方 ▾</button>
+          <div class="title-sub-actions">
+            <button class="big-btn howto-btn" id="howtoBtn" type="button" aria-expanded="false" aria-controls="howto">遊び方 ▾</button>
+            <button class="big-btn collection-btn" id="titleCollectionBtn" type="button">本音図鑑 0/20</button>
+          </div>
         </div>
       </div>
     </div>
@@ -693,6 +795,11 @@
     <h2 class="end-title" id="endTitle"></h2>
     <div class="end-dialogue">
       <div class="name-tag">RACHE</div>
+      <div class="end-honne-meta" id="endHonneMeta">
+        <span class="end-honne-no" id="endHonneNo"></span>
+        <span class="new-badge" id="endNewBadge">NEW</span>
+        <span class="end-collection-rate" id="endCollectionRate"></span>
+      </div>
       <p class="end-line" id="endLine"></p>
       <p class="end-subline" id="endSubLine"></p>
     </div>
@@ -702,7 +809,25 @@
     </div>
     <div class="end-actions">
       <button class="big-btn" id="endReplayBtn" type="button"></button>
+      <button class="big-btn end-collection-btn" id="endCollectionBtn" type="button"></button>
       <button class="big-btn end-title-btn" id="endTitleBtn" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ===== 本音コレクション図鑑 ===== -->
+  <section id="collectionScreen" aria-label="本音コレクション図鑑">
+    <div class="collection-head">
+      <h2 class="collection-title" id="collectionTitle">本音コレクション</h2>
+      <div class="collection-rate" id="collectionRate">0 / 20</div>
+      <div class="collection-bar" id="collectionBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+        <div class="collection-bar-fill" id="collectionBarFill"></div>
+      </div>
+      <p class="collection-note" id="collectionNote"></p>
+      <p class="collection-complete" id="collectionComplete"></p>
+    </div>
+    <ol class="collection-grid" id="collectionGrid"></ol>
+    <div class="collection-back">
+      <button class="big-btn" id="collectionBackBtn" type="button">タイトルへ戻る</button>
     </div>
   </section>
 </div>
@@ -1675,7 +1800,9 @@ ja: {
     '<li><b>挑発する</b>：意地になって、避けている場所を口走る。避けるのが鍵か罠かは気分次第</li>' +
     '<li><b>黙って待つ</b>：視線が向く場所が分かる。鍵を見る日と、わざと外す日がある</li></ul>' +
     '<p><b>1ラウンド目は練習</b>で、気が緩んだ様子に固定され、反応が素直に出る。読み方の解説は練習と第1錠の間だけ付き、その後は手がかりメモに事実だけが残る。選ぶふりは1回だけ。同じ行動ばかり繰り返すと慣れて反応が薄くなる。</p>' +
-    '<p>開けた後は、3か所の中身と、そのラウンドの気分、手がかり1つ1つが気分のルール通りだったかを明かす。外れた理由もそこで分かるよ。</p>',
+    '<p>開けた後は、3か所の中身と、そのラウンドの気分、手がかり1つ1つが気分のルール通りだったかを明かす。外れた理由もそこで分かるよ。</p>' +
+    '<h2>本音図鑑</h2>' +
+    '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>',
   startBtn: "彼女の前に座る",
   openingPill: "オープニング", openingSkip: "スキップ ▸▸",
   openingBegin: "はじめる ▸", openingAria: "オープニング。タップで台詞を進める",
@@ -1714,6 +1841,17 @@ ja: {
   endReplayClear: "もう一回だけ",
   endReplayBad: "もう一回挑む",
   endBackToTitle: "タイトルへ戻る",
+  collectionBtn: function(count, total){ return "本音図鑑 " + count + "/" + total; },
+  collectionTitle: "本音コレクション",
+  collectionAria: "本音コレクション図鑑",
+  collectionRate: function(count, total){ return count + " / " + total; },
+  collectionNote: "クリアするたび、RACHEの本音が1つずつここに残る。全部で20パターン。同じ本音が重なることもあるから、コンプリートには何度も通うことになるよ。",
+  collectionComplete: "コンプリート！ RACHEの本音、全部聞けたね。",
+  collectionLocked: "？？？",
+  collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
+  collectionBackToEnd: "クリア画面へ戻る",
+  collectionThisTime: "今回の本音",
+  endCollectionRate: function(count, total){ return "図鑑 " + count + "/" + total; },
   endStats: function(s){ return [
     ["ラウンド数", s.rounds + "回"],
     ["鍵を当てた回数", s.keys + "回"],
@@ -1950,7 +2088,9 @@ en: {
     '<li><b>Provoke her</b>: worked up, she blurts out which spot she\'s avoiding. Whether that\'s the key or the trap depends on her mood</li>' +
     '<li><b>Wait in silence</b>: see where her eyes drift. Some days she looks at the key; some days she deliberately looks away</li></ul>' +
     '<p><b>Round 1 is practice</b>, fixed to her loose, drowsy mood, with reactions coming out straight. Reading guides appear only during practice and the first lock; after that, the clue memo keeps facts only. Fake a pick works once, and repeating the same other action makes her reactions go flat.</p>' +
-    '<p>After you open a spot, everything is revealed: what was in all three spots, that round\'s mood, and whether each clue followed her mood\'s rules. That\'s where you\'ll see why you missed.</p>',
+    '<p>After you open a spot, everything is revealed: what was in all three spots, that round\'s mood, and whether each clue followed her mood\'s rules. That\'s where you\'ll see why you missed.</p>' +
+    '<h2>Confession Collection</h2>' +
+    '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>',
   startBtn: "Take your seat across from her",
   openingPill: "OPENING", openingSkip: "Skip ▸▸",
   openingBegin: "Begin ▸", openingAria: "Opening. Tap to advance the dialogue",
@@ -1989,6 +2129,17 @@ en: {
   endReplayClear: "One more time",
   endReplayBad: "Try once more",
   endBackToTitle: "Back to title",
+  collectionBtn: function(count, total){ return "Confessions " + count + "/" + total; },
+  collectionTitle: "Confession Collection",
+  collectionAria: "Confession collection",
+  collectionRate: function(count, total){ return count + " / " + total; },
+  collectionNote: "Every time you clear the game, one of RACHE's honest confessions is kept here. There are 20 in all — and repeats happen, so completing the set takes more than a few visits.",
+  collectionComplete: "Complete! You've heard everything RACHE really feels.",
+  collectionLocked: "???",
+  collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
+  collectionBackToEnd: "Back to clear screen",
+  collectionThisTime: "This time",
+  endCollectionRate: function(count, total){ return "Collection " + count + "/" + total; },
   endStats: function(s){ return [
     ["Rounds", String(s.rounds)],
     ["Keys found", String(s.keys)],
@@ -2325,8 +2476,50 @@ var revealLineKind = null, revealLineIdx = 0; /* ネタバレ時の悔しがり�
 var runStats = null;
 function resetRunStats(){ runStats = { keys: 0, traps: 0, empties: 0, moodReads: 0 }; }
 resetRunStats();
-var endState = null; /* { type:"clear"|"bad", honneIdx, clearIdx, gameoverIdx, snapshot } */
+var endState = null; /* { type:"clear"|"bad", honneIdx, clearIdx, gameoverIdx, honneNew, snapshot } */
 var openingActive = false, openingIndex = 0, openingTyping = false, openingTimer = null;
+
+/* ================= 本音コレクション図鑑 =================
+   クリアで表示された本音の番号（0〜19）だけを localStorage に保存する。
+   台詞そのものは保存しないので、言語を切り替えれば同じ番号の訳が出る。
+   localStorage が使えない環境ではメモリ上だけで保持し、ゲームは壊れない。 */
+var HONNE_TOTAL = JA_DATA.honne.length; /* 全20パターン */
+var HONNE_STORAGE_KEY = "rache-honne-collection-v1";
+function loadHonneCollection(){
+  try {
+    var raw = localStorage.getItem(HONNE_STORAGE_KEY);
+    if (!raw) return [];
+    var parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    var seen = {}, list = [];
+    parsed.forEach(function(idx){
+      if (typeof idx === "number" && idx % 1 === 0 && idx >= 0 && idx < HONNE_TOTAL && !seen[idx]){
+        seen[idx] = true;
+        list.push(idx);
+      }
+    });
+    return list.sort(function(a, b){ return a - b; });
+  } catch (e) {
+    return [];
+  }
+}
+var honneCollection = loadHonneCollection();
+function saveHonneCollection(){
+  try {
+    localStorage.setItem(HONNE_STORAGE_KEY, JSON.stringify(honneCollection));
+  } catch (e) { /* 保存できない環境ではこのセッション内だけ保持する */ }
+}
+/* 新規収集なら true。既に持っている本音なら false */
+function recordHonne(idx){
+  if (typeof idx !== "number" || idx < 0 || idx >= HONNE_TOTAL) return false;
+  if (honneCollection.indexOf(idx) >= 0) return false;
+  honneCollection.push(idx);
+  honneCollection.sort(function(a, b){ return a - b; });
+  saveHonneCollection();
+  return true;
+}
+var collectionReturnTo = "title"; /* "title" | "end" */
+var collectionHighlight = -1;     /* クリア画面から開いたときの今回の本音 */
 
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 /* 台詞の抽選はシャッフルバッグ方式。カテゴリごとに全行を
@@ -2639,6 +2832,7 @@ function startOpening(){
   openingIndex = 0;
   started = false;
   setTitleHud(true);
+  $("collectionScreen").classList.remove("show");
   $("titleScreen").style.display = "none";
   $("gameScreen").style.display = "none";
   var screen = $("openingScreen");
@@ -3350,6 +3544,103 @@ function showNextButton(kind, reset){
   };
 }
 
+/* 図鑑への入口（タイトル／クリア画面）の収集率表示 */
+function renderCollectionButtons(){
+  var label = t("collectionBtn")(honneCollection.length, HONNE_TOTAL);
+  $("titleCollectionBtn").textContent = label;
+  $("endCollectionBtn").textContent = label;
+}
+function renderCollection(){
+  var count = honneCollection.length;
+  $("collectionScreen").setAttribute("aria-label", t("collectionAria"));
+  $("collectionTitle").textContent = t("collectionTitle");
+  $("collectionRate").textContent = t("collectionRate")(count, HONNE_TOTAL);
+  var bar = $("collectionBar");
+  bar.setAttribute("aria-valuemax", String(HONNE_TOTAL));
+  bar.setAttribute("aria-valuenow", String(count));
+  bar.setAttribute("aria-label", t("collectionTitle") + " " + t("collectionRate")(count, HONNE_TOTAL));
+  $("collectionBarFill").style.width = (HONNE_TOTAL ? (count / HONNE_TOTAL) * 100 : 0) + "%";
+  $("collectionNote").textContent = t("collectionNote");
+  var complete = $("collectionComplete");
+  complete.textContent = t("collectionComplete");
+  complete.classList.toggle("show", count >= HONNE_TOTAL);
+  $("collectionBackBtn").textContent =
+    t(collectionReturnTo === "end" ? "collectionBackToEnd" : "endBackToTitle");
+  var grid = $("collectionGrid");
+  grid.innerHTML = "";
+  for (var i = 0; i < HONNE_TOTAL; i++){
+    var collected = honneCollection.indexOf(i) >= 0;
+    var card = document.createElement("li");
+    card.className = "honne-card " + (collected ? "collected" : "locked") +
+      (i === collectionHighlight ? " highlight" : "");
+    var no = document.createElement("span");
+    no.className = "honne-no";
+    no.textContent = t("collectionNo")(i + 1);
+    card.appendChild(no);
+    if (i === collectionHighlight){
+      var badge = document.createElement("span");
+      badge.className = "new-badge";
+      badge.textContent = (endState && endState.honneNew) ? "NEW" : t("collectionThisTime");
+      card.appendChild(badge);
+    }
+    if (collected){
+      var text = document.createElement("p");
+      text.className = "honne-text";
+      text.textContent = D.honne[i];
+      card.appendChild(text);
+    } else {
+      var hole = document.createElement("div");
+      hole.className = "honne-keyhole";
+      hole.setAttribute("aria-hidden", "true");
+      hole.innerHTML = keyholeSVG();
+      card.appendChild(hole);
+      var lockedText = document.createElement("p");
+      lockedText.className = "honne-locked-text";
+      lockedText.textContent = t("collectionLocked");
+      card.appendChild(lockedText);
+    }
+    grid.appendChild(card);
+  }
+}
+function openCollection(from){
+  collectionReturnTo = from;
+  collectionHighlight = (from === "end" && endState && endState.type === "clear")
+    ? endState.honneIdx : -1;
+  $("titleScreen").style.display = "none";
+  $("endScreen").classList.remove("show");
+  setTitleHud(true);
+  renderCollection();
+  var screen = $("collectionScreen");
+  screen.classList.remove("show");
+  void screen.offsetWidth;
+  screen.classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function closeCollection(){
+  $("collectionScreen").classList.remove("show");
+  collectionHighlight = -1;
+  if (collectionReturnTo === "end" && endState){
+    setTitleHud(false);
+    $("endScreen").classList.add("show");
+  } else {
+    setTitleHud(true);
+    $("titleScreen").style.display = "block";
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("titleCollectionBtn").addEventListener("click", function(){
+  beep(980, 0.07, "sine", 0.05);
+  openCollection("title");
+});
+$("endCollectionBtn").addEventListener("click", function(){
+  beep(980, 0.07, "sine", 0.05);
+  openCollection("end");
+});
+$("collectionBackBtn").addEventListener("click", function(){
+  beep(660, 0.07, "sine", 0.05);
+  closeCollection();
+});
+
 /* ================= エンド画面 =================
    クリア（錠前3段）とバッドエンド（ハート0）の専用画面。
    台詞の番号と記録のスナップショットを持ち、言語切替で描き直す。 */
@@ -3370,6 +3661,9 @@ function showEndScreen(state){
     moodReads: runStats.moodReads
   };
   endState = state;
+  /* クリアで表示する本音を図鑑に収集する（新規ならNEW表示） */
+  state.honneNew = state.type === "clear" ? recordHonne(state.honneIdx) : false;
+  renderCollectionButtons();
   renderEndScreen();
   $("gameScreen").style.display = "none";
   var end = $("endScreen");
@@ -3398,6 +3692,14 @@ function renderEndScreen(){
   img.alt = t(clear ? "endClearAlt" : "endBadAlt");
   $("endLocks").textContent = t("endLocks")(endState.snapshot.locks);
   $("endTitle").textContent = t(clear ? "endClearTitle" : "endBadTitle");
+  var meta = $("endHonneMeta");
+  meta.classList.toggle("show", clear);
+  if (clear){
+    $("endHonneNo").textContent = t("collectionNo")(endState.honneIdx + 1);
+    $("endNewBadge").style.display = endState.honneNew ? "" : "none";
+    $("endCollectionRate").textContent =
+      t("endCollectionRate")(honneCollection.length, HONNE_TOTAL);
+  }
   $("endLine").textContent = clear
     ? D.honne[endState.honneIdx]
     : D.gameoverLines[endState.gameoverIdx];
@@ -3417,6 +3719,8 @@ function renderEndScreen(){
     statsEl.appendChild(div);
   });
   $("endReplayBtn").textContent = t(clear ? "endReplayClear" : "endReplayBad");
+  $("endCollectionBtn").classList.toggle("hidden", !clear);
+  renderCollectionButtons();
   $("endTitleBtn").textContent = t("endBackToTitle");
 }
 function hideEndScreen(){
@@ -3425,6 +3729,7 @@ function hideEndScreen(){
 }
 $("endReplayBtn").addEventListener("click", function(){
   beep(880, 0.07, "sine", 0.05);
+  $("collectionScreen").classList.remove("show");
   hideEndScreen();
   setTitleHud(false);
   $("gameScreen").style.display = "block";
@@ -3531,6 +3836,8 @@ function applyStaticText(){
   $("protoNote").textContent = t("protoNote");
   $("howto").innerHTML = t("howtoHtml");
   $("startBtn").textContent = t("startBtn");
+  renderCollectionButtons();
+  if ($("collectionScreen").classList.contains("show")) renderCollection();
   $("openingPill").textContent = t("openingPill");
   $("skipBtn").textContent = t("openingSkip");
   $("openingScreen").setAttribute("aria-label", t("openingAria"));
