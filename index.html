@@ -942,7 +942,7 @@
   .hud.title-mode #roundGroup{ display:none; }
   .settings-wrap{ position:relative; }
   .settings-btn{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem; background:var(--panel2); color:var(--ink); border:3px solid #000; border-radius:6px; padding:6px 12px; min-height:40px; cursor:pointer; box-shadow:0 3px 0 #000; }
-  .settings-pop{ position:absolute; right:0; top:calc(100% + 10px); z-index:60; width:min(300px,86vw); background:rgba(16,5,32,.97); border:3px solid #000; border-radius:8px; box-shadow:0 6px 0 #000, inset 0 0 0 1px rgba(200,194,216,.3); padding:14px; display:none; }
+  .settings-pop{ position:absolute; right:0; top:calc(100% + 10px); z-index:60; width:min(322px,88vw); max-height:calc(100dvh - 84px); overflow-y:auto; background:rgba(16,5,32,.97); border:3px solid #000; border-radius:8px; box-shadow:0 6px 0 #000, inset 0 0 0 1px rgba(200,194,216,.3); padding:14px; display:none; }
   .settings-pop.show{ display:block; }
   .settings-pop h3{ margin:0 0 8px; font-family:"Zen Old Mincho",serif; font-size:.95rem; letter-spacing:.14em; color:var(--gold); }
   .settings-pop .seg{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
@@ -951,6 +951,11 @@
   .settings-pop .motion-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.92rem; font-weight:700; }
   .settings-pop .motion-row button{ min-height:44px; min-width:76px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:var(--ink); background:var(--panel2); border:2px solid #000; border-radius:6px; }
   .settings-pop .motion-row button.active{ background:var(--red); color:#fff; }
+  .settings-pop .vol-row{ display:grid; grid-template-columns:92px minmax(0,1fr) 44px; align-items:center; gap:8px; min-height:44px; font-size:.88rem; font-weight:700; }
+  .settings-pop .vol-row input[type="range"]{ width:100%; min-width:0; height:36px; margin:0; accent-color:var(--gold); cursor:pointer; }
+  .settings-pop .vol-val{ text-align:right; font-variant-numeric:tabular-nums; color:var(--gold); font-weight:900; }
+  .settings-pop .mute-row{ margin-bottom:14px; }
+  .settings-pop .mute-row button.active{ background:var(--red); color:#fff; }
 
   /* タイトルは1画面に収める（遊び方を開いたときだけスクロール） */
   .title-hero{ min-height:min(780px, calc(100dvh - 122px)); border-radius:12px; }
@@ -1579,6 +1584,10 @@
       <span class="settings-wrap">
         <button class="settings-btn" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPop">設定</button>
         <span class="settings-pop" id="settingsPop" role="dialog" aria-label="設定">
+          <h3 id="soundLabel">音</h3>
+          <label class="vol-row"><span id="bgmLabel">BGMの音量</span><input id="bgmVol" type="range" min="0" max="100" step="1" value="35"><span class="vol-val" id="bgmVolVal">35%</span></label>
+          <label class="vol-row"><span id="seLabel">効果音の音量</span><input id="seVol" type="range" min="0" max="100" step="1" value="70"><span class="vol-val" id="seVolVal">70%</span></label>
+          <span class="motion-row mute-row"><span id="muteLabel">ミュート</span><button type="button" id="muteBtn" aria-pressed="false">OFF</button></span>
           <h3 id="textSpeedLabel">文字の速さ</h3>
           <span class="seg" id="textSpeedSeg">
             <button type="button" data-speed="instant">一括</button>
@@ -3099,7 +3108,9 @@ ja: {
     '<h2>本音図鑑</h2>' +
     '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>' +
     '<h2>記録と実績</h2>' +
-    '<p>通算プレイや鍵的中率、実績は<b>記録・実績</b>で見返せる。タイトルとエンド画面から開けて、このブラウザに保存されるよ。</p>',
+    '<p>通算プレイや鍵的中率、実績は<b>記録・実績</b>で見返せる。タイトルとエンド画面から開けて、このブラウザに保存されるよ。</p>' +
+    '<h2>音</h2>' +
+    '<p>BGMと効果音は<b>設定</b>から別々に音量を変えられて、ミュートもできる。設定はこのブラウザに保存されるよ。</p>',
   startBtn: "彼女の前に座る",
   openingPill: "オープニング", openingSkip: "スキップ ▸▸",
   openingBegin: "はじめる ▸", openingAria: "オープニング。タップで台詞を進める",
@@ -3108,6 +3119,7 @@ ja: {
   settingsBtn: "設定", settingsAria: "設定", textSpeedLabel: "文字の速さ",
   speedNames: { instant: "一括", fast: "速い", normal: "普通", slow: "ゆっくり" },
   motionLabel: "演出を軽くする",
+  soundLabel: "音", bgmLabel: "BGMの音量", seLabel: "効果音の音量", muteLabel: "ミュート",
   clueToggleOpen: "手がかりを見る", clueToggleClose: "手がかりを閉じる",
   guideSkip: "解説を閉じる（2回目以降はこれでOK）",
   revealCloseAria: "ネタバレを閉じる", revealReopen: "ネタバレを見る",
@@ -3477,7 +3489,9 @@ en: {
     '<h2>Confession Collection</h2>' +
     '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>' +
     '<h2>Records and achievements</h2>' +
-    '<p>Your total plays, key accuracy, and achievements live under <b>Records</b> — open it from the title or end screens. They are saved in this browser.</p>',
+    '<p>Your total plays, key accuracy, and achievements live under <b>Records</b> — open it from the title or end screens. They are saved in this browser.</p>' +
+    '<h2>Sound</h2>' +
+    '<p>BGM and sound effects have separate volume sliders under <b>Settings</b>, plus a mute switch. Your settings are saved in this browser.</p>',
   startBtn: "Take your seat across from her",
   openingPill: "OPENING", openingSkip: "Skip ▸▸",
   openingBegin: "Begin ▸", openingAria: "Opening. Tap to advance the dialogue",
@@ -3486,6 +3500,7 @@ en: {
   settingsBtn: "Settings", settingsAria: "Settings", textSpeedLabel: "Text speed",
   speedNames: { instant: "Instant", fast: "Fast", normal: "Normal", slow: "Slow" },
   motionLabel: "Reduce effects",
+  soundLabel: "Sound", bgmLabel: "BGM volume", seLabel: "Sound effects", muteLabel: "Mute",
   clueToggleOpen: "View clues", clueToggleClose: "Close clues",
   guideSkip: "Hide the guide (for repeat plays)",
   revealCloseAria: "Close the reveal", revealReopen: "View the reveal",
@@ -4179,8 +4194,7 @@ function showNextAchievementToast(){
     '</span>';
   renderAchievementToast(el);
   $("achievementToasts").appendChild(el);
-  beep(1318, 0.12, "sine", 0.05);
-  beep(1760, 0.18, "sine", 0.05, 0.1);
+  sfx("achievement");
   requestAnimationFrame(function(){ el.classList.add("show"); });
   setTimeout(function(){
     el.classList.remove("show");
@@ -4432,26 +4446,619 @@ function updateHUD(){
 }
 buildHUD(); updateHUD();
 
-/* ================= 音 ================= */
-var audioCtx = null, soundOn = true;
-function beep(freq, dur, type, gain, delay){
-  if (!soundOn) return;
-  try{
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    var tm = audioCtx.currentTime + (delay || 0);
+/* ================= 音（WebAudio合成） =================
+   外部ファイルは使わない。BGMは短調のベース＋疎なピアノ風の音＋
+   歯車の小さな刻みをループ合成し、効果音もその場で合成する。
+   ブラウザの自動再生制限のため、最初のユーザー操作で開始する。
+   音が出ない環境（AudioContextなし等）でもゲームは壊れない。 */
+var SOUND_STORAGE_KEY = "rache-sound-v1";
+function clampVolume(v, fallback){
+  return (typeof v === "number" && isFinite(v))
+    ? Math.max(0, Math.min(100, Math.round(v))) : fallback;
+}
+var soundSettings = (function(){
+  var def = { bgm: 35, se: 70, muted: false };
+  try {
+    var raw = localStorage.getItem(SOUND_STORAGE_KEY);
+    if (!raw) return def;
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return def;
+    return {
+      bgm: clampVolume(parsed.bgm, def.bgm),
+      se: clampVolume(parsed.se, def.se),
+      muted: parsed.muted === true
+    };
+  } catch (e) { return def; }
+})();
+var soundOn = !soundSettings.muted;
+function saveSoundSettings(){
+  try {
+    localStorage.setItem(SOUND_STORAGE_KEY, JSON.stringify(soundSettings));
+  } catch (e) { /* 保存できない環境ではこのセッション内だけ保持する */ }
+}
+
+var audioCtx = null, audioUnlocked = false;
+var masterGain = null, bgmGain = null, seGain = null, bgmFilter = null;
+var bgmVerb = null, seVerb = null, noiseBuffer = null;
+var bgmMode = "title"; /* title | game | stage3 | clear | bad */
+var BGM_MODES = {
+  title:  { gain: 0.82, filter: 1700, step: 0.42 },
+  game:   { gain: 1.00, filter: 2100, step: 0.42 },
+  stage3: { gain: 1.14, filter: 2700, step: 0.40 },
+  clear:  { gain: 0.92, filter: 3200, step: 0.42 },
+  bad:    { gain: 0.55, filter: 950,  step: 0.46 }
+};
+var bgmDuck = 1, bgmDuckToken = 0;
+
+function bgmTargetGain(){
+  if (soundSettings.muted) return 0;
+  var v = soundSettings.bgm / 100;
+  return Math.pow(v, 1.5) * 0.9 * BGM_MODES[bgmMode].gain * bgmDuck;
+}
+function seTargetGain(){
+  if (soundSettings.muted) return 0;
+  return Math.pow(soundSettings.se / 100, 1.4) * 0.9;
+}
+function applyAudioGains(timeConstant){
+  if (!audioCtx || !bgmGain || !seGain) return;
+  var now = audioCtx.currentTime, tc = timeConstant || 0.08;
+  bgmGain.gain.cancelScheduledValues(now);
+  bgmGain.gain.setTargetAtTime(bgmTargetGain(), now, tc);
+  seGain.gain.cancelScheduledValues(now);
+  seGain.gain.setTargetAtTime(seTargetGain(), now, Math.min(tc, 0.05));
+}
+function makeImpulse(seconds, decay){
+  var rate = audioCtx.sampleRate, len = Math.floor(rate * seconds);
+  var buf = audioCtx.createBuffer(2, len, rate);
+  for (var ch = 0; ch < 2; ch++){
+    var data = buf.getChannelData(ch);
+    for (var i = 0; i < len; i++){
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+  }
+  return buf;
+}
+function ensureAudio(){
+  if (audioCtx){
+    if (audioCtx.state === "suspended"){
+      var p = audioCtx.resume();
+      if (p && p.catch) p.catch(function(){});
+    }
+    return true;
+  }
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    audioCtx = new AC();
+    var comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.knee.value = 18;
+    comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.18;
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.9;
+    masterGain.connect(comp); comp.connect(audioCtx.destination);
+    bgmGain = audioCtx.createGain(); bgmGain.gain.value = 0;
+    bgmGain.connect(masterGain);
+    seGain = audioCtx.createGain(); seGain.gain.value = seTargetGain();
+    seGain.connect(masterGain);
+    bgmFilter = audioCtx.createBiquadFilter();
+    bgmFilter.type = "lowpass";
+    bgmFilter.frequency.value = BGM_MODES[bgmMode].filter;
+    bgmFilter.Q.value = 0.4;
+    bgmFilter.connect(bgmGain);
+    /* 残響はBGM／効果音で別系統にして、音量設定がそれぞれに効くようにする */
+    var impulse = makeImpulse(2.4, 2.6);
+    bgmVerb = audioCtx.createConvolver(); bgmVerb.buffer = impulse;
+    var bgmVerbGain = audioCtx.createGain(); bgmVerbGain.gain.value = 0.5;
+    bgmVerb.connect(bgmVerbGain); bgmVerbGain.connect(bgmGain);
+    seVerb = audioCtx.createConvolver(); seVerb.buffer = impulse;
+    var seVerbGain = audioCtx.createGain(); seVerbGain.gain.value = 0.5;
+    seVerb.connect(seVerbGain); seVerbGain.connect(seGain);
+    noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+    var nd = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    if (audioCtx.state === "suspended"){
+      var p2 = audioCtx.resume();
+      if (p2 && p2.catch) p2.catch(function(){});
+    }
+    return true;
+  } catch (e) {
+    audioCtx = null;
+    return false;
+  }
+}
+function unlockAudio(){
+  if (soundSettings.muted) return;
+  if (!ensureAudio()) return;
+  audioUnlocked = true;
+  startBgm();
+  applyAudioGains(0.45); /* ふわっと入る */
+}
+["pointerdown", "keydown"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    /* 最初にミュートを押したときは、一瞬でも鳴らさない */
+    var el = e.target;
+    if (el && el.closest && el.closest("#soundBtn, #muteBtn")) return;
+    unlockAudio();
+  }, { capture: true, passive: true });
+});
+document.addEventListener("visibilitychange", function(){
+  if (!audioCtx) return;
+  try {
+    if (document.hidden){
+      if (audioCtx.state === "running") audioCtx.suspend();
+    } else if (audioUnlocked && !soundSettings.muted){
+      var p = audioCtx.resume();
+      if (p && p.catch) p.catch(function(){});
+    }
+  } catch (e) {}
+});
+function setBgmMode(mode){
+  if (!BGM_MODES[mode]) return;
+  bgmMode = mode;
+  if (audioCtx && bgmFilter){
+    bgmFilter.frequency.setTargetAtTime(
+      BGM_MODES[mode].filter, audioCtx.currentTime, 0.6);
+  }
+  applyAudioGains(0.35);
+}
+function duckBgm(ms){
+  if (!audioCtx) return;
+  var token = ++bgmDuckToken;
+  bgmDuck = 0.42;
+  applyAudioGains(0.05);
+  setTimeout(function(){
+    if (token !== bgmDuckToken) return;
+    bgmDuck = 1;
+    applyAudioGains(0.4);
+  }, ms || 900);
+}
+
+/* ---------- 合成の部品 ---------- */
+function midiFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function busDest(bus, raw){
+  if (bus === "bgm") return raw ? bgmGain : bgmFilter;
+  return seGain;
+}
+function synthTone(o){
+  if (!audioCtx) return;
+  try {
+    var tm = o.time != null ? o.time : audioCtx.currentTime + (o.delay || 0);
+    var dur = o.dur || 0.2, attack = o.attack != null ? o.attack : 0.005;
+    var peak = Math.max(o.gain || 0.05, 0.0002);
     var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = type || "sine"; osc.frequency.value = freq;
-    g.gain.setValueAtTime(gain || 0.06, tm);
+    osc.type = o.type || "sine";
+    osc.frequency.setValueAtTime(o.freq, tm);
+    if (o.freqEnd){
+      osc.frequency.exponentialRampToValueAtTime(Math.max(o.freqEnd, 1), tm + dur);
+    }
+    if (o.detune) osc.detune.value = o.detune;
+    g.gain.setValueAtTime(0.0001, tm);
+    g.gain.exponentialRampToValueAtTime(peak, tm + attack);
+    if (o.hold){
+      g.gain.setValueAtTime(peak, tm + attack + o.hold);
+    }
     g.gain.exponentialRampToValueAtTime(0.0001, tm + dur);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(tm); osc.stop(tm + dur + 0.02);
-  }catch(e){}
+    var head = osc;
+    if (o.filterFreq){
+      var f = audioCtx.createBiquadFilter();
+      f.type = o.filterType || "lowpass";
+      f.frequency.setValueAtTime(o.filterFreq, tm);
+      if (o.filterEnd){
+        f.frequency.exponentialRampToValueAtTime(Math.max(o.filterEnd, 20), tm + dur);
+      }
+      f.Q.value = o.q || 0.7;
+      osc.connect(f); head = f;
+    }
+    head.connect(g);
+    g.connect(busDest(o.bus, o.raw));
+    if (o.verb){
+      var send = audioCtx.createGain(); send.gain.value = o.verb;
+      g.connect(send); send.connect(o.bus === "bgm" ? bgmVerb : seVerb);
+    }
+    osc.start(tm); osc.stop(tm + dur + 0.05);
+  } catch (e) {}
+}
+function synthNoise(o){
+  if (!audioCtx || !noiseBuffer) return;
+  try {
+    var tm = o.time != null ? o.time : audioCtx.currentTime + (o.delay || 0);
+    var dur = o.dur || 0.1, attack = o.attack != null ? o.attack : 0.003;
+    var peak = Math.max(o.gain || 0.03, 0.0002);
+    var src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer; src.loop = true;
+    src.playbackRate.value = o.rate || 1;
+    var f = audioCtx.createBiquadFilter();
+    f.type = o.filterType || "bandpass";
+    f.frequency.setValueAtTime(o.freq || 1200, tm);
+    if (o.freqEnd){
+      f.frequency.exponentialRampToValueAtTime(Math.max(o.freqEnd, 20), tm + dur);
+    }
+    f.Q.value = o.q || 0.8;
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, tm);
+    g.gain.exponentialRampToValueAtTime(peak, tm + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, tm + dur);
+    src.connect(f); f.connect(g);
+    g.connect(busDest(o.bus, o.raw));
+    if (o.verb){
+      var send = audioCtx.createGain(); send.gain.value = o.verb;
+      g.connect(send); send.connect(o.bus === "bgm" ? bgmVerb : seVerb);
+    }
+    src.start(tm, Math.random() * 1.5); src.stop(tm + dur + 0.05);
+  } catch (e) {}
+}
+/* 金属（鍵・錠前・ピアス）の非整数倍音 */
+function synthMetal(freq, gain, delay, dur, bus){
+  var partials = [1, 2.76, 5.4, 8.9], amps = [1, 0.55, 0.28, 0.12];
+  for (var i = 0; i < partials.length; i++){
+    synthTone({ bus: bus || "se", freq: freq * partials[i],
+      dur: (dur || 0.35) * (1 - i * 0.16), type: "sine",
+      gain: gain * amps[i], delay: delay || 0, verb: 0.25 });
+  }
+}
+/* ピアノ風：基音＋倍音の減衰 */
+function synthPiano(midi, gain, delay, dur, bus, time){
+  var f = midiFreq(midi), d = dur || 2.4;
+  synthTone({ bus: bus, time: time, delay: delay, freq: f, dur: d,
+    type: "triangle", gain: gain, attack: 0.004,
+    filterFreq: 2600, verb: bus === "bgm" ? 0.55 : 0.4 });
+  synthTone({ bus: bus, time: time, delay: delay, freq: f * 2, dur: d * 0.55,
+    type: "sine", gain: gain * 0.32, attack: 0.003, verb: 0.3 });
+  synthTone({ bus: bus, time: time, delay: delay, freq: f * 3, dur: d * 0.3,
+    type: "sine", gain: gain * 0.1, attack: 0.002 });
+}
+function synthBell(midi, gain, delay, dur){
+  var f = midiFreq(midi);
+  synthTone({ freq: f, dur: dur || 1.4, type: "sine", gain: gain,
+    delay: delay, verb: 0.6 });
+  synthTone({ freq: f * 2.76, dur: (dur || 1.4) * 0.5, type: "sine",
+    gain: gain * 0.25, delay: delay, verb: 0.4 });
+}
+function synthThump(gain, delay, freq){
+  synthTone({ freq: freq || 115, freqEnd: 44, dur: 0.22, type: "sine",
+    gain: gain, delay: delay, attack: 0.004 });
+  synthNoise({ dur: 0.07, gain: gain * 0.35, delay: delay,
+    filterType: "lowpass", freq: 420 });
+}
+function synthClick(gain, delay, freq){
+  synthNoise({ dur: 0.035, gain: gain, delay: delay,
+    filterType: "highpass", freq: 2400, q: 0.6 });
+  synthMetal(freq || 2900, gain * 0.5, delay, 0.09);
+}
+function synthJingle(gain, delay){
+  var notes = [4200, 5300, 4700, 6100];
+  for (var i = 0; i < notes.length; i++){
+    synthMetal(notes[i], gain * (1 - i * 0.16), (delay || 0) + i * 0.055, 0.22);
+  }
+}
+
+/* ---------- 効果音 ---------- */
+var lastSfxAt = {};
+function sfx(name, opts){
+  if (soundSettings.muted) return;
+  opts = opts || {};
+  var nowMs = Date.now();
+  var minGap = name === "dialogue" ? 80 : name === "select" ? 45 : 0;
+  if (minGap && lastSfxAt[name] && nowMs - lastSfxAt[name] < minGap) return;
+  lastSfxAt[name] = nowMs;
+  if (!ensureAudio()) return;
+  audioUnlocked = true;
+  startBgm();
+  var d = opts.delay || 0;
+  try {
+    switch (name){
+      case "select": /* 隠し場所・ボタン選択：小さな木と金属の刻み */
+        synthClick(0.05, d, 2600 + (opts.variant || 0) * 420);
+        synthTone({ freq: 620 + (opts.variant || 0) * 90, freqEnd: 480,
+          dur: 0.07, type: "triangle", gain: 0.035, delay: d });
+        break;
+      case "decide": /* 決定・開ける：錠前の刻み＋温かい二音 */
+        synthClick(0.07, d, 2400);
+        synthPiano(62, 0.09, d + 0.03, 0.9, "se");
+        synthPiano(69, 0.07, d + 0.1, 1.1, "se");
+        break;
+      case "back":
+        synthTone({ freq: 560, freqEnd: 380, dur: 0.11, type: "triangle",
+          gain: 0.04, delay: d });
+        break;
+      case "dialogue": /* セリフ送り：紙をめくるような控えめな音 */
+        synthNoise({ dur: 0.06, gain: 0.016, delay: d,
+          filterType: "bandpass", freq: 1900, freqEnd: 1100, q: 0.7 });
+        synthTone({ freq: 540, dur: 0.045, type: "sine", gain: 0.012, delay: d });
+        break;
+      case "feint": /* 選ぶふり：迫る衣擦れ＋鍵の気配 */
+        synthNoise({ dur: 0.34, gain: 0.05, delay: d, attack: 0.09,
+          filterType: "bandpass", freq: 650, freqEnd: 2400, q: 1.1 });
+        synthThump(0.05, d + 0.3, 130);
+        synthJingle(0.018, d + 0.34);
+        break;
+      case "ask": /* 質問：問いかける二音 */
+        synthPiano(64, 0.075, d, 1.0, "se");
+        synthPiano(69, 0.08, d + 0.16, 1.3, "se");
+        break;
+      case "provoke": /* 挑発：机を叩く＋意地の短い音 */
+        synthThump(0.11, d, 150);
+        synthThump(0.08, d + 0.13, 140);
+        synthPiano(63, 0.07, d + 0.2, 0.7, "se");
+        synthPiano(62, 0.075, d + 0.3, 0.9, "se");
+        break;
+      case "wait": /* 黙って待つ：歯車の刻みと静けさ */
+        synthClick(0.028, d, 2100);
+        synthClick(0.022, d + 0.42, 1750);
+        synthClick(0.026, d + 0.84, 2100);
+        synthNoise({ dur: 0.9, gain: 0.008, delay: d, attack: 0.3,
+          filterType: "lowpass", freq: 700 });
+        break;
+      case "calloutHit": /* イカサマ指摘成功：斬線＋金属の衝突 */
+        duckBgm(800);
+        synthNoise({ dur: 0.22, gain: 0.09, delay: d, attack: 0.01,
+          filterType: "highpass", freq: 900, freqEnd: 5200, q: 0.7 });
+        synthMetal(1560, 0.09, d + 0.1, 0.7);
+        synthPiano(74, 0.09, d + 0.12, 1.2, "se");
+        synthPiano(69, 0.07, d + 0.2, 1.2, "se");
+        break;
+      case "calloutMiss": /* 空振り：歯車が滑って鈍く落ちる */
+        synthNoise({ dur: 0.16, gain: 0.04, delay: d,
+          filterType: "bandpass", freq: 1600, freqEnd: 500, q: 1.4 });
+        synthTone({ freq: 330, freqEnd: 247, dur: 0.34, type: "triangle",
+          gain: 0.055, delay: d + 0.08 });
+        synthThump(0.05, d + 0.3, 100);
+        break;
+      case "moodShift": /* 気分変化：紫の波紋のような揺れ */
+        synthTone({ freq: 392, freqEnd: 587, dur: 0.65, type: "sine",
+          gain: 0.045, delay: d, attack: 0.16, verb: 0.7 });
+        synthTone({ freq: 396, freqEnd: 554, dur: 0.65, type: "sine",
+          gain: 0.035, delay: d, attack: 0.16, verb: 0.7 });
+        synthBell(74, 0.03, d + 0.34, 1.2);
+        break;
+      case "keyFound": /* 鍵が現れる：金のきらめき */
+        synthJingle(0.035, d);
+        synthBell(86, 0.055, d + 0.05, 1.5);
+        synthBell(81, 0.045, d + 0.18, 1.4);
+        break;
+      case "unlock": /* 鍵を差して回し、錠前が開く */
+        duckBgm(1500);
+        synthMetal(3400, 0.05, d + 0.12, 0.25);          /* 差し込む */
+        synthClick(0.08, d + 0.34, 2600);                /* タンブラー */
+        synthClick(0.09, d + 0.5, 3100);
+        synthClick(0.07, d + 0.64, 2300);
+        synthThump(0.13, d + 0.8, 105);                  /* 閂が外れる */
+        synthMetal(1180, 0.1, d + 0.8, 0.9);
+        synthJingle(0.03, d + 0.86);
+        synthPiano(62, 0.085, d + 0.84, 1.8, "se");      /* 開いた和音 */
+        synthPiano(66, 0.07, d + 0.94, 1.8, "se");
+        synthPiano(69, 0.07, d + 1.04, 2.0, "se");
+        synthBell(86, 0.04, d + 1.1, 1.8);
+        break;
+      case "empty": /* 空：中身のない木の音とため息のような空気 */
+        synthTone({ freq: 210, freqEnd: 150, dur: 0.24, type: "triangle",
+          gain: 0.07, delay: d, filterFreq: 700 });
+        synthNoise({ dur: 0.4, gain: 0.025, delay: d + 0.05, attack: 0.08,
+          filterType: "bandpass", freq: 900, freqEnd: 420, q: 0.8 });
+        synthPiano(57, 0.05, d + 0.18, 1.1, "se");
+        synthPiano(52, 0.045, d + 0.36, 1.3, "se");
+        break;
+      case "trap": /* 罠発動：ばねの跳ね＋不協和 */
+        duckBgm(900);
+        synthNoise({ dur: 0.09, gain: 0.12, delay: d,
+          filterType: "highpass", freq: 1400 });
+        synthTone({ freq: 320, freqEnd: 980, dur: 0.18, type: "square",
+          gain: 0.028, delay: d, filterFreq: 2200 });
+        synthMetal(880, 0.08, d + 0.05, 0.55);
+        synthTone({ freq: 466, dur: 0.4, type: "sawtooth", gain: 0.035,
+          delay: d + 0.06, filterFreq: 1500 });
+        synthTone({ freq: 622, dur: 0.36, type: "sawtooth", gain: 0.03,
+          delay: d + 0.06, filterFreq: 1500 });
+        break;
+      case "heartLost": /* ハート減少：鼓動が二つ落ちる */
+        synthThump(0.16, d, 125);
+        synthThump(0.11, d + 0.24, 105);
+        synthTone({ freq: 523, freqEnd: 392, dur: 0.5, type: "sine",
+          gain: 0.04, delay: d + 0.05, verb: 0.4 });
+        break;
+      case "heartHeal":
+        synthBell(81, 0.05, d, 1.2);
+        synthBell(86, 0.045, d + 0.14, 1.4);
+        synthPiano(69, 0.06, d + 0.05, 1.4, "se");
+        break;
+      case "achievement": /* 実績達成：鍵の音＋小さなファンファーレ */
+        synthJingle(0.028, d);
+        synthPiano(74, 0.08, d + 0.05, 1.1, "se");
+        synthPiano(78, 0.08, d + 0.17, 1.1, "se");
+        synthPiano(81, 0.085, d + 0.29, 1.5, "se");
+        synthBell(86, 0.04, d + 0.42, 1.5);
+        break;
+      case "honneNew": /* 本音新規獲得：オルゴールのような旋律 */
+        synthClick(0.05, d, 3200);
+        [74, 78, 81, 86, 81].forEach(function(m, i){
+          synthBell(m, 0.055, d + 0.12 + i * 0.19, 1.7);
+        });
+        synthPiano(62, 0.05, d + 0.12, 2.2, "se");
+        synthPiano(69, 0.045, d + 0.5, 2.2, "se");
+        break;
+      case "clear": /* クリア：温かい長調の上昇 */
+        duckBgm(2200);
+        [62, 66, 69, 74].forEach(function(m, i){
+          synthPiano(m, 0.085, d + i * 0.17, 2.4, "se");
+        });
+        synthBell(86, 0.05, d + 0.68, 2.2);
+        synthJingle(0.025, d + 0.72);
+        synthPiano(50, 0.07, d, 2.8, "se");
+        break;
+      case "badEnd": /* バッドエンド：短調で沈み、歯車が止まる */
+        duckBgm(2400);
+        synthPiano(62, 0.08, d, 2.2, "se");
+        synthPiano(58, 0.075, d + 0.42, 2.2, "se");
+        synthPiano(53, 0.07, d + 0.84, 2.8, "se");
+        synthClick(0.035, d + 0.2, 1900);
+        synthClick(0.03, d + 0.72, 1600);
+        synthClick(0.024, d + 1.38, 1300);
+        break;
+      default:
+        synthTone({ freq: 660, dur: 0.07, type: "sine", gain: 0.04, delay: d });
+    }
+  } catch (e) {}
+}
+
+/* ---------- BGM：ダークで気だるいループ ----------
+   Dm → B♭ → Gm → A（各2小節、8小節で1巡）。クリア後は長調寄り、
+   バッドエンドは疎で暗く。進行の切り替えはコードの境目で行う。 */
+var BGM_PROGRESSIONS = {
+  minor: [
+    { root: 38, tones: [62, 65, 69, 72] },
+    { root: 34, tones: [58, 62, 65, 69] },
+    { root: 31, tones: [55, 58, 62, 65] },
+    { root: 33, tones: [57, 61, 64, 67] }
+  ],
+  clear: [
+    { root: 38, tones: [62, 66, 69, 73] },
+    { root: 35, tones: [59, 62, 66, 69] },
+    { root: 31, tones: [55, 59, 62, 66] },
+    { root: 33, tones: [57, 61, 64, 69] }
+  ]
+};
+/* 疎なピアノ旋律。[和音の何番目か, オクターブ, 密度]
+   密度0=常に / 1=通常 / 2=3段目・クリアで追加 */
+var BGM_MELODY = {
+  2: [3, 0, 1], 7: [2, 0, 0], 10: [1, 0, 1], 14: [2, 1, 2],
+  20: [2, 0, 1], 25: [3, 0, 0], 30: [1, 0, 1],
+  34: [2, 0, 0], 40: [1, 0, 1], 45: [3, 0, 1],
+  52: [1, 0, 1], 55: [2, 0, 0], 60: [3, 0, 1], 62: [2, 0, 2]
+};
+var bgmTimer = null, bgmStep = 0, bgmNextTime = 0, bgmProgName = "minor";
+function scheduleBgmStep(step, tm){
+  var chordIdx = Math.floor(step / 16) % 4;
+  var inChord = step % 16, inBar = step % 8;
+  if (inChord === 0){
+    bgmProgName = bgmMode === "clear" ? "clear" : "minor";
+  }
+  var chord = BGM_PROGRESSIONS[bgmProgName][chordIdx];
+  var density = bgmMode === "bad" ? 0
+    : (bgmMode === "stage3" || bgmMode === "clear") ? 2 : 1;
+  var soft = bgmMode === "title" ? 0.85 : bgmMode === "bad" ? 0.8 : 1;
+  /* パッド：ゴシックな持続音 */
+  if (inChord === 0){
+    for (var i = 0; i < 3; i++){
+      [-5, 5].forEach(function(det){
+        synthTone({ bus: "bgm", time: tm, freq: midiFreq(chord.tones[i] - 12),
+          dur: 6.9, type: "sawtooth", gain: 0.015 * soft, attack: 1.6,
+          hold: 3.4, detune: det, filterFreq: 720, verb: 0.35 });
+      });
+    }
+    if (density >= 1 && (chordIdx === 0 || chordIdx === 2)){
+      synthPiano(chord.tones[0], 0.045 * soft, 0, 2.6, "bgm", tm);
+    }
+  }
+  /* ベース：短調の土台。裏拍で五度へ寄る */
+  if (inChord === 0 || inChord === 8){
+    var rootMidi = chord.root + (inChord === 8 ? 12 : 0);
+    synthTone({ bus: "bgm", time: tm, freq: midiFreq(rootMidi), dur: 1.7,
+      type: "triangle", gain: (inChord === 0 ? 0.15 : 0.08) * soft,
+      attack: 0.012, filterFreq: 520 });
+    synthTone({ bus: "bgm", time: tm, freq: midiFreq(chord.root), dur: 1.7,
+      type: "sine", gain: 0.07 * soft, attack: 0.012 });
+  }
+  if ((inChord === 7 || inChord === 14) && bgmMode !== "bad"){
+    synthTone({ bus: "bgm", time: tm, freq: midiFreq(chord.root + 19),
+      dur: 0.55, type: "triangle", gain: 0.055 * soft,
+      attack: 0.01, filterFreq: 640 });
+  }
+  /* ピアノ旋律 */
+  var mel = BGM_MELODY[step];
+  if (mel && mel[2] <= density){
+    var vel = (0.9 + ((step * 37) % 10) / 55) * soft;
+    synthPiano(chord.tones[mel[0]] + mel[1] * 12, 0.115 * vel, 0, 2.7, "bgm", tm);
+    if (bgmMode === "stage3"){
+      /* 3段目は残響のように小さく反復して緊張を足す */
+      synthPiano(chord.tones[mel[0]] + mel[1] * 12, 0.035 * vel, 0,
+        1.6, "bgm", tm + BGM_MODES.stage3.step * 0.5);
+    }
+  }
+  /* 歯車の刻み：拍ごとに小さく、3段目は裏拍も */
+  var tick = inBar % 2 === 0 &&
+    (bgmMode !== "bad" || inBar === 0);
+  var tickExtra = bgmMode === "stage3" && (inBar === 3 || inBar === 7);
+  if (tick || tickExtra){
+    var accent = inBar === 0;
+    synthNoise({ bus: "bgm", raw: true, time: tm, dur: 0.03,
+      gain: (accent ? 0.014 : 0.009) * soft,
+      filterType: "highpass", freq: 2600, q: 0.6 });
+    synthTone({ bus: "bgm", raw: true, time: tm,
+      freq: step % 4 === 0 ? 2450 : 1950, dur: 0.05, type: "sine",
+      gain: (accent ? 0.006 : 0.004) * soft });
+  }
+}
+function bgmSchedulerTick(){
+  if (!audioCtx) return;
+  if (bgmNextTime < audioCtx.currentTime - 0.25){
+    bgmNextTime = audioCtx.currentTime + 0.06; /* 遅れを取り戻すときの連打防止 */
+  }
+  while (bgmNextTime < audioCtx.currentTime + 0.14){
+    scheduleBgmStep(bgmStep, bgmNextTime);
+    bgmStep = (bgmStep + 1) % 64;
+    bgmNextTime += BGM_MODES[bgmMode].step;
+  }
+}
+function startBgm(){
+  if (!audioCtx || bgmTimer || soundSettings.muted) return;
+  bgmStep = 0;
+  bgmNextTime = audioCtx.currentTime + 0.08;
+  bgmSchedulerTick();
+  bgmTimer = setInterval(bgmSchedulerTick, 42);
+}
+
+/* ---------- 音量・ミュートのUI ---------- */
+function updateSoundSettingsUI(){
+  var bgm = $("bgmVol"), se = $("seVol");
+  if (bgm) bgm.value = String(soundSettings.bgm);
+  if (se) se.value = String(soundSettings.se);
+  if ($("bgmVolVal")) $("bgmVolVal").textContent = soundSettings.bgm + "%";
+  if ($("seVolVal")) $("seVolVal").textContent = soundSettings.se + "%";
+  var mb = $("muteBtn");
+  if (mb){
+    mb.textContent = soundSettings.muted ? "ON" : "OFF";
+    mb.classList.toggle("active", soundSettings.muted);
+    mb.setAttribute("aria-pressed", soundSettings.muted ? "true" : "false");
+  }
+  var sb = $("soundBtn");
+  if (sb){
+    sb.textContent = t(soundOn ? "soundOn" : "soundOff");
+    sb.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+}
+function setMuted(muted){
+  soundSettings.muted = !!muted;
+  soundOn = !soundSettings.muted;
+  saveSoundSettings();
+  updateSoundSettingsUI();
+  if (soundSettings.muted){
+    applyAudioGains(0.04);
+  } else {
+    unlockAudio();
+    applyAudioGains(0.12);
+    sfx("decide");
+  }
 }
 $("soundBtn").addEventListener("click", function(){
-  soundOn = !soundOn;
-  this.textContent = t(soundOn ? "soundOn" : "soundOff");
-  if (soundOn) beep(880, 0.08, "sine", 0.05);
+  setMuted(!soundSettings.muted);
+});
+$("muteBtn").addEventListener("click", function(){
+  setMuted(!soundSettings.muted);
+});
+$("bgmVol").addEventListener("input", function(){
+  soundSettings.bgm = clampVolume(Number(this.value), soundSettings.bgm);
+  saveSoundSettings();
+  updateSoundSettingsUI();
+  if (!soundSettings.muted){ unlockAudio(); applyAudioGains(0.05); }
+});
+$("seVol").addEventListener("input", function(){
+  soundSettings.se = clampVolume(Number(this.value), soundSettings.se);
+  saveSoundSettings();
+  updateSoundSettingsUI();
+  if (!soundSettings.muted){ unlockAudio(); applyAudioGains(0.03); }
+});
+$("seVol").addEventListener("change", function(){
+  sfx("select"); /* 離したときに試聴 */
 });
 
 /* ================= ポーズと表情 =================
@@ -4510,6 +5117,13 @@ function renderSettings(){
   $("settingsPop").setAttribute("aria-label", t("settingsAria"));
   $("textSpeedLabel").textContent = t("textSpeedLabel");
   $("motionLabel").textContent = t("motionLabel");
+  $("soundLabel").textContent = t("soundLabel");
+  $("bgmLabel").textContent = t("bgmLabel");
+  $("seLabel").textContent = t("seLabel");
+  $("muteLabel").textContent = t("muteLabel");
+  $("bgmVol").setAttribute("aria-label", t("bgmLabel"));
+  $("seVol").setAttribute("aria-label", t("seLabel"));
+  updateSoundSettingsUI();
   document.querySelectorAll("#textSpeedSeg button").forEach(function(b){
     b.textContent = t("speedNames")[b.getAttribute("data-speed")];
     b.classList.toggle("active", b.getAttribute("data-speed") === textSpeed);
@@ -4524,6 +5138,7 @@ $("settingsBtn").addEventListener("click", function(e){
   var pop = $("settingsPop");
   var open = pop.classList.toggle("show");
   this.setAttribute("aria-expanded", open ? "true" : "false");
+  sfx(open ? "select" : "back");
 });
 $("settingsPop").addEventListener("click", function(e){ e.stopPropagation(); });
 document.addEventListener("click", function(){
@@ -4534,13 +5149,14 @@ document.querySelectorAll("#textSpeedSeg button").forEach(function(b){
   b.addEventListener("click", function(){
     textSpeed = b.getAttribute("data-speed");
     renderSettings();
-    beep(760, 0.05, "sine", 0.035);
+    sfx("select");
   });
 });
 $("motionBtn").addEventListener("click", function(){
   reduceMotion = !reduceMotion;
   document.body.classList.toggle("reduce-motion", reduceMotion);
   renderSettings();
+  sfx("select");
 });
 
 /* ================= 存在感：瞬き・視線・退屈 =================
@@ -4706,18 +5322,24 @@ function refreshDialogue(){
     dialogueText.textContent = fullText;
   }
 }
-function advanceDialogue(){
+function advanceDialogue(fromUser){
   clearAutoAdvance();
-  if (typing){ finishTyping(); return; }
-  if (waitResolver){ var r = waitResolver; waitResolver = null; r(); }
+  if (typing){
+    if (fromUser) sfx("dialogue");
+    finishTyping(); return;
+  }
+  if (waitResolver){
+    if (fromUser) sfx("dialogue");
+    var r = waitResolver; waitResolver = null; r();
+  }
 }
-dialogueBox.addEventListener("click", advanceDialogue);
+dialogueBox.addEventListener("click", function(){ advanceDialogue(true); });
 document.addEventListener("keydown", function(e){
   if ((e.code === "Space" || e.code === "Enter") && (started || openingActive)){
     if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
     e.preventDefault();
     if (openingActive) advanceOpening();
-    else advanceDialogue();
+    else advanceDialogue(true);
   }
 });
 function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
@@ -4777,13 +5399,13 @@ function showOpeningLine(){
 }
 function advanceOpening(){
   if (!openingActive) return;
-  if (openingTyping){ completeOpeningLine(); return; }
+  if (openingTyping){ sfx("dialogue"); completeOpeningLine(); return; }
   if (openingIndex < D.openingLines.length - 1){
     openingIndex++;
-    beep(660, 0.05, "sine", 0.035);
+    sfx("dialogue");
     showOpeningLine();
   } else {
-    beep(880, 0.08, "sine", 0.05);
+    sfx("decide");
     finishOpening();
   }
 }
@@ -4816,13 +5438,14 @@ function finishOpening(){
   setTitleHud(false);
   $("gameScreen").style.display = "block";
   started = true;
+  setBgmMode(locks >= 2 ? "stage3" : "game");
   recordPlayStart();
   nextRound();
 }
 $("openingScreen").addEventListener("click", advanceOpening);
 $("skipBtn").addEventListener("click", function(e){
   e.stopPropagation();
-  beep(880, 0.08, "sine", 0.05);
+  sfx("decide");
   finishOpening();
 });
 
@@ -4854,7 +5477,7 @@ function buildSpots(){
 function selectSpot(i){
   if (busy || resolved || !started) return;
   selected = i;
-  beep(660, 0.06, "sine", 0.04);
+  sfx("select", { variant: i });
   glance(i, 620);
   for (var j = 0; j < 3; j++){
     $("spot" + j).classList.toggle("selected", j === i);
@@ -4922,18 +5545,22 @@ function renderClueToggle(){
 $("clueToggleBtn").addEventListener("click", function(){
   $("gameScreen").classList.toggle("clues-open");
   renderClueToggle();
+  sfx($("gameScreen").classList.contains("clues-open") ? "select" : "back");
 });
 $("guideSkipBtn").addEventListener("click", function(){
+  sfx("back");
   guideSkipped = true;
   hideGuide();
   updateTutorialHighlight();
   renderClueToggle();
 });
 $("revealCloseBtn").addEventListener("click", function(){
+  sfx("back");
   $("revealNote").classList.remove("show");
   $("revealReopenBtn").classList.add("show");
 });
 $("revealReopenBtn").addEventListener("click", function(){
+  sfx("select");
   $("revealNote").classList.add("show");
   $("revealReopenBtn").classList.remove("show");
 });
@@ -5386,7 +6013,7 @@ async function maybeShiftMood(){
   renderClues();
   afterActionNote();
   playStageFx("mood");
-  beep(520, 0.09, "triangle", 0.05); beep(392, 0.12, "triangle", 0.05, 0.11);
+  sfx("moodShift");
   stageBox.classList.remove("mood-careless", "mood-guarded", "mood-clingy");
   stageBox.classList.add("mood-" + mood);
   await freezeBeat(320);
@@ -5402,7 +6029,7 @@ feintBtn.addEventListener("click", async function(){
   feintUsed = true;
   busy = true; spendAction("feint");
   scrollToStage();
-  beep(520, 0.07, "triangle", 0.06); beep(760, 0.07, "triangle", 0.06, 0.09);
+  sfx("feint");
   var spotEl = $("spot" + spot);
   spotEl.classList.add("feinting");
   setTimeout(function(){ spotEl.classList.remove("feinting"); }, 650);
@@ -5442,7 +6069,7 @@ askBtn.addEventListener("click", async function(){
   var fatigue = fatigueOf("ask");
   busy = true; spendAction("ask");
   scrollToStage();
-  beep(600, 0.07, "triangle", 0.05);
+  sfx("ask");
   var honest = tutorial ? 1 : ASK_HONEST[stage()] * (1 - fatigue) + (1 / 3) * fatigue;
   var claim = claimFor(spot, honest);
   await glance(spot, 400);
@@ -5467,7 +6094,7 @@ provokeBtn.addEventListener("click", async function(){
   var fatigue = fatigueOf("provoke");
   busy = true; spendAction("provoke");
   scrollToStage();
-  beep(440, 0.08, "triangle", 0.06); beep(660, 0.08, "triangle", 0.06, 0.1);
+  sfx("provoke");
   if (!tutorial && Math.random() < fatigue){
     pushClue({ type: "provoke", box: -1, claim: null, mood: mood, phase: moodShifted ? 1 : 0 });
     var vagueIdx = pickBagIndex("provokeVague", D.provokeVague.length);
@@ -5501,7 +6128,7 @@ waitBtn.addEventListener("click", async function(){
   var fatigue = fatigueOf("wait");
   busy = true; spendAction("wait");
   scrollToStage();
-  beep(380, 0.12, "sine", 0.04);
+  sfx("wait");
   if (!tutorial && Math.random() < fatigue){
     pushClue({ type: "wait", box: -1, mood: mood, phase: moodShifted ? 1 : 0 });
     var vagueIdx = pickBagIndex("waitVague", D.waitVague.length);
@@ -5540,7 +6167,6 @@ calloutBtn.addEventListener("click", async function(){
   calloutUsed = true;
   busy = true; spendAction("callout");
   scrollToStage();
-  beep(740, 0.08, "triangle", 0.06); beep(988, 0.1, "triangle", 0.06, 0.1);
   /* これまでの手がかりの中のブラフから1つをランダムに暴く */
   var bluffIndexes = [];
   roundClues.forEach(function(clue, idx){ if (isBluffClue(clue)) bluffIndexes.push(idx); });
@@ -5553,6 +6179,7 @@ calloutBtn.addEventListener("click", async function(){
   }
   pushClue({ type: "callout", box: -1, hit: hit, targetIndex: targetIndex,
              mood: mood, phase: moodShifted ? 1 : 0 });
+  sfx(hit ? "calloutHit" : "calloutMiss");
   if (hit) await freezeBeat(340);
   playStageFx(hit ? "callout" : "callout-miss");
   var lineIdx = hit
@@ -5594,7 +6221,7 @@ openBtn.addEventListener("click", async function(){
   else if (content === "empty") runStats.empties++;
   else runStats.traps++;
   recordOpenResult(content);
-  beep(300, 0.1, "triangle", 0.07); beep(520, 0.12, "triangle", 0.07, 0.12);
+  sfx("decide");
   /* 固まる→視線→開く。クリックで短縮できる */
   setExpression("pout");
   await freezeBeat(420);
@@ -5609,11 +6236,12 @@ openBtn.addEventListener("click", async function(){
     setExpression("surprise");
     showReveal(spot);
     playStageFx("key", spot);
-    beep(1180, 0.12, "sine", 0.07);
+    sfx("keyFound");
     await skippableWait(680);
     await playUnlock();
     var relBefore = stage();
     locks++;
+    if (locks === 2) setBgmMode("stage3");
     applyRelationship();
     if (earlyThisRound && hearts < 3){
       hearts++;
@@ -5625,7 +6253,7 @@ openBtn.addEventListener("click", async function(){
         void hs[hearts - 1].offsetWidth;
         hs[hearts - 1].classList.add("healed");
       }
-      beep(1560, 0.15, "sine", 0.06);
+      sfx("heartHeal");
     }
     updateHUD();
     var lockIco = $("lockIcons").children[locks - 1];
@@ -5673,7 +6301,7 @@ openBtn.addEventListener("click", async function(){
     showReveal(spot);
     playStageFx("empty", spot);
     poseImg.classList.add("empty-sink");
-    beep(240, 0.2, "sine", 0.05);
+    sfx("empty");
     setPhasePlain("phaseEmpty");
     await skippableWait(520);
     var emptyPicked = pickResultLine("empty", stage());
@@ -5699,8 +6327,8 @@ openBtn.addEventListener("click", async function(){
     stageBox.classList.remove("trap-hit");
     void stageBox.offsetWidth;
     stageBox.classList.add("trap-hit");
-    beep(190, 0.3, "sawtooth", 0.04);
-    beep(140, 0.35, "sawtooth", 0.035, 0.12);
+    sfx("trap");
+    sfx("heartLost", { delay: 0.32 });
     setPhasePlain("phaseTrap");
     await skippableWait(420);
     var flavor = pickBagIndex("trapFlavor", D.trapFlavors.length);
@@ -5733,7 +6361,7 @@ function showNextButton(kind, reset){
   revealNext.classList.remove("hidden");
   revealNext.onclick = function(){ nextRoundBtn.click(); };
   nextRoundBtn.onclick = function(){
-    beep(880, 0.07, "sine", 0.05);
+    sfx("decide");
     if (reset){
       locks = 0; hearts = 3; roundCount = 0;
       resetRunStats();
@@ -5832,24 +6460,26 @@ function closeCollection(){
   collectionHighlight = -1;
   if (collectionReturnTo === "end" && endState){
     setTitleHud(false);
+    setBgmMode(endState.type === "clear" ? "clear" : "bad");
     $("endScreen").classList.add("show");
   } else {
     setTitleHud(true);
+    setBgmMode("title");
     $("titleScreen").style.display = "block";
     replayTitleEntrance();
   }
   window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
 }
 $("titleCollectionBtn").addEventListener("click", function(){
-  beep(980, 0.07, "sine", 0.05);
+  sfx("decide");
   openCollection("title");
 });
 $("endCollectionBtn").addEventListener("click", function(){
-  beep(980, 0.07, "sine", 0.05);
+  sfx("decide");
   openCollection("end");
 });
 $("collectionBackBtn").addEventListener("click", function(){
-  beep(660, 0.07, "sine", 0.05);
+  sfx("back");
   closeCollection();
 });
 /* ================= 記録と実績の画面 ================= */
@@ -5966,24 +6596,26 @@ function closeRecords(){
   $("recordsScreen").classList.remove("show");
   if (recordsReturnTo === "end" && endState){
     setTitleHud(false);
+    setBgmMode(endState.type === "clear" ? "clear" : "bad");
     $("endScreen").classList.add("show");
   } else {
     setTitleHud(true);
+    setBgmMode("title");
     $("titleScreen").style.display = "block";
     replayTitleEntrance();
   }
   window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
 }
 $("titleRecordsBtn").addEventListener("click", function(){
-  beep(760, 0.07, "sine", 0.05);
+  sfx("decide");
   openRecords("title");
 });
 $("endRecordsBtn").addEventListener("click", function(){
-  beep(760, 0.07, "sine", 0.05);
+  sfx("decide");
   openRecords("end");
 });
 $("recordsBackBtn").addEventListener("click", function(){
-  beep(660, 0.07, "sine", 0.05);
+  sfx("back");
   closeRecords();
 });
 
@@ -6021,13 +6653,12 @@ function showEndScreen(state){
   void end.offsetWidth;
   end.classList.add("show");
   window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
+  setBgmMode(state.type === "clear" ? "clear" : "bad");
   if (state.type === "clear"){
-    beep(1180, 0.16, "sine", 0.06);
-    beep(1560, 0.22, "sine", 0.06, 0.16);
-    beep(2093, 0.34, "sine", 0.05, 0.34);
+    sfx("clear");
+    if (state.honneNew) sfx("honneNew", { delay: 0.85 });
   } else {
-    beep(520, 0.18, "sine", 0.05);
-    beep(392, 0.3, "sine", 0.05, 0.2);
+    sfx("badEnd");
   }
 }
 function renderEndScreen(){
@@ -6088,7 +6719,8 @@ function hideEndScreen(){
   $("endScreen").classList.remove("show", "clear", "bad");
 }
 $("endReplayBtn").addEventListener("click", function(){
-  beep(880, 0.07, "sine", 0.05);
+  sfx("decide");
+  setBgmMode("game");
   $("collectionScreen").classList.remove("show");
   $("recordsScreen").classList.remove("show");
   hideEndScreen();
@@ -6103,7 +6735,8 @@ $("endReplayBtn").addEventListener("click", function(){
   nextRound();
 });
 $("endTitleBtn").addEventListener("click", function(){
-  beep(660, 0.07, "sine", 0.05);
+  sfx("back");
+  setBgmMode("title");
   $("recordsScreen").classList.remove("show");
   hideEndScreen();
   document.body.classList.remove("game-mode", "opening-mode");
@@ -6121,9 +6754,7 @@ $("endTitleBtn").addEventListener("click", function(){
 function playUnlock(){
   return new Promise(function(resolve){
     var overlay = $("unlockOverlay");
-    beep(1560, 0.18, "triangle", 0.07, 0.55);
-    beep(2093, 0.3, "triangle", 0.07, 0.85);
-    beep(880, 0.4, "sine", 0.06, 0.95);
+    sfx("unlock");
     overlay.classList.remove("show");
     void overlay.offsetWidth;
     overlay.classList.add("show");
@@ -6171,6 +6802,7 @@ async function nextRound(){
   stageBox.classList.remove("mood-careless", "mood-guarded", "mood-clingy",
     "glance-left", "glance-right", "glance-hair", "idle-tilt", "freeze");
   stageBox.classList.add("mood-" + mood);
+  setBgmMode(locks >= 2 ? "stage3" : "game");
   applyRelationship();
   lastInteractAt = Date.now();
   renderClueToggle();
@@ -6297,8 +6929,8 @@ function setLang(next){
   }
   renderEndScreen();
 }
-$("langJa").addEventListener("click", function(){ setLang("ja"); });
-$("langEn").addEventListener("click", function(){ setLang("en"); });
+$("langJa").addEventListener("click", function(){ sfx("select"); setLang("ja"); });
+$("langEn").addEventListener("click", function(){ sfx("select"); setLang("en"); });
 
 /* タイトルでは錠前・ハートを隠し、言語と音だけを残す */
 function setTitleHud(on){
@@ -6313,7 +6945,7 @@ function renderHowtoBtn(){
 }
 $("howtoBtn").addEventListener("click", function(){
   howtoOpen = !howtoOpen;
-  beep(howtoOpen ? 760 : 560, 0.06, "sine", 0.04);
+  sfx(howtoOpen ? "select" : "back");
   renderHowtoBtn();
   if (howtoOpen){
     setTimeout(function(){
@@ -6323,7 +6955,7 @@ $("howtoBtn").addEventListener("click", function(){
 });
 
 $("startBtn").addEventListener("click", function(){
-  beep(880, 0.08, "sine", 0.05);
+  sfx("decide");
   guideSkipped = false;
   hideEndScreen();
   locks = 0; hearts = 3; roundCount = 0;
