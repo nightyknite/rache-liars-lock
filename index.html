@@ -1375,6 +1375,184 @@
     #gameScreen.clues-open #revealReopenBtn.show{ display:block; }
     #revealReopenBtn.show{ display:none; }
   }
+
+  /* ---------- 記録と実績 ---------- */
+  .title-sub-actions{ grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .title-actions .howto-btn, .title-actions .collection-btn, .title-actions .records-btn{
+    font-size:.95rem; letter-spacing:.02em; padding:12px 4px; line-height:1.35;
+  }
+  .title-actions .records-btn, .end-records-btn{
+    background:linear-gradient(180deg,#8e2438,#571426); color:#ffe9ee;
+  }
+  @media (max-width:759px){
+    .title-sub-actions{ gap:8px; }
+    .title-actions .howto-btn, .title-actions .collection-btn, .title-actions .records-btn{
+      font-size:.84rem; min-height:52px;
+    }
+  }
+  .end-actions{ grid-template-columns:1fr 1fr; }
+  .end-actions .big-btn{ font-size:1.02rem; letter-spacing:.04em; line-height:1.35; }
+  #endScreen.bad #endReplayBtn{ grid-column:1 / -1; }
+  @media (min-width:700px){
+    #endScreen.clear .end-actions{ grid-template-columns:repeat(4,1fr); }
+    #endScreen.bad .end-actions{ grid-template-columns:repeat(3,1fr); }
+    #endScreen.bad #endReplayBtn{ grid-column:auto; }
+  }
+  #recordsScreen{ display:none; padding-top:14px; }
+  #recordsScreen.show{ display:block; animation:endIn .45s ease; }
+  .records-head{
+    position:relative; max-width:760px; margin:0 auto;
+    background:radial-gradient(ellipse at 50% 0%, rgba(232,58,82,.26), transparent 62%),
+      rgba(20,8,38,.9);
+    border:3px solid #000; border-radius:12px;
+    box-shadow:0 5px 0 #000, inset 0 0 0 1px rgba(200,194,216,.3);
+    padding:20px 20px 18px; text-align:center;
+  }
+  .records-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:clamp(1.5rem,5.4vw,2.1rem); letter-spacing:.1em; line-height:1.35;
+    margin:0; color:var(--ink); text-shadow:3px 3px 0 var(--red-d);
+  }
+  .records-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.45rem; letter-spacing:.08em; color:var(--gold); margin-top:8px;
+  }
+  .records-bar{
+    height:18px; margin:10px auto 0; max-width:440px;
+    background:#160826; border:3px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .records-bar-fill{
+    height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#b81f38,var(--red),#ffd166);
+    transition:width .6s ease;
+  }
+  .records-note{ margin:12px 0 0; color:var(--ink-dim); line-height:1.7; font-size:.95rem; }
+  .records-section-title{
+    display:flex; align-items:center; gap:12px;
+    max-width:760px; margin:26px auto 0;
+    font-family:"Zen Old Mincho",serif; font-weight:900; font-size:1.08rem;
+    letter-spacing:.2em; color:var(--gold);
+  }
+  .records-section-title::after{
+    content:""; flex:1; border-top:2px dashed rgba(195,155,255,.45);
+  }
+  .records-stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    max-width:760px; margin:14px auto 0; padding:0;
+  }
+  @media (min-width:700px){ .records-stats{ grid-template-columns:repeat(4,1fr); } }
+  .records-stat{
+    background:rgba(255,255,255,.06); border:2px solid rgba(195,155,255,.35);
+    border-radius:8px; padding:10px 10px 11px; text-align:center;
+    box-shadow:inset 0 0 0 1px rgba(200,194,216,.14);
+  }
+  .records-stat dt{ font-size:.8rem; font-weight:700; letter-spacing:.05em; color:var(--ink-dim); line-height:1.5; }
+  .records-stat dd{
+    margin:3px 0 0;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.22rem; line-height:1.4; color:var(--ink); overflow-wrap:anywhere;
+  }
+  .achievement-list{
+    display:grid; grid-template-columns:1fr; gap:14px;
+    max-width:760px; margin:14px auto 0; padding:0; list-style:none;
+  }
+  @media (min-width:700px){ .achievement-list{ grid-template-columns:1fr 1fr; } }
+  .achievement-card{
+    position:relative; display:flex; gap:14px; min-height:104px;
+    border:3px solid #000; border-radius:6px 18px 18px 18px;
+    box-shadow:0 4px 0 #000; padding:15px 16px;
+  }
+  .achievement-card.unlocked{
+    background:linear-gradient(180deg,#f6efff,#e9dcff); color:#2b1550;
+    transform:rotate(-.3deg);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(242,179,61,.5);
+  }
+  .achievement-card.unlocked:nth-child(even){ transform:rotate(.3deg); }
+  .achievement-card.unlocked::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:5px;
+    background:var(--plaid); opacity:.55; border-radius:0 0 3px 3px;
+  }
+  .achievement-card.locked{
+    background:radial-gradient(ellipse at 18% 50%, rgba(155,93,229,.18), transparent 58%),
+      rgba(16,6,32,.82);
+    color:var(--ink-dim); border-style:dashed; border-color:rgba(195,155,255,.5);
+    box-shadow:0 4px 0 #000, inset 0 0 34px rgba(0,0,0,.5);
+  }
+  .ach-lock-ico{ flex:0 0 34px; width:34px; height:40px; color:#6b5490; pointer-events:none; }
+  .ach-lock-ico svg{ width:100%; height:100%; display:block; }
+  .achievement-card.unlocked .ach-lock-ico{
+    color:var(--gold); transform:rotate(-13deg);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.8));
+  }
+  .ach-body{ flex:1; min-width:0; }
+  .ach-name-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .ach-name{
+    margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.08rem; line-height:1.4; letter-spacing:.03em;
+  }
+  .ach-status{
+    flex:0 0 auto; padding:1px 10px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.78rem; letter-spacing:.08em;
+    border:2px solid #000; border-radius:999px; background:#3a2456; color:var(--ink-dim);
+  }
+  .achievement-card.unlocked .ach-status{ background:var(--gold); color:#2b1800; }
+  .ach-cond{ margin:6px 0 0; line-height:1.65; font-size:.95rem; }
+  .ach-progress{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .ach-progress-bar{
+    flex:1; height:12px; background:#160826;
+    border:2px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .achievement-card.unlocked .ach-progress-bar{ background:#d9c8f5; }
+  .ach-progress-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg,#e09a1f,var(--gold),#ffd166);
+  }
+  .ach-progress-text{
+    min-width:46px; text-align:right;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.88rem;
+  }
+  .records-back{ max-width:760px; margin:22px auto 0; }
+  .records-back .big-btn{ margin-top:0; background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+
+  /* 実績達成の小さな通知（画面上部、操作は邪魔しない） */
+  #achievementToasts{
+    position:fixed; z-index:90;
+    top:calc(12px + env(safe-area-inset-top, 0px)); left:50%;
+    transform:translateX(-50%);
+    width:min(420px, calc(100vw - 28px)); pointer-events:none;
+  }
+  .achievement-toast{
+    display:flex; align-items:center; gap:12px;
+    padding:10px 16px 11px;
+    background:linear-gradient(180deg,#2b1550,#170833);
+    border:3px solid #000; border-radius:8px;
+    box-shadow:0 5px 0 #000, 0 0 26px rgba(242,179,61,.35),
+      inset 0 0 0 1px rgba(255,209,102,.45);
+    opacity:0; transform:translateY(-14px) rotate(-1deg);
+    transition:opacity .32s ease, transform .32s ease;
+  }
+  .achievement-toast.show{ opacity:1; transform:translateY(0) rotate(-1deg); }
+  .ach-toast-ico{
+    flex:0 0 38px; width:38px; color:var(--gold);
+    filter:drop-shadow(0 0 8px rgba(242,179,61,.85));
+  }
+  .ach-toast-ico svg{ width:100%; display:block; }
+  .ach-toast-text{ display:grid; gap:1px; min-width:0; }
+  .ach-toast-label{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:.76rem; letter-spacing:.22em; color:var(--gold);
+  }
+  .ach-toast-name{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.05rem; line-height:1.35; color:var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce){
+    #recordsScreen.show{ animation:none; }
+    .records-bar-fill{ transition:none; }
+    .achievement-toast{ transition:none; transform:rotate(-1deg); }
+  }
+  body.reduce-motion #recordsScreen.show{ animation:none !important; }
+  body.reduce-motion .achievement-toast{ transition:none !important; transform:rotate(-1deg); }
 </style>
 </head>
 <body>
@@ -1441,6 +1619,7 @@
           <div class="title-sub-actions">
             <button class="big-btn howto-btn" id="howtoBtn" type="button" aria-expanded="false" aria-controls="howto">遊び方 ▾</button>
             <button class="big-btn collection-btn" id="titleCollectionBtn" type="button">本音図鑑 0/20</button>
+            <button class="big-btn records-btn" id="titleRecordsBtn" type="button">記録・実績</button>
           </div>
         </div>
       </div>
@@ -1571,6 +1750,7 @@
     <div class="end-actions">
       <button class="big-btn" id="endReplayBtn" type="button"></button>
       <button class="big-btn end-collection-btn" id="endCollectionBtn" type="button"></button>
+      <button class="big-btn end-records-btn" id="endRecordsBtn" type="button"></button>
       <button class="big-btn end-title-btn" id="endTitleBtn" type="button"></button>
     </div>
   </section>
@@ -1591,7 +1771,28 @@
       <button class="big-btn" id="collectionBackBtn" type="button">タイトルへ戻る</button>
     </div>
   </section>
+
+  <!-- ===== 記録と実績 ===== -->
+  <section id="recordsScreen" aria-label="記録と実績">
+    <div class="records-head">
+      <h2 class="records-title" id="recordsTitle">記録と実績</h2>
+      <div class="records-rate" id="recordsRate">実績 0 / 10</div>
+      <div class="records-bar" id="recordsBar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="records-bar-fill" id="recordsBarFill"></div>
+      </div>
+      <p class="records-note" id="recordsNote"></p>
+    </div>
+    <h3 class="records-section-title" id="recordsStatsTitle">通算記録</h3>
+    <dl class="records-stats" id="recordsStats"></dl>
+    <h3 class="records-section-title" id="recordsAchTitle">実績</h3>
+    <ol class="achievement-list" id="achievementList"></ol>
+    <div class="records-back">
+      <button class="big-btn" id="recordsBackBtn" type="button">タイトルへ戻る</button>
+    </div>
+  </section>
 </div>
+
+<div id="achievementToasts" aria-live="polite"></div>
 
 <div id="unlockOverlay" aria-hidden="true">
   <div class="unlock-stage" id="unlockStage">
@@ -2896,7 +3097,9 @@ ja: {
     '<h2>開くほど近づく距離</h2>' +
     '<p>気分はラウンドごとの一時的な様子。心の錠前は関係性の変化で、開くほどRACHEの距離感と態度が変わる。最初は見下ろして挑発的、1段開くと本気で勝ちにきて悔しさが顔に出て、2段開くと少し素直になって終わることを惜しむ。近さや色味、台詞の温度で感じ取ってね。</p>' +
     '<h2>本音図鑑</h2>' +
-    '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>',
+    '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>' +
+    '<h2>記録と実績</h2>' +
+    '<p>通算プレイや鍵的中率、実績は<b>記録・実績</b>で見返せる。タイトルとエンド画面から開けて、このブラウザに保存されるよ。</p>',
   startBtn: "彼女の前に座る",
   openingPill: "オープニング", openingSkip: "スキップ ▸▸",
   openingBegin: "はじめる ▸", openingAria: "オープニング。タップで台詞を進める",
@@ -2974,6 +3177,44 @@ ja: {
   honneNewSub: "鍵穴が開いて、本音図鑑に1つ増えた。",
   honneCompleteTitle: "本音、コンプリート",
   honneCompleteSub: "20個全部。RACHEの本音、全部聞けたね。",
+  recordsBtn: "記録・実績",
+  recordsTitle: "記録と実績",
+  recordsAria: "記録と実績",
+  recordsRate: function(done, total){ return "実績 " + done + " / " + total; },
+  recordsNote: "通算の記録と、彼女との思い出の証。同じブラウザで遊ぶほど、少しずつ増えていくよ。",
+  recordsStatsTitle: "通算記録",
+  recordsAchTitle: "実績",
+  recordsBackToEnd: "エンド画面へ戻る",
+  achievementUnlocked: "実績達成",
+  achievementDone: "達成",
+  achievementLocked: "未達成",
+  achievementProgress: function(cur, goal){ return cur + " / " + goal; },
+  recordsStats: function(r){
+    var acc = r.opens ? Math.round(r.keyHits / r.opens * 100) : 0;
+    var honneRate = r.honneTotal ? Math.round(r.honneCount / r.honneTotal * 100) : 0;
+    return [
+      ["通算プレイ", r.plays + "回"],
+      ["クリア", r.clears + "回"],
+      ["バッドエンド", r.badEnds + "回"],
+      ["最少ラウンドクリア", r.bestRounds ? r.bestRounds + "回" : "—"],
+      ["鍵的中率", acc + "%（" + r.keyHits + "/" + r.opens + "回）"],
+      ["罠を引いた回数", r.traps + "回"],
+      ["イカサマ指摘の成功", r.calloutHits + "回"],
+      ["本音収集率", honneRate + "%（" + r.honneCount + "/" + r.honneTotal + "）"]
+    ];
+  },
+  achievements: [
+    { id: "firstClear", name: "最初の鍵", cond: "初めてクリアする" },
+    { id: "noTrapClear", name: "罠知らず", cond: "罠を一度も踏まずにクリアする" },
+    { id: "earlyKeys3", name: "早開けの勘", cond: "行動1回以下で鍵を累計3回当てる" },
+    { id: "callout10", name: "嘘は見逃さない", cond: "イカサマ指摘を累計10回成功させる" },
+    { id: "moodShiftKey", name: "変わる心も読める", cond: "気分が変化したラウンドで鍵を当てる" },
+    { id: "honne10", name: "本音、半分", cond: "本音を10種類集める" },
+    { id: "honneComplete", name: "本音コンプリート", cond: "本音を20種類すべて集める" },
+    { id: "clears10", name: "常連さん", cond: "通算10回クリアする" },
+    { id: "fullHeartClear", name: "無傷の帰り道", cond: "ハート満タンでクリアする" },
+    { id: "stage3Perfect", name: "最後の錠前、一発", cond: "3段目で一度も外さずにクリアする" }
+  ],
   endCollectionRate: function(count, total){ return "図鑑 " + count + "/" + total; },
   endStats: function(s){ return [
     ["ラウンド数", s.rounds + "回"],
@@ -3234,7 +3475,9 @@ en: {
     '<h2>Closer with every lock</h2>' +
     '<p>Her mood is how she happens to be acting that round. The locks on her heart are the relationship changing: the more you open, the more her distance and attitude shift. At first she looks down on you and provokes you; after one lock she plays seriously to win and her frustration shows; after two she softens, gets a little more honest, and seems reluctant for it to end. Feel it in how close she is, the color of the scene, and the temperature of her lines.</p>' +
     '<h2>Confession Collection</h2>' +
-    '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>',
+    '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>' +
+    '<h2>Records and achievements</h2>' +
+    '<p>Your total plays, key accuracy, and achievements live under <b>Records</b> — open it from the title or end screens. They are saved in this browser.</p>',
   startBtn: "Take your seat across from her",
   openingPill: "OPENING", openingSkip: "Skip ▸▸",
   openingBegin: "Begin ▸", openingAria: "Opening. Tap to advance the dialogue",
@@ -3312,6 +3555,44 @@ en: {
   honneNewSub: "The keyhole opened — one more for your collection.",
   honneCompleteTitle: "Confession complete",
   honneCompleteSub: "All 20. You've heard everything RACHE really feels.",
+  recordsBtn: "Records",
+  recordsTitle: "Records & Achievements",
+  recordsAria: "Records and achievements",
+  recordsRate: function(done, total){ return "Achievements " + done + " / " + total; },
+  recordsNote: "Your running record, and proof of every visit. Keep playing in this browser and it grows, little by little.",
+  recordsStatsTitle: "All-time record",
+  recordsAchTitle: "Achievements",
+  recordsBackToEnd: "Back to end screen",
+  achievementUnlocked: "Achievement unlocked",
+  achievementDone: "Done",
+  achievementLocked: "Locked",
+  achievementProgress: function(cur, goal){ return cur + " / " + goal; },
+  recordsStats: function(r){
+    var acc = r.opens ? Math.round(r.keyHits / r.opens * 100) : 0;
+    var honneRate = r.honneTotal ? Math.round(r.honneCount / r.honneTotal * 100) : 0;
+    return [
+      ["Total plays", String(r.plays)],
+      ["Clears", String(r.clears)],
+      ["Bad ends", String(r.badEnds)],
+      ["Fewest rounds to clear", r.bestRounds ? String(r.bestRounds) : "—"],
+      ["Key accuracy", acc + "% (" + r.keyHits + "/" + r.opens + ")"],
+      ["Traps sprung", String(r.traps)],
+      ["Bluffs called out", String(r.calloutHits)],
+      ["Confessions collected", honneRate + "% (" + r.honneCount + "/" + r.honneTotal + ")"]
+    ];
+  },
+  achievements: [
+    { id: "firstClear", name: "The First Key", cond: "Clear the game for the first time" },
+    { id: "noTrapClear", name: "Never Sprung", cond: "Clear without springing a single trap" },
+    { id: "earlyKeys3", name: "Early Instinct", cond: "Find the key in 1 action or fewer, 3 times in total" },
+    { id: "callout10", name: "No Lie Gets Past You", cond: "Successfully call out a bluff 10 times in total" },
+    { id: "moodShiftKey", name: "Reading a Changing Heart", cond: "Find the key in a round where her mood changed" },
+    { id: "honne10", name: "Half Her Heart", cond: "Collect 10 different confessions" },
+    { id: "honneComplete", name: "Every Confession", cond: "Collect all 20 confessions" },
+    { id: "clears10", name: "A Regular Now", cond: "Clear the game 10 times in total" },
+    { id: "fullHeartClear", name: "Home Without a Scratch", cond: "Clear with full hearts" },
+    { id: "stage3Perfect", name: "Final Lock, First Try", cond: "Clear without a single miss on the third lock" }
+  ],
   endCollectionRate: function(count, total){ return "Collection " + count + "/" + total; },
   endStats: function(s){ return [
     ["Rounds", String(s.rounds)],
@@ -3737,7 +4018,7 @@ var revealLineKind = null, revealLineIdx = 0; /* ネタバレ時の悔しがり�
 /* 今回の記録（エンド画面用）。気分読みは、開けた場所が
    そのラウンドの気分の読み方で手がかりの指す先と一致した回数 */
 var runStats = null;
-function resetRunStats(){ runStats = { keys: 0, traps: 0, empties: 0, moodReads: 0 }; }
+function resetRunStats(){ runStats = { keys: 0, traps: 0, empties: 0, moodReads: 0, stage3Misses: 0 }; }
 resetRunStats();
 var endState = null; /* { type:"clear"|"bad", honneIdx, clearIdx, gameoverIdx, honneNew, snapshot } */
 var openingActive = false, openingIndex = 0, openingTyping = false, openingTimer = null;
@@ -3782,6 +4063,203 @@ function recordHonne(idx){
   return true;
 }
 var collectionReturnTo = "title"; /* "title" | "end" */
+/* ================= 記録と実績 =================
+   本音図鑑（rache-honne-collection-v1）とは別キーに保存し、既存データを壊さない。
+   localStorage が使えない環境ではメモリ上だけで保持し、ゲームは壊れない。 */
+var RECORDS_STORAGE_KEY = "rache-records-v1";
+var ACHIEVEMENT_IDS = [
+  "firstClear", "noTrapClear", "earlyKeys3", "callout10", "moodShiftKey",
+  "honne10", "honneComplete", "clears10", "fullHeartClear", "stage3Perfect"
+];
+function emptyRecords(){
+  return {
+    plays: 0, clears: 0, badEnds: 0, bestRounds: null,
+    opens: 0, keyHits: 0, traps: 0, calloutHits: 0,
+    earlyKeys: 0, moodShiftKeys: 0, achievements: []
+  };
+}
+function sanitizeCount(v){
+  return (typeof v === "number" && isFinite(v) && v > 0) ? Math.floor(v) : 0;
+}
+function loadRecords(){
+  try {
+    var raw = localStorage.getItem(RECORDS_STORAGE_KEY);
+    if (!raw) return emptyRecords();
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return emptyRecords();
+    var r = emptyRecords();
+    ["plays", "clears", "badEnds", "opens", "keyHits", "traps",
+     "calloutHits", "earlyKeys", "moodShiftKeys"].forEach(function(key){
+      r[key] = sanitizeCount(parsed[key]);
+    });
+    var best = sanitizeCount(parsed.bestRounds);
+    r.bestRounds = best > 0 ? best : null;
+    if (Array.isArray(parsed.achievements)){
+      parsed.achievements.forEach(function(id){
+        if (ACHIEVEMENT_IDS.indexOf(id) >= 0 && r.achievements.indexOf(id) < 0){
+          r.achievements.push(id);
+        }
+      });
+    }
+    return r;
+  } catch (e) {
+    return emptyRecords();
+  }
+}
+var records = loadRecords();
+function saveRecords(){
+  try {
+    localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(records));
+  } catch (e) { /* 保存できない環境ではこのセッション内だけ保持する */ }
+}
+function hasAchievement(id){ return records.achievements.indexOf(id) >= 0; }
+/* 累計型の実績だけ進捗 [現在, 目標] を返す。一発型は null */
+function achievementProgress(id){
+  switch (id){
+    case "firstClear": return [Math.min(records.clears, 1), 1];
+    case "earlyKeys3": return [Math.min(records.earlyKeys, 3), 3];
+    case "callout10": return [Math.min(records.calloutHits, 10), 10];
+    case "moodShiftKey": return [Math.min(records.moodShiftKeys, 1), 1];
+    case "honne10": return [Math.min(honneCollection.length, 10), 10];
+    case "honneComplete": return [honneCollection.length, HONNE_TOTAL];
+    case "clears10": return [Math.min(records.clears, 10), 10];
+    default: return null;
+  }
+}
+/* クリア条件の実績は、クリアした瞬間の文脈（ctx.clear）でのみ判定する */
+function achievementConditionMet(id, ctx){
+  ctx = ctx || {};
+  switch (id){
+    case "firstClear": return records.clears >= 1;
+    case "noTrapClear": return !!ctx.clear && ctx.traps === 0;
+    case "earlyKeys3": return records.earlyKeys >= 3;
+    case "callout10": return records.calloutHits >= 10;
+    case "moodShiftKey": return records.moodShiftKeys >= 1;
+    case "honne10": return honneCollection.length >= 10;
+    case "honneComplete": return honneCollection.length >= HONNE_TOTAL;
+    case "clears10": return records.clears >= 10;
+    case "fullHeartClear": return !!ctx.clear && ctx.hearts >= 3;
+    case "stage3Perfect": return !!ctx.clear && ctx.stage3Misses === 0;
+    default: return false;
+  }
+}
+function achievementText(id){
+  var list = t("achievements");
+  for (var i = 0; i < list.length; i++){
+    if (list[i].id === id) return list[i];
+  }
+  return { id: id, name: id, cond: "" };
+}
+/* 達成通知は1つずつ順番に。開封の演出が落ち着いてから出す */
+var achievementToastQueue = [];
+var achievementToastShowing = false;
+var achievementToastScheduled = false;
+function renderAchievementToast(el){
+  var id = el.getAttribute("data-ach-id");
+  el.querySelector(".ach-toast-label").textContent = t("achievementUnlocked");
+  el.querySelector(".ach-toast-name").textContent = achievementText(id).name;
+}
+function refreshAchievementToasts(){
+  var toasts = document.querySelectorAll(".achievement-toast");
+  for (var i = 0; i < toasts.length; i++) renderAchievementToast(toasts[i]);
+}
+function showNextAchievementToast(){
+  if (achievementToastShowing || !achievementToastQueue.length) return;
+  achievementToastShowing = true;
+  var id = achievementToastQueue.shift();
+  var el = document.createElement("div");
+  el.className = "achievement-toast";
+  el.setAttribute("data-ach-id", id);
+  el.setAttribute("role", "status");
+  el.innerHTML =
+    '<span class="ach-toast-ico" aria-hidden="true">' + keySVG() + '</span>' +
+    '<span class="ach-toast-text">' +
+      '<span class="ach-toast-label"></span>' +
+      '<span class="ach-toast-name"></span>' +
+    '</span>';
+  renderAchievementToast(el);
+  $("achievementToasts").appendChild(el);
+  beep(1318, 0.12, "sine", 0.05);
+  beep(1760, 0.18, "sine", 0.05, 0.1);
+  requestAnimationFrame(function(){ el.classList.add("show"); });
+  setTimeout(function(){
+    el.classList.remove("show");
+    setTimeout(function(){
+      if (el.parentNode) el.parentNode.removeChild(el);
+      achievementToastShowing = false;
+      showNextAchievementToast();
+    }, 380);
+  }, 3000);
+}
+function queueAchievementToast(id){
+  achievementToastQueue.push(id);
+  if (!achievementToastShowing && !achievementToastScheduled){
+    achievementToastScheduled = true;
+    setTimeout(function(){
+      achievementToastScheduled = false;
+      showNextAchievementToast();
+    }, 650);
+  }
+}
+function evaluateAchievements(ctx, silent){
+  var newly = [];
+  ACHIEVEMENT_IDS.forEach(function(id){
+    if (!hasAchievement(id) && achievementConditionMet(id, ctx)){
+      records.achievements.push(id);
+      newly.push(id);
+    }
+  });
+  if (newly.length){
+    saveRecords();
+    if (!silent) newly.forEach(queueAchievementToast);
+  }
+  return newly;
+}
+/* 導入前から集まっていた本音分は、起動時に静かに反映する（通知は出さない） */
+evaluateAchievements({}, true);
+function recordPlayStart(){
+  records.plays++;
+  saveRecords();
+}
+/* 開封1回分。locks は開ける前の段数なので、2 のときが3段目 */
+function recordOpenResult(content){
+  records.opens++;
+  if (content === "key"){
+    records.keyHits++;
+    if (earlyThisRound) records.earlyKeys++;
+    if (moodShifted) records.moodShiftKeys++;
+  } else if (content === "trap"){
+    records.traps++;
+  }
+  if (locks === 2 && content !== "key") runStats.stage3Misses++;
+  saveRecords();
+  evaluateAchievements({});
+}
+function recordCalloutHit(){
+  records.calloutHits++;
+  saveRecords();
+  evaluateAchievements({});
+}
+/* エンド画面を出す瞬間に1回だけ記録する */
+function recordRunEnd(state){
+  if (state._recorded) return;
+  state._recorded = true;
+  if (state.type === "clear"){
+    records.clears++;
+    if (!records.bestRounds || roundCount < records.bestRounds){
+      records.bestRounds = roundCount;
+    }
+  } else {
+    records.badEnds++;
+  }
+  saveRecords();
+  evaluateAchievements(state.type === "clear"
+    ? { clear: true, traps: runStats.traps, hearts: hearts,
+        stage3Misses: runStats.stage3Misses }
+    : {});
+}
+var recordsReturnTo = "title"; /* "title" | "end" */
+
 var collectionHighlight = -1;     /* クリア画面から開いたときの今回の本音 */
 
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
@@ -4317,6 +4795,7 @@ function startOpening(){
   started = false;
   setTitleHud(true);
   $("collectionScreen").classList.remove("show");
+  $("recordsScreen").classList.remove("show");
   $("titleScreen").style.display = "none";
   $("gameScreen").style.display = "none";
   var screen = $("openingScreen");
@@ -4337,6 +4816,7 @@ function finishOpening(){
   setTitleHud(false);
   $("gameScreen").style.display = "block";
   started = true;
+  recordPlayStart();
   nextRound();
 }
 $("openingScreen").addEventListener("click", advanceOpening);
@@ -5069,6 +5549,7 @@ calloutBtn.addEventListener("click", async function(){
   if (hit){
     roundClues[targetIndex].exposed = true;
     justExposedIndex = targetIndex;
+    recordCalloutHit();
   }
   pushClue({ type: "callout", box: -1, hit: hit, targetIndex: targetIndex,
              mood: mood, phase: moodShifted ? 1 : 0 });
@@ -5112,6 +5593,7 @@ openBtn.addEventListener("click", async function(){
   if (content === "key") runStats.keys++;
   else if (content === "empty") runStats.empties++;
   else runStats.traps++;
+  recordOpenResult(content);
   beep(300, 0.1, "triangle", 0.07); beep(520, 0.12, "triangle", 0.07, 0.12);
   /* 固まる→視線→開く。クリックで短縮できる */
   setExpression("pout");
@@ -5256,6 +5738,7 @@ function showNextButton(kind, reset){
       locks = 0; hearts = 3; roundCount = 0;
       resetRunStats();
       updateHUD();
+      recordPlayStart();
     }
     nextRound();
   };
@@ -5335,6 +5818,7 @@ function openCollection(from){
     ? endState.honneIdx : -1;
   $("titleScreen").style.display = "none";
   $("endScreen").classList.remove("show");
+  $("recordsScreen").classList.remove("show");
   setTitleHud(true);
   renderCollection();
   var screen = $("collectionScreen");
@@ -5368,6 +5852,141 @@ $("collectionBackBtn").addEventListener("click", function(){
   beep(660, 0.07, "sine", 0.05);
   closeCollection();
 });
+/* ================= 記録と実績の画面 ================= */
+function renderRecordsButtons(){
+  var label = t("recordsBtn");
+  $("titleRecordsBtn").textContent = label;
+  $("endRecordsBtn").textContent = label;
+}
+function renderRecords(){
+  var done = records.achievements.length;
+  var total = ACHIEVEMENT_IDS.length;
+  $("recordsScreen").setAttribute("aria-label", t("recordsAria"));
+  $("recordsTitle").textContent = t("recordsTitle");
+  $("recordsRate").textContent = t("recordsRate")(done, total);
+  var bar = $("recordsBar");
+  bar.setAttribute("aria-valuemax", String(total));
+  bar.setAttribute("aria-valuenow", String(done));
+  bar.setAttribute("aria-label", t("recordsTitle") + " " + t("recordsRate")(done, total));
+  $("recordsBarFill").style.width = (total ? (done / total) * 100 : 0) + "%";
+  $("recordsNote").textContent = t("recordsNote");
+  $("recordsStatsTitle").textContent = t("recordsStatsTitle");
+  $("recordsAchTitle").textContent = t("recordsAchTitle");
+  $("recordsBackBtn").textContent =
+    t(recordsReturnTo === "end" ? "recordsBackToEnd" : "endBackToTitle");
+  var statsEl = $("recordsStats");
+  statsEl.innerHTML = "";
+  t("recordsStats")({
+    plays: records.plays, clears: records.clears, badEnds: records.badEnds,
+    bestRounds: records.bestRounds, opens: records.opens,
+    keyHits: records.keyHits, traps: records.traps,
+    calloutHits: records.calloutHits,
+    honneCount: honneCollection.length, honneTotal: HONNE_TOTAL
+  }).forEach(function(pair){
+    var div = document.createElement("div");
+    div.className = "records-stat";
+    var dt = document.createElement("dt");
+    dt.textContent = pair[0];
+    var dd = document.createElement("dd");
+    dd.textContent = pair[1];
+    div.appendChild(dt);
+    div.appendChild(dd);
+    statsEl.appendChild(div);
+  });
+  var list = $("achievementList");
+  list.innerHTML = "";
+  t("achievements").forEach(function(ach){
+    var unlocked = hasAchievement(ach.id);
+    var card = document.createElement("li");
+    card.className = "achievement-card " + (unlocked ? "unlocked" : "locked");
+    var lockIco = document.createElement("span");
+    lockIco.className = "ach-lock-ico";
+    lockIco.setAttribute("aria-hidden", "true");
+    lockIco.innerHTML = lockSVG();
+    card.appendChild(lockIco);
+    var body = document.createElement("div");
+    body.className = "ach-body";
+    var nameRow = document.createElement("div");
+    nameRow.className = "ach-name-row";
+    var name = document.createElement("h4");
+    name.className = "ach-name";
+    name.textContent = ach.name;
+    nameRow.appendChild(name);
+    var status = document.createElement("span");
+    status.className = "ach-status";
+    status.textContent = t(unlocked ? "achievementDone" : "achievementLocked");
+    nameRow.appendChild(status);
+    body.appendChild(nameRow);
+    var cond = document.createElement("p");
+    cond.className = "ach-cond";
+    cond.textContent = ach.cond;
+    body.appendChild(cond);
+    var progress = achievementProgress(ach.id);
+    if (progress){
+      var row = document.createElement("div");
+      row.className = "ach-progress";
+      var pBar = document.createElement("div");
+      pBar.className = "ach-progress-bar";
+      pBar.setAttribute("role", "progressbar");
+      pBar.setAttribute("aria-valuemin", "0");
+      pBar.setAttribute("aria-valuemax", String(progress[1]));
+      pBar.setAttribute("aria-valuenow", String(progress[0]));
+      pBar.setAttribute("aria-label", ach.name + " " +
+        t("achievementProgress")(progress[0], progress[1]));
+      var fill = document.createElement("div");
+      fill.className = "ach-progress-fill";
+      fill.style.width = (progress[1] ? (progress[0] / progress[1]) * 100 : 0) + "%";
+      pBar.appendChild(fill);
+      row.appendChild(pBar);
+      var pText = document.createElement("span");
+      pText.className = "ach-progress-text";
+      pText.textContent = t("achievementProgress")(progress[0], progress[1]);
+      row.appendChild(pText);
+      body.appendChild(row);
+    }
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+}
+function openRecords(from){
+  document.body.classList.remove("game-mode", "opening-mode");
+  recordsReturnTo = from;
+  $("titleScreen").style.display = "none";
+  $("endScreen").classList.remove("show");
+  $("collectionScreen").classList.remove("show");
+  setTitleHud(true);
+  renderRecords();
+  var screen = $("recordsScreen");
+  screen.classList.remove("show");
+  void screen.offsetWidth;
+  screen.classList.add("show");
+  window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
+}
+function closeRecords(){
+  $("recordsScreen").classList.remove("show");
+  if (recordsReturnTo === "end" && endState){
+    setTitleHud(false);
+    $("endScreen").classList.add("show");
+  } else {
+    setTitleHud(true);
+    $("titleScreen").style.display = "block";
+    replayTitleEntrance();
+  }
+  window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
+}
+$("titleRecordsBtn").addEventListener("click", function(){
+  beep(760, 0.07, "sine", 0.05);
+  openRecords("title");
+});
+$("endRecordsBtn").addEventListener("click", function(){
+  beep(760, 0.07, "sine", 0.05);
+  openRecords("end");
+});
+$("recordsBackBtn").addEventListener("click", function(){
+  beep(660, 0.07, "sine", 0.05);
+  closeRecords();
+});
+
 
 /* ================= エンド画面 =================
    クリア（錠前3段）とバッドエンド（ハート0）の専用画面。
@@ -5391,7 +6010,9 @@ function showEndScreen(state){
   endState = state;
   /* クリアで表示する本音を図鑑に収集する（新規ならNEW表示） */
   state.honneNew = state.type === "clear" ? recordHonne(state.honneIdx) : false;
+  recordRunEnd(state);
   renderCollectionButtons();
+  renderRecordsButtons();
   renderEndScreen();
   document.body.classList.remove("game-mode", "opening-mode");
   $("gameScreen").style.display = "none";
@@ -5459,6 +6080,7 @@ function renderEndScreen(){
   $("endReplayBtn").textContent = t(clear ? "endReplayClear" : "endReplayBad");
   $("endCollectionBtn").classList.toggle("hidden", !clear);
   renderCollectionButtons();
+  renderRecordsButtons();
   $("endTitleBtn").textContent = t("endBackToTitle");
 }
 function hideEndScreen(){
@@ -5468,6 +6090,7 @@ function hideEndScreen(){
 $("endReplayBtn").addEventListener("click", function(){
   beep(880, 0.07, "sine", 0.05);
   $("collectionScreen").classList.remove("show");
+  $("recordsScreen").classList.remove("show");
   hideEndScreen();
   document.body.classList.add("game-mode");
   setTitleHud(false);
@@ -5476,10 +6099,12 @@ $("endReplayBtn").addEventListener("click", function(){
   locks = 0; hearts = 3; roundCount = 0;
   resetRunStats();
   updateHUD();
+  recordPlayStart();
   nextRound();
 });
 $("endTitleBtn").addEventListener("click", function(){
   beep(660, 0.07, "sine", 0.05);
+  $("recordsScreen").classList.remove("show");
   hideEndScreen();
   document.body.classList.remove("game-mode", "opening-mode");
   setTitleHud(true);
@@ -5598,7 +6223,10 @@ function applyStaticText(){
   $("howto").innerHTML = t("howtoHtml");
   $("startBtn").textContent = t("startBtn");
   renderCollectionButtons();
+  renderRecordsButtons();
+  refreshAchievementToasts();
   if ($("collectionScreen").classList.contains("show")) renderCollection();
+  if ($("recordsScreen").classList.contains("show")) renderRecords();
   $("openingPill").textContent = t("openingPill");
   $("skipBtn").textContent = t("openingSkip");
   $("openingScreen").setAttribute("aria-label", t("openingAria"));
