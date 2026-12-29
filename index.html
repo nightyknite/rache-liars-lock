@@ -989,10 +989,12 @@
   .stage-box.mood-careless img.pose{ filter:saturate(.92) brightness(1.03); }
   .stage-box.mood-guarded img.pose{ filter:contrast(1.07) saturate(1.05); }
   .stage-box.mood-clingy img.pose{ filter:saturate(1.08) brightness(1.02) sepia(.12); }
-  .stage-box.glance-left img.pose{ rotate:.8deg; }
-  .stage-box.glance-right img.pose{ rotate:-.8deg; }
-  .stage-box.glance-hair img.pose{ rotate:-1.9deg; }
-  .stage-box.idle-tilt img.pose{ rotate:1.1deg; }
+  /* 視線の手がかりは「傾き＋横移動」、待機の揺れは「縦の小さな沈み」。
+     意味のない動きを手がかりと読み違えないよう、軸を分ける */
+  .stage-box.glance-left img.pose{ rotate:.9deg; translate:-7px 0; }
+  .stage-box.glance-right img.pose{ rotate:-.9deg; translate:7px 0; }
+  .stage-box.glance-hair img.pose{ rotate:-2deg; translate:5px -5px; }
+  .stage-box.idle-tilt img.pose{ translate:0 3px; }
   .stage-box.freeze img.pose{ animation-play-state:paused; filter:saturate(.55) contrast(1.08); }
   @keyframes breathe{ 0%,100%{ translate:0 0; scale:var(--pose-scale,1.01); } 50%{ translate:0 -4px; scale:calc(var(--pose-scale,1.01) + .005); } }
   .spot-label{ border-radius:4px; }
@@ -1203,9 +1205,9 @@
     from{ opacity:.2; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + .02); }
     to{ opacity:1; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0)); }
   }
-  .stage-box.rel-0.idle-tilt img.pose{ rotate:.55deg; }
-  .stage-box.rel-1.idle-tilt img.pose{ rotate:-.9deg; }
-  .stage-box.rel-2.idle-tilt img.pose{ rotate:1.9deg; }
+  .stage-box.rel-0.idle-tilt img.pose{ translate:0 2px; }
+  .stage-box.rel-1.idle-tilt img.pose{ translate:0 3px; }
+  .stage-box.rel-2.idle-tilt img.pose{ translate:0 4px; }
   /* 段が上がる瞬間の波紋（気分変化の紫とは違う、金と薔薇色） */
   .stage-box.fx-rel .fx-glow{
     background:radial-gradient(circle, rgba(255,222,130,.8), rgba(232,120,150,.34) 45%, transparent 70%);
@@ -3207,7 +3209,7 @@ ja: {
     '<ul><li>まずRACHEの<b>様子</b>を見る。ラウンドごとに彼女の気分が違い、反応の意味が変わる</li>' +
     '<li>隠し場所を1つ選ぶ（選ぶだけでは開かない）</li>' +
     '<li><b>行動を合計3回まで</b>使って、反応や発言を集める</li>' +
-    '<li>様子と手がかりを合わせて、一番鍵らしい場所を開ける。<b>行動1回以下で当てればハートが1回復</b>するので、探り続けるか早く開けるかも判断</li></ul>' +
+    '<li>様子と手がかりを合わせて、一番鍵らしい場所を開ける。<b>行動を1回だけ使って当てればハートが1回復</b>するので、探り続けるか早く開けるかも判断</li></ul>' +
     '<h2>気分で変わる反応の意味</h2>' +
     '<p>気分の名前は開けた後のネタバレまで出ない。開始時の様子から読んでね。</p>' +
     '<div class="mood-table">' +
@@ -3224,7 +3226,7 @@ ja: {
     '<p><b>1ラウンド目は練習</b>で、気が緩んだ様子に固定され、反応が素直に出る。読み方の解説は練習と第1錠の間だけ付き、その後は手がかりメモに事実だけが残る。選ぶふりは1回だけ。同じ行動ばかり繰り返すと慣れて反応が薄くなる。</p>' +
     '<p>開けた後は、3か所の中身と、そのラウンドの気分、手がかり1つ1つが気分のルール通りだったかを明かす。外れた理由もそこで分かるよ。</p>' +
     '<h2>錠前が開くほど変わるルール</h2>' +
-    '<ul><li><b>2段目</b>（錠前を1段開けた後）：新アクション<b>イカサマ指摘</b>が解禁。1ラウンドに1回、行動を1回消費する。手がかりを1つ以上集めたら、<b>疑わしい手がかりを1つ選んで</b>指摘する。当たればその手がかりだけが嘘だったと分かり、外れればその手がかりだけが本当だったと分かる。他の手がかりの真偽は分からないまま。反応が薄い・何も漏らさない手がかりは指摘できない</li>' +
+    '<ul><li><b>2段目</b>（錠前を1段開けた後）：新アクション<b>イカサマ指摘</b>が解禁。1ラウンドに1回、行動を1回消費する。行動で手がかりを2つ集めたら、<b>疑わしい手がかりを1つ選んで</b>指摘する。当たればその手がかりだけが嘘だったと分かり、外れればその手がかりだけが本当だったと分かる。他の手がかりの真偽は分からないまま。反応が薄い・何も漏らさない手がかりは指摘できない</li>' +
     '<li><b>3段目</b>（錠前を2段開けた後）：約半分のラウンドで、1回目か2回目の行動の後に彼女の気分が一度だけ変わることがある。変わる時は台詞と表情で知らせるので、変化前の手がかりは前の気分で、変化後の反応は新しい気分で読み直してね。開けた後のネタバレでは、気分の変化前後と各手がかりがどちらの気分で出たかも明かす</li></ul>' +
     '<h2>開くほど近づく距離</h2>' +
     '<p>気分はラウンドごとの一時的な様子。心の錠前は関係性の変化で、開くほどRACHEの距離感と態度が変わる。最初は見下ろして挑発的、1段開くと本気で勝ちにきて悔しさが顔に出て、2段開くと少し素直になって終わることを惜しむ。近さや色味、台詞の温度で感じ取ってね。</p>' +
@@ -3235,7 +3237,9 @@ ja: {
     '<h2>ストーリーモードと難易度</h2>' +
     '<p><b>STORY MODE</b>は7晩。あんたは大事なものをなくして、毎晩この部屋へ来る。日ごとにルールと彼女の態度が変わり、会話の選択や助言を信じるかどうかで結末が変わる。進行は自動で保存され、途中から再開できる。<b>QUICK PLAY</b>は3つの錠前だけの短い勝負。難易度は設定でEASY（行動4回・解説あり）／NORMAL／HARD（解説なし・気分変化と適応が強い）を選べる。同じ行動ばかり繰り返すと、彼女も慣れて反応を隠したり視線で誘導したりする。</p>' +
     '<h2>音</h2>' +
-    '<p>BGMと効果音は<b>設定</b>から別々に音量を変えられて、ミュートもできる。設定はこのブラウザに保存されるよ。</p>',
+    '<p>BGMと効果音は<b>設定</b>から別々に音量を変えられて、ミュートもできる。設定はこのブラウザに保存されるよ。</p>' +
+    '<h2>キーボード</h2>' +
+    '<p><b>1・2・3</b>で隠し場所を選び、<b>F</b>選ぶふり／<b>A</b>質問／<b>P</b>挑発／<b>W</b>黙って待つ／<b>C</b>イカサマ指摘。<b>Enter</b>で台詞送りと開ける、<b>Space</b>で台詞送り。</p>',
   startBtn: "彼女の前に座る",
   openingPill: "オープニング", openingSkip: "スキップ ▸▸",
   openingBegin: "はじめる ▸", openingAria: "オープニング。タップで台詞を進める",
@@ -3273,7 +3277,7 @@ ja: {
   waitName: "黙って待つ", waitDesc: "視線が向く場所が分かる。鍵を見る日と、わざと外す日がある",
   calloutName: "イカサマ指摘",
   calloutDescReady: "疑わしい手がかりを1つ選んで指摘する",
-  calloutDescNeedClue: "先に行動で手がかりを1つ集めてね。1ラウンド1回",
+  calloutDescNeedClue: "先に行動で手がかりを2つ集めてね。1ラウンド1回",
   calloutDescUsed: "使用済み。イカサマ指摘は1ラウンド1回まで",
   cluesTitle: "手がかり",
   cluesSubGuide: "反応は傾向であって確定ではない。「→」の先が読み方。選ぶふりは1回だけ。開始時の様子を思い出して",
@@ -3347,7 +3351,7 @@ ja: {
   achievements: [
     { id: "firstClear", name: "最初の鍵", cond: "初めてクリアする" },
     { id: "noTrapClear", name: "罠知らず", cond: "罠を一度も踏まずにクリアする" },
-    { id: "earlyKeys3", name: "早開けの勘", cond: "行動1回以下で鍵を累計3回当てる" },
+    { id: "earlyKeys3", name: "早開けの勘", cond: "行動を1回だけ使って鍵を累計3回当てる" },
     { id: "callout10", name: "嘘は見逃さない", cond: "イカサマ指摘を累計10回成功させる" },
     { id: "moodShiftKey", name: "変わる心も読める", cond: "気分が変化したラウンドで鍵を当てる" },
     { id: "honne10", name: "本音、半分", cond: "本音を10種類集める" },
@@ -3367,12 +3371,13 @@ ja: {
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
     if (left <= 0) return "<b>" + name + "</b>。開ける？";
-    var early = used <= 1 ? "今当てれば<b>ハート+1</b>。" : "";
+    var early = used === 1 ? "今当てれば<b>ハート+1</b>。"
+      : used === 0 ? "行動1回だけで当てれば<b>ハート+1</b>。" : "";
     return "<b>" + name + "</b>。" + early;
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left > 0){
-      var early = used <= 1 ? "今当てれば<b>ハート+1</b>。" : "";
+      var early = used === 1 ? "今当てれば<b>ハート+1</b>。" : "";
       return "行動あと<b>" + left + "回</b>。" + early;
     }
     return "行動はここまで。<b>1か所開けて</b>。";
@@ -3392,7 +3397,7 @@ ja: {
   phaseChoose: function(tut){
     return tut
       ? "まずは気になる場所を<b>指さしてみて</b>。選ぶだけでは開かないよ。"
-      : "開始時の様子を覚えておいて。場所を選んで、行動は<b>合計3回まで</b>（選ぶふりは<b>1回だけ</b>）。<b>行動1回以下で当てればハートが1回復</b>する。";
+      : "開始時の様子を覚えておいて。場所を選んで、行動は<b>合計3回まで</b>（選ぶふりは<b>1回だけ</b>）。<b>行動を1回だけ使って当てればハートが1回復</b>する。";
   },
   guidePracticeIntro: "練習だよ。光ってるところを触ってみて。反応は素直に出る。",
   guideReadingIntro: "ここからは様子が変わる日がある。開始時の様子を思い出して、反応の意味を読み替えてね。詳しくはタイトルの「遊び方」で。",
@@ -3568,8 +3573,8 @@ ja: {
   conclSplit: "手がかりが割れていて、鍵を指す決め手が薄かった。次は開始時の様子を思い出して、種類の違う行動（選ぶふり・質問の矛盾・挑発の回避・待つの視線）を組み合わせよう。",
   conclFeintHint: " 選ぶふりは1回だけ使える一番強い手がかりなので、次は気になる場所に使おう。",
   conclTutorialHint: " 練習ラウンドの反応と発言は全部本当で、気分のルール通りだったので、上の行をそのまま信じれば当たるよ。",
-  conclHealed: " 行動1回以下で当てたので、<b>ハートが1回復</b>した。",
-  conclEarlyFull: " 行動1回以下で当てた。ハートは満タンだったので回復はなし。",
+  conclHealed: " 行動1回だけで当てたので、<b>ハートが1回復</b>した。",
+  conclEarlyFull: " 行動1回だけで当てた。ハートは満タンだったので回復はなし。",
   joinAnd: function(labels){ return labels.join("と"); }
 },
 en: {
@@ -3588,7 +3593,7 @@ en: {
     '<ul><li>First, watch <b>how she\'s acting</b>. Her mood changes every round, and so does what her reactions mean</li>' +
     '<li>Pick a hiding spot (picking doesn\'t open it)</li>' +
     '<li>Use <b>up to 3 actions</b> to collect her reactions and statements</li>' +
-    '<li>Combine her mood with the clues and open the spot that most likely holds the key. <b>Find it in 1 action or fewer and you recover 1 heart</b> — so deciding whether to keep probing or open early matters too</li></ul>' +
+    '<li>Combine her mood with the clues and open the spot that most likely holds the key. <b>Find it using exactly one action and you recover 1 heart</b> — so deciding whether to keep probing or open early matters too</li></ul>' +
     '<h2>How her mood changes her reactions</h2>' +
     '<p>The mood\'s name isn\'t revealed until after you open a spot. Read it from how she acts at the start.</p>' +
     '<div class="mood-table">' +
@@ -3605,7 +3610,7 @@ en: {
     '<p><b>Round 1 is practice</b>, fixed to her loose, drowsy mood, with reactions coming out straight. Reading guides appear only during practice and the first lock; after that, the clue memo keeps facts only. Fake a pick works once, and repeating the same other action makes her reactions go flat.</p>' +
     '<p>After you open a spot, everything is revealed: what was in all three spots, that round\'s mood, and whether each clue followed her mood\'s rules. That\'s where you\'ll see why you missed.</p>' +
     '<h2>Rules that change as locks open</h2>' +
-    '<ul><li><b>Second lock</b> (after opening one lock): the new action <b>Call out a bluff</b> unlocks. Once per round, it uses one action. Once you have at least one clue, <b>pick the one clue you suspect</b> and call it out. If you are right, only that clue is exposed as a lie; if you are wrong, only that clue is confirmed true. The rest stay unknown. Flat reactions and clues that gave nothing away cannot be called out</li>' +
+    '<ul><li><b>Second lock</b> (after opening one lock): the new action <b>Call out a bluff</b> unlocks. Once per round, it uses one action. Once you have gathered two clues with actions, <b>pick the one clue you suspect</b> and call it out. If you are right, only that clue is exposed as a lie; if you are wrong, only that clue is confirmed true. The rest stay unknown. Flat reactions and clues that gave nothing away cannot be called out</li>' +
     '<li><b>Third lock</b> (after opening two locks): in about half of rounds, her mood may change once, after your first or second action. She announces it with a line and her expression, so read clues from before the change under the old mood and reactions after it under the new one. The reveal after opening a spot shows the mood before and after, and which mood each clue came from</li></ul>' +
     '<h2>Closer with every lock</h2>' +
     '<p>Her mood is how she happens to be acting that round. The locks on her heart are the relationship changing: the more you open, the more her distance and attitude shift. At first she looks down on you and provokes you; after one lock she plays seriously to win and her frustration shows; after two she softens, gets a little more honest, and seems reluctant for it to end. Feel it in how close she is, the color of the scene, and the temperature of her lines.</p>' +
@@ -3616,7 +3621,9 @@ en: {
     '<h2>Story mode and difficulty</h2>' +
     '<p><b>STORY MODE</b> runs for seven nights. You have lost something important, and every night you find your way back to her room. The rules and her attitude change each day, and your conversation choices — and whether you trust her advice — change the ending. Progress saves automatically. <b>QUICK PLAY</b> is just the three locks. Difficulty lives in Settings: EASY (four actions, with explanations), NORMAL, and HARD (no explanations, stronger mood shifts and adaptation). Repeat the same action too often and she will learn to hide her reactions or lead your eyes astray.</p>' +
     '<h2>Sound</h2>' +
-    '<p>BGM and sound effects have separate volume sliders under <b>Settings</b>, plus a mute switch. Your settings are saved in this browser.</p>',
+    '<p>BGM and sound effects have separate volume sliders under <b>Settings</b>, plus a mute switch. Your settings are saved in this browser.</p>' +
+    '<h2>Keyboard</h2>' +
+    '<p><b>1 / 2 / 3</b> pick a hiding spot. <b>F</b> fake a pick, <b>A</b> ask, <b>P</b> provoke, <b>W</b> wait quietly, <b>C</b> call out a bluff. <b>Enter</b> advances dialogue and opens; <b>Space</b> advances dialogue.</p>',
   startBtn: "Take your seat across from her",
   openingPill: "OPENING", openingSkip: "Skip ▸▸",
   openingBegin: "Begin ▸", openingAria: "Opening. Tap to advance the dialogue",
@@ -3654,7 +3661,7 @@ en: {
   waitName: "Wait in silence", waitDesc: "See where her eyes drift. Some days she looks at the key, some days she looks away on purpose",
   calloutName: "Call out a bluff",
   calloutDescReady: "Pick one clue you suspect and call it out",
-  calloutDescNeedClue: "Gather one clue with an action first. Once per round",
+  calloutDescNeedClue: "Gather two clues with actions first. Once per round",
   calloutDescUsed: "Used up. Calling out a bluff works once per round",
   cluesTitle: "Clues",
   cluesSubGuide: "Her reactions are tendencies, not certainties. The text after \"→\" is how to read each line. Fake a pick works once. Remember how she acted at the start",
@@ -3728,7 +3735,7 @@ en: {
   achievements: [
     { id: "firstClear", name: "The First Key", cond: "Clear the game for the first time" },
     { id: "noTrapClear", name: "Never Sprung", cond: "Clear without springing a single trap" },
-    { id: "earlyKeys3", name: "Early Instinct", cond: "Find the key in 1 action or fewer, 3 times in total" },
+    { id: "earlyKeys3", name: "Early Instinct", cond: "Find the key using exactly one action, 3 times in total" },
     { id: "callout10", name: "No Lie Gets Past You", cond: "Successfully call out a bluff 10 times in total" },
     { id: "moodShiftKey", name: "Reading a Changing Heart", cond: "Find the key in a round where her mood changed" },
     { id: "honne10", name: "Half Her Heart", cond: "Collect 10 different confessions" },
@@ -3748,14 +3755,15 @@ en: {
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
     if (left <= 0) return "Her <b>" + name + "</b>. Hit the button below to open it.";
-    var early = used <= 1 ? " Open it now and find the key to <b>recover 1 heart</b>." : "";
+    var early = used === 1 ? " Open it now and find the key to <b>recover 1 heart</b>."
+      : used === 0 ? " Find it using exactly one action to <b>recover 1 heart</b>." : "";
     return feintUsed
       ? "You picked her <b>" + name + "</b>. Fake a pick is used up. Gather clues by asking, provoking, or waiting — or just open it." + early
       : "You picked her <b>" + name + "</b>. Fake a pick (once only) or ask her to see how she reacts — or just open it." + early;
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left > 0){
-      var early = used <= 1 ? " Find the key now to <b>recover 1 heart</b>." : "";
+      var early = used === 1 ? " Find the key now to <b>recover 1 heart</b>." : "";
       return "<b>" + left + "</b> action" + (left > 1 ? "s" : "") + " left." + early;
     }
     return "No actions left. <b>Open one spot.</b>";
@@ -3777,7 +3785,7 @@ en: {
   phaseChoose: function(tut){
     return tut
       ? "First, <b>point at a spot</b> you're curious about. Picking doesn't open it."
-      : "Remember how she acted at the start. Pick a spot, then use <b>up to 3 actions</b> (Fake a pick only <b>once</b>). <b>Find the key in 1 action or fewer to recover 1 heart.</b>";
+      : "Remember how she acted at the start. Pick a spot, then use <b>up to 3 actions</b> (Fake a pick only <b>once</b>). <b>Find the key using exactly one action to recover 1 heart.</b>";
   },
   guidePracticeIntro: "Practice. Just tap the highlighted spots one step at a time. She is loose and drowsy, so her reactions come out straight. Up to 3 actions; Fake a pick only once.",
   guideReadingIntro: "From here, how she acts can change. Remember her opening mood and re-read what her reactions mean. Details are under How to play on the title screen.",
@@ -3962,8 +3970,8 @@ en: {
   conclSplit: "The clues were split, with nothing decisive pointing to the key. Next time, remember how she acted at the start and combine different kinds of actions (fake pick, contradictions when asking, the spot she avoids when provoked, where her eyes go while waiting).",
   conclFeintHint: " Fake a pick is your once-only, strongest clue, so use it on the spot you're most curious about next time.",
   conclTutorialHint: " In the practice round every reaction and statement was true and on-rule, so trusting the lines above as-is would have got it.",
-  conclHealed: " Finding it in 1 action or fewer <b>recovered 1 heart</b>.",
-  conclEarlyFull: " You found it in 1 action or fewer. Your hearts were full, so no recovery.",
+  conclHealed: " Finding it with a single action <b>recovered 1 heart</b>.",
+  conclEarlyFull: " You found it with a single action. Your hearts were full, so no recovery.",
   joinAnd: function(labels){ return labels.join(" and "); }
 }
 };
@@ -4457,20 +4465,20 @@ function actionsUsed(){ return actionsMax - actionsLeft; }
    - 挑発で避ける：油断・警戒は鍵、甘えは罠（心配）
    - 選ぶふりで止める：油断は鍵、警戒・甘えは罠（誘い込み／心配）。
      逆の場所では勧めてくる。空では反応が薄いことが多い
-   検証（各段4万ラウンド）：固定手順「挑発→待つ→有力な場所に選ぶふり」を
-   気分を無視して従来通り読むと鍵を引ける率は約43/44/43%（旧・箱版79/71/64%）。
-   気分を読んで読み替えると約83/79/75%。
-   2段目のイカサマ指摘と3段目の気分変化を入れた検証（各段10万ラウンド、
-   気分を読み、事後確率で最適に開けるプレイヤー）：1段目約82.0%、
-   2段目約88.9%（挑発→待つ→イカサマ指摘）、3段目約86.6%（気分変化は約49.7%で発生）。
-   95%超・40%未満にはならない。 */
+   検証（本番ロジック抽出＋シード固定、9タイプ×3難易度×各10,000回）：
+   クイックNORMALの鍵的中率は、完全ランダム33.2%／発言を信じる46.1%／
+   気分で読み替える定石75.8%／事後確率で最適化する上限89.5%。
+   指摘は行動の手がかり2つから、回復は行動1回だけの早開けのみ。
+   ストーリーNORMAL（各10,000回）：定石の日別勝率98.6/90.6/94.1/78.9/
+   80.6/88.9/80.9%、総ラウンド平均21.8、DAY7再挑戦平均0.27回。
+   適応は一晩で半減し、強まる境目では彼女が予兆を口にする。 */
 var GAZE_Q = [0.72, 0.68, 0.64];        /* 油断・甘えで視線が鍵へ向く確率（警戒では鍵を見る確率が (1-q)/2） */
 var PROVOKE_Q = [0.78, 0.74, 0.70];     /* 挑発で避ける場所が気分のルール通りである確率 */
 var FEINT_Q = [0.78, 0.74, 0.70];       /* 選ぶふりでルール通りの反応が出る確率（薄い反応0.12、逆は残り） */
 var FEINT_EMPTY_NEUTRAL = [0.70, 0.66, 0.62];
-var ASK_HONEST = [0.68, 0.62, 0.56];
+var ASK_HONEST = [0.72, 0.66, 0.60];
 var OPENING_HONEST = 0.50;
-var FATIGUE = [0, 0.5, 0.75];           /* 同じ行動の繰り返しで薄くなる度合い（選ぶふりは1回だけ） */
+var FATIGUE = [0, 0.35, 0.6];           /* 同じ行動の繰り返しで薄くなる度合い（選ぶふりは1回だけ） */
 
 function stage(){
   if (gameMode === "story"){
@@ -4481,7 +4489,7 @@ function stage(){
 /* 難易度と適応による確率調整。嘘の確率だけを上げるのではなく、
    行動回数・解説・気分変化・適応の強さで難しさを変える */
 function diffAdj(){
-  return difficulty === "easy" ? 0.06 : difficulty === "hard" ? -0.04 : 0;
+  return difficulty === "easy" ? 0.06 : difficulty === "hard" ? -0.07 : 0;
 }
 function adaptPenalty(action){
   var n = runActionCounts[action] || 0;
@@ -4609,7 +4617,9 @@ function calloutUnlocked(){
 function calloutState(){
   if (!calloutUnlocked()) return "locked";
   if (calloutUsed) return "used";
-  if (!roundClues.some(isSuspectable)) return "needClue";
+  /* 指摘は「集めてから暴く」切り札。行動の手がかりが2つそろうまでは使えない。
+     最初の発言だけを即座に暴く最適解を防ぎ、推理の積み重ねを報いる */
+  if (actionClueCount() < 2 || !roundClues.some(isSuspectable)) return "needClue";
   return "ready";
 }
 
@@ -5519,7 +5529,7 @@ function speak(textOrFn, opts){
           resolve();
         };
         /* 読む間だけ置いて自動で操作可能に戻す。クリックで早送りもできる */
-        var autoMs = opts.autoMs == null ? 1150 : opts.autoMs;
+        var autoMs = opts.autoMs == null ? 1500 : opts.autoMs;
         if (autoMs > 0) autoAdvanceTimer = setTimeout(advanceDialogue, autoMs);
       } else {
         nextHint.style.visibility = "hidden";
@@ -5559,8 +5569,22 @@ document.addEventListener("keydown", function(e){
     if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
     e.preventDefault();
     if (openingActive) advanceOpening();
+    else if (e.code === "Enter" && !typing && !waitResolver && !busy &&
+             !resolved && !choicePending && selected >= 0 && !openBtn.disabled){
+      openBtn.click(); /* 台詞待ちでないEnterは、選んだ場所を開ける */
+    }
     else advanceDialogue(true);
+    return;
   }
+  /* キーボード操作：1/2/3で場所、F選ぶふり A質問 P挑発 W待つ C指摘 */
+  if (!started || busy || resolved || choicePending || openingActive) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var spotKeys = { Digit1: 0, Digit2: 1, Digit3: 2 };
+  if (e.code in spotKeys){ selectSpot(spotKeys[e.code]); return; }
+  var actionBtns = { KeyF: feintBtn, KeyA: askBtn, KeyP: provokeBtn,
+                     KeyW: waitBtn, KeyC: calloutBtn };
+  var btn = actionBtns[e.code];
+  if (btn && !btn.disabled && !btn.classList.contains("hidden")) btn.click();
 });
 function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 function scrollToStage(){ /* 対面レイアウトでは顔が常に見えるのでスクロールしない */ }
@@ -6386,6 +6410,7 @@ feintBtn.addEventListener("click", async function(){
       D.feintReactions[signal][lineIdx];
   }, { expr: expr, waitClick: true });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("feint");
+  if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("feint");
   actionGuide(function(){
     var guide = t("guideFeint")[signal];
     return guide ? guide(D.spotNames[spot], tutorial) : "";
@@ -6417,6 +6442,7 @@ askBtn.addEventListener("click", async function(){
   }, { expr: "normal", waitClick: true });
   actionGuide(function(){ return t("guideAsk"); });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("ask");
+  if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("ask");
   await maybeShiftMood();
   busy = false; updateButtons(); afterActionNote();
 });
@@ -6455,6 +6481,7 @@ provokeBtn.addEventListener("click", async function(){
         fillSpot(D.provokeSlips[slipIdx], spot);
     }, { expr: "pout", waitClick: true });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("provoke");
+    if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("provoke");
     actionGuide(function(){ return t("guideProvoke")(D.spotNames[spot], tutorial); });
   }
   await maybeShiftMood();
@@ -6503,6 +6530,7 @@ waitBtn.addEventListener("click", async function(){
         D.waitLines[lineIdx];
     }, { expr: "sleepy", waitClick: true });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("wait");
+    if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("wait");
     actionGuide(function(){ return t("guideWait")(D.spotNames[gaze], tutorial); });
   }
   await maybeShiftMood();
@@ -6729,7 +6757,7 @@ ja: [
   intro: [
     { expr: "normal", text: "……また来たんだ。二晩目。" },
     { expr: "pout", text: "預かりものの鍵はね、本当に必要な人にしか返せない決まりなの。だから審査は続くよ。" },
-    { expr: "laugh", text: "あ、そうだ。今日から「イカサマ指摘」していいよ。疑わしい手がかりを1つ選んでね。" },
+    { expr: "laugh", text: "あ、そうだ。今日から「イカサマ指摘」していいよ。手がかりを2つ集めてから、疑わしいのを1つ選んでね。" },
     { expr: "normal", text: "当たればその嘘だけ暴ける。外れれば、その手がかりは本当。……管理人の嘘、見抜いてみな。" }
   ],
   choice: { options: [
@@ -6889,7 +6917,7 @@ en: [
   intro: [
     { expr: "normal", text: "...You came back. Night two." },
     { expr: "pout", text: "Keys left in my keeping can only go back to someone who truly needs them. That's the rule. So the test goes on." },
-    { expr: "laugh", text: "Oh, right. From today, you can call out a bluff. Pick the one clue you suspect." },
+    { expr: "laugh", text: "Oh, right. From today, you can call out a bluff. Gather two clues first, then pick the one you suspect." },
     { expr: "normal", text: "Get it right and only that lie is exposed. Get it wrong and only that clue was true. ...See through the keeper, if you can." }
   ],
   choice: { options: [
@@ -7101,7 +7129,7 @@ function emptyMemory(){
     actions: { feint: 0, ask: 0, provoke: 0, wait: 0, callout: 0 },
     calloutHits: 0, calloutMisses: 0,
     believedOpening: 0, doubtedOpening: 0,
-    trustedAdvice: 0, doubtedAdvice: 0,
+    trustedAdvice: 0, doubtedAdvice: 0, comebackWins: 0,
     choices: {}, secrets: [], endings: [],
     lastPlayedAt: null, lastResult: null,
     memoryLineHistory: []
@@ -7114,7 +7142,7 @@ function loadMemory(){
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return m;
     ["plays", "wins", "losses", "bestStreak", "worstStreak",
      "calloutHits", "calloutMisses", "believedOpening", "doubtedOpening",
-     "trustedAdvice", "doubtedAdvice"].forEach(function(k){
+     "trustedAdvice", "doubtedAdvice", "comebackWins"].forEach(function(k){
       m[k] = sanitizeCount(parsed[k]);
     });
     m.streak = (typeof parsed.streak === "number" && isFinite(parsed.streak))
@@ -7173,6 +7201,7 @@ function memoryOnSelectSpot(spot){
 function memoryOnOpen(spot, content){
   memoryData.spotOpen[spot]++;
   if (content === "key"){
+    if (hearts === 1) memoryData.comebackWins++; /* 最後のハートでの逆転 */
     memoryData.wins++;
     memoryData.streak = memoryData.streak > 0 ? memoryData.streak + 1 : 1;
     memoryData.bestStreak = Math.max(memoryData.bestStreak, memoryData.streak);
@@ -7246,7 +7275,13 @@ ja: {
   feintHeavy: ["選ぶふり、好きだね。……心臓に悪いんだけど。"],
   calloutSharp: ["ほんと、やりにくいなぁ。少しくらい騙されてくれてもいいじゃん。",
                  "あんたの指摘、鋭いよね。……認めたくないけど。"],
-  believed: ["あんた、あたしの言葉を信じがちだよね。……気をつけな。"]
+  believed: ["あんた、あたしの言葉を信じがちだよね。……気をつけな。"],
+  comeback: ["最後のハートで当てたの、覚えてるよ。……あれは、ちょっと格好よかった。内緒。",
+             "追い込まれてから強いよね、あんた。……前もそうだった。"],
+  yesterdayWin: ["昨日はあんたの勝ちだったね。……今日は取り返す。",
+                 "昨日のこと、まだ悔しい。……今日こそ。"],
+  yesterdayLose: ["昨日はあたしの勝ち。……今日も、来てくれたんだ。",
+                  "昨日の負け、引きずってない？　顔に出てるよ。……今日は勝てるかもね。"]
 },
 en: {
   absence: ["...Long time no see. I finished counting the shelf keys. Not that I was waiting.", "...You came. It's been a while. I thought you might not."],
@@ -7265,7 +7300,13 @@ en: {
   feintHeavy: ["You love fake picks. ...They're bad for my heart."],
   calloutSharp: ["You're really hard to deal with. Let yourself be fooled a little.",
                  "Your callouts are sharp. ...Not that I want to admit it."],
-  believed: ["You tend to believe my words, don't you? ...Careful."]
+  believed: ["You tend to believe my words, don't you? ...Careful."],
+  comeback: ["I remember you finding it on your last heart. ...That was kind of cool. Keep it secret.",
+             "You're strong when cornered. ...You were last time, too."],
+  yesterdayWin: ["You won yesterday. ...Today I take it back.",
+                 "I'm still sore about yesterday. ...Today, for sure."],
+  yesterdayLose: ["I won yesterday. ...And you still came back today.",
+                  "Still carrying yesterday's loss? It's on your face. ...Maybe you win today."]
 }
 };
 function pickMemoryLine(){
@@ -7274,6 +7315,13 @@ function pickMemoryLine(){
   var candidates = [];
   var daysAway = sessionPrevPlayedAt
     ? (Date.now() - sessionPrevPlayedAt) / 86400000 : 0;
+  if (gameMode === "story" && storyDay >= 2 && typeof storyState !== "undefined" &&
+      storyState && Array.isArray(storyState.dayWins) &&
+      typeof storyState.dayWins[storyDay - 2] === "boolean"){
+    candidates.push((storyState.dayWins[storyDay - 2]
+      ? "yesterdayWin" : "yesterdayLose") + "@" + storyDay);
+  }
+  if (m.comebackWins >= 1) candidates.push("comeback");
   if (m.plays >= 2 && daysAway >= 3) candidates.push("absence");
   if (m.endings.length > 0 && m.plays >= 2) candidates.push("returned");
   if (m.streak >= 3) candidates.push("winStreak");
@@ -7296,7 +7344,7 @@ function pickMemoryLine(){
   for (var i = 0; i < candidates.length; i++){
     var id = candidates[i];
     if (recent.indexOf(id) >= 0) continue;
-    var lines = MEMORY_LINES[lang][id];
+    var lines = MEMORY_LINES[lang][id.split("@")[0]];
     var arr = typeof lines === "function" ? lines(D.spotNames[fav.spot]) : lines;
     var text = arr[pickBagIndex("memory." + id, arr.length)];
     m.memoryLineHistory.push(id);
@@ -7477,6 +7525,7 @@ async function resolveCalloutPick(idx){
   if (typeof maybeStoryActionReaction === "function"){
     await maybeStoryActionReaction("callout");
   }
+  if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("callout");
   await maybeShiftMood();
   busy = false;
   updateButtons();
@@ -7621,7 +7670,13 @@ function showChoices(options){
     updateButtons();
   });
 }
-async function enterStoryDay(withIntro){
+async function enterStoryDay(withIntro, decayAdapt){
+  if (decayAdapt){
+    /* 一晩空くと、彼女の対策も少し緩む。得意な手がずっと封じられないように */
+    Object.keys(runActionCounts).forEach(function(k){
+      runActionCounts[k] = Math.floor(runActionCounts[k] / 2);
+    });
+  }
   var day = storyDayData(storyDay);
   storyTarget = day.target;
   storyMaxRounds = day.max;
@@ -7659,6 +7714,11 @@ async function enterStoryDay(withIntro){
       if (storyDay === 5) memoryRecordSecret("pastFragment");
       saveStory();
       await speakLines(opt.reply);
+    }
+    /* 昨日の勝敗など、覚えていることを一言だけ。彼女が時間を共有している証 */
+    if (storyDay >= 2 && typeof pickMemoryLine === "function"){
+      var memoryLine = pickMemoryLine();
+      if (memoryLine) await speakLines([{ expr: "normal", text: memoryLine }]);
     }
     storySaveCheckpoint("dayStart");
   }
@@ -7761,6 +7821,18 @@ async function maybeStoryHelpAdvice(){
   saveStory();
 }
 
+/* 適応の予兆：同じ行動を繰り返して対策が強くなる境目で、一度だけ知らせる。
+   隠れた数値で急に不利になるのではなく、彼女の態度で分かるようにする */
+async function maybeAdaptWarning(action){
+  if ((runActionCounts[action] || 0) !== 4) return;
+  if (typeof adaptPenalty === "function" && adaptPenalty(action) < 0.06) return;
+  await speak(function(){
+    return lang === "ja"
+      ? "……その手、もう慣れたよ。反応、隠しちゃうかも。……変えてみたら？"
+      : "...I'm used to that move now. I might start hiding my reactions. ...Try something else?";
+  }, { expr: "pout", waitClick: true, autoMs: 1500 });
+}
+
 /* 日ごとの専用反応（同じ行動への反応・対抗の予兆） */
 async function maybeStoryActionReaction(action){
   if (gameMode !== "story") return;
@@ -7833,14 +7905,22 @@ async function storyFinalChoice(){
     if (picked === 1) return finishStoryEnding("story-friend", 18);
     return finishStoryEnding("story-normal", 2);
   }
-  await speakLines([
+  var nearMiss = storyRelationScore() >= 4;
+  var finalLines = [
     { expr: "normal", text: lang === "ja"
       ? "……はい、あんたの鍵。審査、合格。約束通り、帰れるよ。"
-      : "...Here. Your key. You passed the test. You can leave, as promised." },
+      : "...Here. Your key. You passed the test. You can leave, as promised." }
+  ];
+  if (nearMiss){
+    finalLines.push({ expr: "shy", text: lang === "ja"
+      ? "……あのね。……ううん、なんでもない。言いかけて、やめた。"
+      : "...Hey, I— ...No. Forget it. I almost said something." });
+  }
+  finalLines.push(
     { expr: "shy", text: lang === "ja"
       ? "……ほんとに帰るの？　あたしはここに残るけど。もう一回だけ、とか、ない？"
-      : "...Are you really leaving? I'll stay here, you know. Not even one more time?" }
-  ]);
+      : "...Are you really leaving? I'll stay here, you know. Not even one more time?" });
+  await speakLines(finalLines);
   var picked2 = await showChoices(lang === "ja" ? [
     { label: "帰る" },
     { label: "もう一回だけ残る" }
@@ -7936,7 +8016,7 @@ async function storyAfterRound(content){
     storyDayKeys = 0;
     storyDayRound = 0;
     hearts = nextHearts;
-    enterStoryDay(true);
+    enterStoryDay(true, true);
   };
   showNextButton("day", false);
   return true;
@@ -7965,7 +8045,7 @@ openBtn.addEventListener("click", async function(){
   resolved = true; busy = true; updateButtons();
   scrollToStage();
   var spot = selected, content = contents[spot];
-  earlyThisRound = actionsUsed() <= 1;
+  earlyThisRound = actionsUsed() === 1;
   healedThisRound = false;
   if (readHerMood(spot)) runStats.moodReads++;
   if (content === "key") runStats.keys++;
@@ -8465,7 +8545,8 @@ function showEndScreen(state){
   void end.offsetWidth;
   end.classList.add("show");
   window.scrollTo({ top: 0, behavior: SCROLL_BEHAVIOR });
-  setBgmMode(state.type === "bad" || state.type === "story-bad" ? "bad" : "clear");
+  setBgmMode(state.type === "bad" || state.type === "story-bad" ? "bad"
+    : state.type === "story-normal" ? "game" : "clear");
   if (state.type !== "bad" && state.type !== "story-bad"){
     sfx("clear");
     if (state.honneNew) sfx("honneNew", { delay: 0.85 });
