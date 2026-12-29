@@ -8,6 +8,10 @@ A face-to-face psychological browser game against RACHE, a dark-punk girl. She h
 
 ![RACHE: LIAR'S LOCK title screen](docs/title.svg)
 
+## Story
+
+Beyond the keyhole is a small room where lost keys are kept. RACHE is its keeper, and the rules say a key may only be handed to someone who truly needs it — so she tests you with lies and reactions. You arrived in your sleep, on a night when you lost something important.
+
 ## Modes
 
 - **STORY MODE**: Seven days of games with RACHE, uncovering her secrets and true feelings. She remembers how you play and adapts to your habits. Autosaves, resumes mid-story, and branches into four endings.
