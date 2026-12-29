@@ -1158,6 +1158,211 @@
   }
 
   .dialogue.rel-late .name-tag{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+
+  /* ============================================================
+     関係性の変化（錠前の段数＝継続変化。気分＝一時変化とは別軸）
+     1段目: 遠く・冷たく・見下ろす余裕
+     2段目: 本気で勝ちにくる、鋭い距離
+     3段目: 近く・温かく・少し素直
+     ============================================================ */
+  .stage-box{ --rel-zoom:0; --rel-breath:1; transition:box-shadow .8s ease; }
+  .stage-box::after{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    transition:background .8s ease, box-shadow .8s ease;
+  }
+  .stage-box.rel-0{ --rel-zoom:-.02; --rel-breath:1.18;
+    box-shadow:0 6px 0 #000, 0 14px 36px rgba(0,0,0,.6), inset 0 0 0 1px rgba(160,150,205,.3); }
+  .stage-box.rel-0::after{
+    background:radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(38,30,92,.34) 100%);
+    box-shadow:inset 0 0 64px rgba(24,16,72,.5);
+  }
+  .stage-box.rel-1{ --rel-zoom:.004; --rel-breath:.92;
+    box-shadow:0 6px 0 #000, 0 0 0 2px rgba(232,58,82,.42), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box.rel-1::after{
+    background:linear-gradient(180deg, rgba(184,31,56,.10), transparent 34%, transparent 72%, rgba(20,4,14,.22));
+    box-shadow:inset 0 0 46px rgba(120,10,34,.34);
+  }
+  .stage-box.rel-2{ --rel-zoom:.024; --rel-breath:1.06;
+    box-shadow:0 6px 0 #000, 0 0 34px rgba(242,179,61,.34), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box.rel-2::after{
+    background:radial-gradient(ellipse at 50% 40%, rgba(255,196,110,.15), transparent 55%, rgba(150,40,70,.20) 100%);
+    box-shadow:inset 0 0 54px rgba(242,179,61,.20);
+  }
+  .stage-box img.pose{ animation:breathe calc(var(--breathe-dur) * var(--rel-breath)) ease-in-out infinite; }
+  .stage-box img.pose.fade-in{ animation:breathe calc(var(--breathe-dur) * var(--rel-breath)) ease-in-out infinite, faceIn .38s ease; }
+  @keyframes breathe{
+    0%,100%{ translate:0 0; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0)); }
+    50%{ translate:0 -4px; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + .005); }
+  }
+  @keyframes faceIn{
+    from{ opacity:.2; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + .02); }
+    to{ opacity:1; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0)); }
+  }
+  .stage-box.rel-0.idle-tilt img.pose{ rotate:.55deg; }
+  .stage-box.rel-1.idle-tilt img.pose{ rotate:-.9deg; }
+  .stage-box.rel-2.idle-tilt img.pose{ rotate:1.9deg; }
+  /* 段が上がる瞬間の波紋（気分変化の紫とは違う、金と薔薇色） */
+  .stage-box.fx-rel .fx-glow{
+    background:radial-gradient(circle, rgba(255,222,130,.8), rgba(232,120,150,.34) 45%, transparent 70%);
+    animation:fxGlow 1.5s ease-out forwards;
+  }
+  .stage-box.fx-rel .fx-ring{ border-color:rgba(255,209,102,.95); animation:fxRing 1.4s ease-out forwards; }
+  .stage-box.fx-rel .fx-sparks span{ animation:fxSpark 1.15s ease-out var(--delay) forwards; }
+  .dialogue{ transition:box-shadow .8s ease; }
+  .dialogue.rel-0 .name-tag{ background:linear-gradient(180deg,#e83a52,#b81f38); color:#fff; }
+  .dialogue.rel-1{ box-shadow:0 5px 0 #000, 0 0 22px rgba(184,31,56,.34), inset 0 0 0 1px rgba(232,120,140,.35); }
+  .dialogue.rel-1 .name-tag{ background:linear-gradient(180deg,#7b1e4d,#4a1030); color:#ffd9e2; }
+  .dialogue.rel-2{ box-shadow:0 5px 0 #000, 0 0 26px rgba(242,179,61,.32), inset 0 0 0 1px rgba(255,209,102,.4); }
+  .dialogue.rel-2 .name-tag{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+
+  /* ---------- 本音獲得の演出（クリア画面） ---------- */
+  .end-honne-unlock{
+    display:none; align-items:center; gap:14px; margin:0 0 14px;
+    padding:12px 16px 12px 12px; position:relative; overflow:hidden;
+    border:3px solid #000; border-radius:8px;
+    background:radial-gradient(ellipse at 18% 50%, rgba(242,179,61,.34), transparent 55%),
+      linear-gradient(180deg,#2b1550,#1a0a33);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(255,209,102,.45);
+  }
+  .end-honne-unlock.show{ display:flex; animation:honneUnlockIn .5s ease; }
+  @keyframes honneUnlockIn{ from{ opacity:0; transform:translateY(8px) scale(.98);} to{ opacity:1; transform:none;} }
+  .end-honne-unlock.is-complete{
+    background:radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.5), transparent 55%),
+      linear-gradient(180deg,#ffd166,#e09a1f);
+    color:#2b1800;
+  }
+  .unlock-mini{ position:relative; width:74px; height:74px; flex:0 0 auto; }
+  .unlock-mini-ring{
+    position:absolute; left:50%; top:50%; width:66px; height:66px; border-radius:50%;
+    border:4px solid rgba(255,209,102,.95); opacity:0;
+    transform:translate(-50%,-50%) scale(.4);
+  }
+  .end-honne-unlock.show .unlock-mini-ring{ animation:honneRing 1.1s ease-out .55s forwards; }
+  @keyframes honneRing{
+    0%{ opacity:.95; transform:translate(-50%,-50%) scale(.4); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.45); }
+  }
+  .unlock-mini-hole{
+    position:absolute; left:50%; top:50%; width:38px; color:#0d0318;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 10px rgba(242,179,61,.75));
+  }
+  .unlock-mini-hole svg{ width:100%; display:block; }
+  .unlock-mini-key{
+    position:absolute; left:50%; top:50%; width:58px; color:var(--gold);
+    transform:translate(-88%,-50%) rotate(-64deg); transform-origin:88% 50%;
+    filter:drop-shadow(0 0 9px rgba(242,179,61,.9));
+  }
+  .end-honne-unlock.is-complete .unlock-mini-key{ color:#7a4a03; }
+  .unlock-mini-key svg{ width:100%; display:block; }
+  .end-honne-unlock.show .unlock-mini-key{ animation:honneKeyTurn 1.35s cubic-bezier(.6,-.2,.3,1.25) forwards; }
+  @keyframes honneKeyTurn{
+    0%{ transform:translate(-88%,-50%) rotate(-64deg); opacity:0; }
+    22%{ opacity:1; }
+    42%{ transform:translate(-88%,-50%) rotate(-64deg); }
+    74%{ transform:translate(-88%,-50%) rotate(22deg); }
+    100%{ transform:translate(-88%,-50%) rotate(0deg); opacity:1; }
+  }
+  .end-honne-unlock-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.12rem; letter-spacing:.08em; color:var(--gold);
+    text-shadow:2px 2px 0 rgba(0,0,0,.65);
+  }
+  .end-honne-unlock.is-complete .end-honne-unlock-title{ color:#2b1800; text-shadow:none; }
+  .end-honne-unlock-sub{ margin-top:3px; line-height:1.6; font-size:.94rem; color:var(--ink); }
+  .end-honne-unlock.is-complete .end-honne-unlock-sub{ color:#4a2c04; font-weight:700; }
+  .end-honne-meta .new-badge{ font-size:.95rem; padding:2px 16px 2px 18px; }
+
+  /* ---------- 本音図鑑：閉じた鍵穴／開いた錠前 ---------- */
+  .collection-head.complete{
+    background:radial-gradient(ellipse at 50% 0%, rgba(242,179,61,.38), transparent 62%),
+      rgba(20,8,38,.92);
+    box-shadow:0 5px 0 #000, 0 0 38px rgba(242,179,61,.42), inset 0 0 0 1px rgba(255,209,102,.55);
+  }
+  .collection-head.complete::before, .collection-head.complete::after{
+    content:""; position:absolute; width:22px; aspect-ratio:1; pointer-events:none;
+    background:linear-gradient(180deg,#ffe9a8,var(--gold));
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.9));
+    animation:titleTwinkle 3.4s ease-in-out infinite;
+  }
+  .collection-head.complete::before{ left:18px; top:16px; }
+  .collection-head.complete::after{ right:18px; top:16px; animation-delay:-1.6s; }
+  .collection-head.complete .collection-rate{ font-size:1.9rem; text-shadow:0 0 18px rgba(242,179,61,.75); }
+  .collection-complete.show{ position:relative; overflow:hidden; animation:completePop .6s cubic-bezier(.2,1.4,.4,1); }
+  .collection-complete.show::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.75) 50%, transparent 68%);
+    transform:translateX(-110%); animation:completeShine 2.2s ease .35s infinite;
+  }
+  @keyframes completePop{ 0%{ transform:rotate(-1deg) scale(.8);} 60%{ transform:rotate(1deg) scale(1.06);} 100%{ transform:rotate(-1deg) scale(1);} }
+  @keyframes completeShine{ 0%{ transform:translateX(-110%);} 55%,100%{ transform:translateX(110%);} }
+  .honne-card{ padding-right:58px; }
+  .honne-card.collected{
+    background:linear-gradient(180deg,#f6efff,#e9dcff);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(242,179,61,.5);
+  }
+  .honne-card.collected::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:5px;
+    background:var(--plaid); opacity:.55; border-radius:0 0 3px 3px;
+  }
+  .honne-card.locked{
+    background:radial-gradient(ellipse at 50% 58%, rgba(155,93,229,.20), transparent 62%),
+      rgba(16,6,32,.82);
+    box-shadow:0 4px 0 #000, inset 0 0 34px rgba(0,0,0,.55);
+  }
+  .honne-lock-ico{
+    position:absolute; top:10px; right:13px; width:32px; height:38px;
+    color:#6b5490; pointer-events:none;
+  }
+  .honne-lock-ico svg{ width:100%; height:100%; display:block; }
+  .honne-card.collected .honne-lock-ico{
+    color:var(--gold); transform:rotate(-13deg);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.8));
+  }
+  .honne-card .new-badge{ right:54px; }
+  .honne-keyhole{
+    width:56px; height:66px; display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 42%, rgba(195,155,255,.28), rgba(20,8,38,.9) 68%);
+    border:2px solid rgba(195,155,255,.5); border-radius:50%;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.7), 0 0 14px rgba(155,93,229,.28);
+  }
+  .honne-keyhole svg{ width:30px; }
+  .honne-card.highlight.is-new{
+    outline:4px solid var(--gold); outline-offset:2px;
+    box-shadow:0 4px 0 #000, 0 0 34px rgba(242,179,61,.65);
+    animation:honneCardOpen 1.15s cubic-bezier(.2,1.3,.4,1);
+  }
+  .honne-card.highlight.is-new .honne-lock-ico{ animation:lockOpenPop 1.15s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes honneCardOpen{
+    0%{ transform:rotate(-1.4deg) scale(.96); }
+    45%{ transform:rotate(.8deg) scale(1.035); }
+    100%{ transform:rotate(-.35deg) scale(1); }
+  }
+  @keyframes lockOpenPop{
+    0%{ transform:rotate(0) scale(1); }
+    40%{ transform:rotate(-26deg) scale(1.5); }
+    100%{ transform:rotate(-13deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .end-honne-unlock.show, .collection-complete.show,
+    .honne-card.highlight.is-new, .honne-card.highlight.is-new .honne-lock-ico{ animation:none; }
+    .end-honne-unlock.show .unlock-mini-key{ animation:none; opacity:1; transform:translate(-88%,-50%) rotate(0deg); }
+    .end-honne-unlock.show .unlock-mini-ring, .collection-complete.show::after{ animation:none; opacity:0; }
+    .collection-head.complete::before, .collection-head.complete::after{ animation:none; opacity:.7; }
+  }
+  body.reduce-motion .end-honne-unlock.show, body.reduce-motion .collection-complete.show,
+  body.reduce-motion .honne-card.highlight.is-new,
+  body.reduce-motion .honne-card.highlight.is-new .honne-lock-ico{ animation:none !important; }
+  body.reduce-motion .end-honne-unlock.show .unlock-mini-key{
+    animation:none !important; opacity:1; transform:translate(-88%,-50%) rotate(0deg);
+  }
+  body.reduce-motion .end-honne-unlock.show .unlock-mini-ring,
+  body.reduce-motion .collection-complete.show::after{ animation:none !important; opacity:0; }
+  body.reduce-motion .collection-head.complete::before,
+  body.reduce-motion .collection-head.complete::after{ animation:none !important; opacity:.7; }
+  body.reduce-motion .stage-box.fx-rel .fx-glow, body.reduce-motion .stage-box.fx-rel .fx-ring,
+  body.reduce-motion .stage-box.fx-rel .fx-sparks span{ animation:none !important; opacity:0 !important; }
   #revealNextBtn{ margin-top:14px; }
   #clueToggleBtn.has-guide{ background:var(--gold); color:#2b1800; }
   @media (max-width:899px){
@@ -1340,6 +1545,17 @@
     <h2 class="end-title" id="endTitle"></h2>
     <div class="end-dialogue">
       <div class="name-tag">RACHE</div>
+      <div class="end-honne-unlock" id="endHonneUnlock" aria-live="polite">
+        <div class="unlock-mini" aria-hidden="true">
+          <span class="unlock-mini-ring"></span>
+          <span class="unlock-mini-hole" id="endHonneHole"></span>
+          <span class="unlock-mini-key" id="endHonneKey"></span>
+        </div>
+        <div>
+          <div class="end-honne-unlock-title" id="endHonneUnlockTitle"></div>
+          <div class="end-honne-unlock-sub" id="endHonneUnlockSub"></div>
+        </div>
+      </div>
       <div class="end-honne-meta" id="endHonneMeta">
         <span class="end-honne-no" id="endHonneNo"></span>
         <span class="new-badge" id="endNewBadge">NEW</span>
@@ -1836,6 +2052,121 @@ var JA_DATA = {
     "……最後の錠前だね。次からは、あたしの様子が途中で変わるかも。……ついてこられる？",
     "……あと少し。次からは、あたしが途中で気が変わることもある。反応の意味、置いていかれないでね。"
   ],
+  /* 関係性の幕間：錠前が1段目→2段目、2段目→3段目へ上がる瞬間。
+     ルール解禁の説明とは別に、態度の変化だけを短く見せる */
+  relInterludeLines: [
+    [
+      "……1つ開いたね。……笑ってられない。ここからは本気で勝ちにいく。",
+      "……くっ、油断してた。次からは、あたしも本気。覚悟しな。",
+      "……認める。あんた、思ったよりやる。……だからこそ、次は騙す。",
+      "……心が少し開いた、かも。……その分、警戒もするけどね。"
+    ],
+    [
+      "……2つ目。……ねえ、終わったら帰っちゃうんだよね。……いや、何でもない。最後まで付き合って。",
+      "……あと1つ。……終わるの、ちょっとだけ惜しい。……嘘。嘘だってば。",
+      "……ここまで来たね。……あたしのこと、だいぶ分かってきた？ 最後は、もっと近くで見なよ。",
+      "……錠前、あと1つ。……開けたら本音、聞かせる。……だから、逃げないでね。"
+    ]
+  ],
+  /* 無操作時の話しかけ。段ごとに温度が変わる（見下ろす→本気→惜しむ） */
+  relBoredLines: [
+    [
+      "……まだ？ あたし、暇なんだけど。早く選びなよ。",
+      "考えてるフリ？ ……あんた、弱いね。",
+      "ねえ、指止まってる。……あたしの顔に見惚れてる？",
+      "ふぁ……。悩むほど、あたしは退屈になるんだけど。",
+      "……見つめ合ってても鍵は出ないよ。早く決めな。"
+    ],
+    [
+      "……まだ決まらないの？ あたしは逃げないけど、待つのも本気だよ。",
+      "ねえ。あんたが悩むほど、あたしは勝ちたくなる。",
+      "……考えてる顔、悪くない。……でも、次は騙すからね。",
+      "ふふ。迷ってる？ ……あたしの嘘、そんなに難しい？",
+      "……早く選びな。あたし、本気で待ってるんだから。"
+    ],
+    [
+      "……まだいるんだ。……別に急かしてない。もう少し、ここにいてもいいよ。",
+      "ねえ。あんたが悩んでる顔、見慣れた。……嫌いじゃない。",
+      "……終わったら帰っちゃうんでしょ。……だったら、ゆっくりでいい。",
+      "ふふ。あたしに見惚れてる？ ……冗談。……半分だけ。",
+      "……次も来る？ ……あ、いや。今は鍵、探して。"
+    ]
+  ],
+  /* 結果台詞の温度。1段目=余裕と挑発、2段目=悔しさと本気、3段目=柔らかさと惜しさ */
+  relResultLines: {
+    key: [
+      [
+        "……は？ 当てたの？ まぐれでしょ。",
+        "へえ、やるじゃん。……でも、まだ余裕。",
+        "……くっ。あんた、運がいいだけだよ。",
+        "鍵、出ちゃった。……照れてない。次は騙すから。",
+        "……認めるよ、今回は。……悔しいけど、まだ始まったばかり。",
+        "ふーん。あたしの嘘、読めたつもり？ ……次で思い知らせてあげる。"
+      ],
+      [
+        "……くっ、また読まれた。次は絶対騙す。",
+        "認める。あんた本気だね。……あたしも本気出す。",
+        "……はあ。悔しい。顔に出てる？ 出てないってば。",
+        "鍵、渡すよ。……次は、あたしの勝ちにする。",
+        "……あんた、あたしのこと読みすぎ。……負けたくないのに。",
+        "くっ。……でも、悪くない勝負だった。次も来なよ。"
+      ],
+      [
+        "……当てちゃったね。……嬉しい、かも。悔しいけど。",
+        "あんたには敵わないね。……もっと近くに来てもいいよ。",
+        "……鍵、出ちゃった。……本音、聞く準備できてる？",
+        "……認める。あんたの勝ち。……終わっちゃうの、少し寂しい。",
+        "へえ、最後まで読んだね。……あたしのこと、分かってくれたんだ。",
+        "……くっ。照れてない。……少しだけ、照れてるかも。"
+      ]
+    ],
+    empty: [
+      [
+        "あは、空っぽ。あんた、弱すぎ。",
+        "ぷっ。何もない所に本気になって、面白いね。",
+        "残念でした。……あたしの誘導、効いたみたいだね。",
+        "ふーん、そこ選ぶんだ。……センス、ないかも。",
+        "空っぽー。……でも、次があるよ。頑張りな。"
+      ],
+      [
+        "空っぽ。……ふふ、あたしの勝ち。次も本気で来なよ。",
+        "残念。……あんたが本気だから、あたしも容赦しない。",
+        "ぷっ。読めなかったね。……悔しい？ あたしは嬉しい。",
+        "空だよ。……次はもっと上手く騙すから、覚悟しな。",
+        "ふーん、外れ。……でも、諦めない顔は嫌いじゃない。"
+      ],
+      [
+        "空っぽ。……でも、もう少し一緒にいられるね。",
+        "ふふ、外れ。……終わるのが遅くなるの、悪くないかも。",
+        "残念。……あんたの悔しい顔、もう少し見せて。",
+        "空だよ。……次で当てて。あたし、待ってるから。",
+        "ぷっ。……ごめん、笑いすぎた。次は当ててね。"
+      ]
+    ],
+    trap: [
+      [
+        "あははは！ 罠だよ、それ。あんたの顔、最高。",
+        "引っかかった！ ……あんた、素直すぎるんだよ。",
+        "はい、ハート1つ没収。……あたしは警告したよ？ してないけど。",
+        "え、今の信じたの？ 罠に一直線じゃん。",
+        "罠、開けちゃったね。……次は気をつけな。"
+      ],
+      [
+        "罠だよ。……ふふ、あたしの勝ち。本気で騙しにいったからね。",
+        "引っかかったね。……悔しい？ あたしは、もっと勝ちたい。",
+        "はい、ハート1つ。……次も容赦しないよ。",
+        "あは、見事に罠。……あんたが本気だから、こっちも本気。",
+        "残念、罠でした。……次は読んでみな。待ってる。"
+      ],
+      [
+        "罠だよ。……大丈夫？ 痛くない？ ……笑ってない、笑ってないってば。",
+        "引っかかったね。……ごめん、少しだけ心配した。",
+        "はい、ハート1つ。……でも、まだ帰らないでね。",
+        "あは、罠。……あんたの顔、最高。……もう一回付き合って。",
+        "残念、罠でした。……次で取り返して。あたし、ここにいるから。"
+      ]
+    ]
+  },
   calloutHitLines: [
     "……ちっ、バレた？ {clue}。あれは嘘だったよ。",
     "……は？ なんで分かったの。{clue}、あれは嘘。……悔しい。",
@@ -2344,6 +2675,123 @@ var EN_DATA = {
     "...The last lock. From now on, how I'm acting might change partway through. ...Think you can keep up?",
     "...Almost there. From now on, I might change my mind partway through. Don't get left behind on what my reactions mean."
   ],
+  /* Relationship interludes: the moment a lock lifts her to the next
+     stage, apart from the rule-unlock explanation */
+  relInterludeLines: [
+    [
+      "...One lock open. ...I can't just laugh this off. From here, I'm playing to win.",
+      "...Ugh, I let my guard down. From now on, I'm serious too. Be ready.",
+      "...Fine, I admit it. You're better than I thought. ...That's exactly why I'll fool you next.",
+      "...My heart opened a little, maybe. ...That just makes me more on guard, though."
+    ],
+    [
+      "...That's two. ...Hey, when this ends, you're leaving, right? ...No, it's nothing. Stay with me to the end.",
+      "...One to go. ...I might miss this a little when it ends. ...Kidding. I'm kidding.",
+      "...You made it this far. ...You're starting to understand me, aren't you? Watch me closer for the last one.",
+      "...One lock left. ...Open it and I'll tell you how I really feel. ...So don't run away."
+    ]
+  ],
+  /* Idle lines. The temperature changes by stage: looking down on you,
+     playing seriously, then reluctant to let it end */
+  relBoredLines: [
+    [
+      "...Still deciding? I'm bored. Just pick one already.",
+      "Pretending to think? ...You're bad at this.",
+      "Hey, your finger stopped. ...Mesmerized by my face?",
+      "Yawn... The longer you agonize, the more bored I get.",
+      "...Staring at each other won't make the key appear. Decide already."
+    ],
+    [
+      "...Still can't decide? I'm not going anywhere, but I'm serious about waiting, too.",
+      "Hey. The more you agonize, the more I want to win.",
+      "...Your thinking face isn't bad. ...But I'll fool you next time.",
+      "Heh. Hesitating? ...Are my lies really that hard?",
+      "...Pick already. I'm waiting for you seriously, you know."
+    ],
+    [
+      "...You're still here. ...I'm not rushing you. You can stay here a little longer.",
+      "Hey. I'm used to your agonizing face by now. ...I don't hate it.",
+      "...When this ends, you're leaving, right? ...Then take your time.",
+      "Heh. Mesmerized by me? ...Kidding. ...Half kidding.",
+      "...Will you come back next time? ...No, never mind. Look for the key now."
+    ]
+  ],
+  /* Result-line temperature. Stage 1: composed and provocative.
+     Stage 2: stung and serious. Stage 3: softer, reluctant to end */
+  relResultLines: {
+    key: [
+      [
+        "...Huh? You got it? That was luck, wasn't it?",
+        "Huh, not bad. ...But I'm still totally calm.",
+        "...Ugh. You're just lucky, that's all.",
+        "The key came out. ...I'm not blushing. I'll fool you next time.",
+        "...Fine, I admit it this time. ...It stings, but we're just getting started.",
+        "Huh. Think you read my lie? ...I'll teach you otherwise next time."
+      ],
+      [
+        "...Ugh, you read me again. I'll definitely fool you next time.",
+        "I admit it. You're serious. ...Then I'll get serious too.",
+        "...Sigh. That stings. Is it showing on my face? It's not.",
+        "I'll give you the key. ...Next time, I'm winning.",
+        "...You read me way too well. ...And I don't want to lose.",
+        "Ugh. ...But that wasn't a bad match. Come back next time."
+      ],
+      [
+        "...You got it. ...I'm happy, maybe. It still stings, though.",
+        "I can't beat you. ...You can come a little closer.",
+        "...The key came out. ...Are you ready to hear how I really feel?",
+        "...I admit it. You win. ...I'm a little sad it's ending.",
+        "Huh, you read me to the very end. ...You really understood me.",
+        "...Ugh. I'm not blushing. ...Maybe just a little."
+      ]
+    ],
+    empty: [
+      [
+        "Ha, it's empty. You're so bad at this.",
+        "Pfft. Getting serious over an empty spot. You're funny.",
+        "Too bad. ...Looks like my little nudge worked.",
+        "Huh, that's the one you picked. ...Your instincts might be hopeless.",
+        "Emptyyy. ...But there's always next time. Try harder."
+      ],
+      [
+        "Empty. ...Heh, I win. Come at me seriously next time, too.",
+        "Too bad. ...You're serious, so I'm not holding back either.",
+        "Pfft. You couldn't read me. ...Does it sting? I'm happy.",
+        "It's empty. ...I'll fool you even better next time, so be ready.",
+        "Huh, a miss. ...But I don't hate that you won't give up."
+      ],
+      [
+        "Empty. ...But we get to stay together a little longer.",
+        "Heh, a miss. ...Ending a little later might not be so bad.",
+        "Too bad. ...Show me that frustrated face a little longer.",
+        "It's empty. ...Find it next time. I'll be waiting.",
+        "Pfft. ...Sorry, I laughed too hard. Find it next time, okay?"
+      ]
+    ],
+    trap: [
+      [
+        "Ahahaha! That's a trap. Your face is priceless.",
+        "You fell for it! ...You're way too trusting.",
+        "And that's one heart confiscated. ...I warned you, didn't I? I didn't, though.",
+        "Wait, you actually believed that? You went straight for the trap.",
+        "You opened the trap. ...Be careful next time."
+      ],
+      [
+        "That's a trap. ...Heh, I win. I was seriously trying to fool you.",
+        "You fell for it. ...Does it sting? I want to win even more.",
+        "And that's one heart. ...I'm not holding back next time either.",
+        "Ha, a perfect trap. ...You're serious, so I'm serious too.",
+        "Too bad, it was a trap. ...Read me next time. I'll be waiting."
+      ],
+      [
+        "That's a trap. ...Are you okay? Does it hurt? ...I'm not laughing, I'm not.",
+        "You fell for it. ...Sorry, I was a little worried.",
+        "And that's one heart. ...But don't leave yet, okay?",
+        "Ha, a trap. ...Your face is priceless. ...Stay with me one more time.",
+        "Too bad, it was a trap. ...Win it back next time. I'll be right here."
+      ]
+    ]
+  },
   calloutHitLines: [
     "...Tch, caught me? {clue} — that was a lie.",
     "...Huh? How did you know? {clue} was a lie. ...That stings.",
@@ -2445,6 +2893,8 @@ ja: {
     '<h2>錠前が開くほど変わるルール</h2>' +
     '<ul><li><b>2段目</b>（錠前を1段開けた後）：新アクション<b>イカサマ指摘</b>が解禁。1ラウンドに1回、行動を1回消費する。行動で手がかりを1つ以上集めた後に使え、それまでの手がかりに嘘の発言や気分のルールから外れた反応（ブラフ）があれば、1つを暴いて「嘘だった」と明示する。ブラフがなければ空振り。反応が薄い・何も漏らさない手がかりはブラフに数えない</li>' +
     '<li><b>3段目</b>（錠前を2段開けた後）：約半分のラウンドで、1回目か2回目の行動の後に彼女の気分が一度だけ変わることがある。変わる時は台詞と表情で知らせるので、変化前の手がかりは前の気分で、変化後の反応は新しい気分で読み直してね。開けた後のネタバレでは、気分の変化前後と各手がかりがどちらの気分で出たかも明かす</li></ul>' +
+    '<h2>開くほど近づく距離</h2>' +
+    '<p>気分はラウンドごとの一時的な様子。心の錠前は関係性の変化で、開くほどRACHEの距離感と態度が変わる。最初は見下ろして挑発的、1段開くと本気で勝ちにきて悔しさが顔に出て、2段開くと少し素直になって終わることを惜しむ。近さや色味、台詞の温度で感じ取ってね。</p>' +
     '<h2>本音図鑑</h2>' +
     '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>',
   startBtn: "彼女の前に座る",
@@ -2520,6 +2970,10 @@ ja: {
   collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
   collectionBackToEnd: "クリア画面へ戻る",
   collectionThisTime: "今回の本音",
+  honneNewTitle: "新しい本音、聞けたね",
+  honneNewSub: "鍵穴が開いて、本音図鑑に1つ増えた。",
+  honneCompleteTitle: "本音、コンプリート",
+  honneCompleteSub: "20個全部。RACHEの本音、全部聞けたね。",
   endCollectionRate: function(count, total){ return "図鑑 " + count + "/" + total; },
   endStats: function(s){ return [
     ["ラウンド数", s.rounds + "回"],
@@ -2777,6 +3231,8 @@ en: {
     '<h2>Rules that change as locks open</h2>' +
     '<ul><li><b>Second lock</b> (after opening one lock): the new action <b>Call out a bluff</b> unlocks. Once per round, it uses one action. After you have gathered at least one clue from an action, use it and — if any clue so far was a false statement or an off-rule reaction (a bluff) — one of them is exposed as a lie. If there was no bluff, it misses. Flat reactions and clues that gave nothing away do not count as bluffs</li>' +
     '<li><b>Third lock</b> (after opening two locks): in about half of rounds, her mood may change once, after your first or second action. She announces it with a line and her expression, so read clues from before the change under the old mood and reactions after it under the new one. The reveal after opening a spot shows the mood before and after, and which mood each clue came from</li></ul>' +
+    '<h2>Closer with every lock</h2>' +
+    '<p>Her mood is how she happens to be acting that round. The locks on her heart are the relationship changing: the more you open, the more her distance and attitude shift. At first she looks down on you and provokes you; after one lock she plays seriously to win and her frustration shows; after two she softens, gets a little more honest, and seems reluctant for it to end. Feel it in how close she is, the color of the scene, and the temperature of her lines.</p>' +
     '<h2>Confession Collection</h2>' +
     '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>',
   startBtn: "Take your seat across from her",
@@ -2852,6 +3308,10 @@ en: {
   collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
   collectionBackToEnd: "Back to clear screen",
   collectionThisTime: "This time",
+  honneNewTitle: "A new confession",
+  honneNewSub: "The keyhole opened — one more for your collection.",
+  honneCompleteTitle: "Confession complete",
+  honneCompleteSub: "All 20. You've heard everything RACHE really feels.",
   endCollectionRate: function(count, total){ return "Collection " + count + "/" + total; },
   endStats: function(s){ return [
     ["Rounds", String(s.rounds)],
@@ -3159,6 +3619,8 @@ var clueList = $("clueList"), clueEmpty = $("clueEmpty");
 document.querySelectorAll(".bg-gear").forEach(function(el){ el.innerHTML = gearSVG(10); });
 $("unlockHole").innerHTML = keyholeSVG();
 $("unlockKey").innerHTML = keySVG();
+$("endHonneHole").innerHTML = keyholeSVG();
+$("endHonneKey").innerHTML = keySVG();
 (function makeSparks(){
   var stage = $("unlockStage");
   for (var i = 0; i < 12; i++){
@@ -3189,7 +3651,7 @@ $("fxKeyIcon").innerHTML = keySVG();
 /* 結果・変化の演出。spot を渡すとその隠し場所の位置で光る
    （右手=画面左下、左手=画面右下、髪=画面上部） */
 var FX_SPOT_POS = [[18, 74], [82, 74], [63, 24]];
-var FX_DURATIONS = { key: 1750, trap: 950, empty: 2000, mood: 1450, callout: 1350, "callout-miss": 950 };
+var FX_DURATIONS = { key: 1750, trap: 950, empty: 2000, mood: 1450, rel: 1650, callout: 1350, "callout-miss": 950 };
 var fxTimers = {};
 function playStageFx(name, spot){
   var pos = (typeof spot === "number" && FX_SPOT_POS[spot]) ? FX_SPOT_POS[spot] : [50, 46];
@@ -3199,7 +3661,7 @@ function playStageFx(name, spot){
   stageBox.classList.remove(cls);
   void stageBox.offsetWidth;
   stageBox.classList.add(cls);
-  if (name === "mood"){
+  if (name === "mood" || name === "rel"){
     dialogueBox.classList.remove("mood-pulse");
     void dialogueBox.offsetWidth;
     dialogueBox.classList.add("mood-pulse");
@@ -3207,13 +3669,13 @@ function playStageFx(name, spot){
   clearTimeout(fxTimers[name]);
   fxTimers[name] = setTimeout(function(){
     stageBox.classList.remove(cls);
-    if (name === "mood") dialogueBox.classList.remove("mood-pulse");
+    if (name === "mood" || name === "rel") dialogueBox.classList.remove("mood-pulse");
   }, FX_DURATIONS[name] || 1200);
 }
 function clearStageFx(){
   Object.keys(fxTimers).forEach(function(k){ clearTimeout(fxTimers[k]); });
   fxTimers = {};
-  stageBox.classList.remove("fx-key", "fx-trap", "fx-empty", "fx-mood",
+  stageBox.classList.remove("fx-key", "fx-trap", "fx-empty", "fx-mood", "fx-rel",
     "fx-callout", "fx-callout-miss", "trap-hit");
   dialogueBox.classList.remove("mood-pulse");
   poseImg.classList.remove("empty-sink");
@@ -3382,6 +3844,36 @@ var OPENING_HONEST = 0.50;
 var FATIGUE = [0, 0.5, 0.75];           /* 同じ行動の繰り返しで薄くなる度合い（選ぶふりは1回だけ） */
 
 function stage(){ return Math.min(locks, 2); }
+/* 関係性の見た目を現在の錠前の段数に合わせる。
+   距離（拡大）・色味・呼吸・名前タグが段で変わる。気分の
+   クラス（mood-*）とは別軸で、ラウンドをまたいで持続する */
+function applyRelationship(){
+  var rel = stage();
+  stageBox.classList.remove("rel-0", "rel-1", "rel-2");
+  stageBox.classList.add("rel-" + rel);
+  stageBox.setAttribute("data-rel", String(rel));
+  dialogueBox.classList.remove("rel-0", "rel-1", "rel-2");
+  dialogueBox.classList.add("rel-" + rel);
+  dialogueBox.classList.toggle("rel-late", rel >= 2);
+}
+/* 結果台詞は段ごとの温度を優先しつつ、汎用プールも混ぜて
+   繰り返しを避ける。番号で持つので言語切替でも同じ台詞の訳が出る */
+function pickResultLine(kind, relStage){
+  if (Math.random() < 0.65){
+    return { kind: kind, rel: relStage,
+      idx: pickBagIndex("relResult." + kind + "." + relStage,
+        D.relResultLines[kind][relStage].length) };
+  }
+  var generic = kind === "key" ? "keyLines" : kind === "empty" ? "emptyLines" : "trapLines";
+  return { kind: kind, rel: -1,
+    idx: pickBagIndex(kind + "Line", D[generic].length) };
+}
+function resultLineText(picked){
+  if (picked.rel >= 0) return D.relResultLines[picked.kind][picked.rel][picked.idx];
+  var generic = picked.kind === "key" ? "keyLines"
+    : picked.kind === "empty" ? "emptyLines" : "trapLines";
+  return D[generic][picked.idx];
+}
 function fatigueOf(action){
   var n = actionCounts[action] || 0;
   return FATIGUE[Math.min(n, FATIGUE.length - 1)];
@@ -3637,7 +4129,7 @@ function scheduleBlink(){
         poseImg.src = back;
       }
     }, 150);
-  }, 2400 + Math.random() * 3200);
+  }, (locks >= 2 ? 2000 : locks === 1 ? 2400 : 3000) + Math.random() * 3200);
 }
 setInterval(function(){
   if (!started || busy || resolved || typing || waitResolver || openingActive) return;
@@ -3645,10 +4137,11 @@ setInterval(function(){
   if (idleMs > 26000 && Date.now() - boredAt > 30000){
     boredAt = Date.now();
     lastInteractAt = Date.now();
-    var late = locks >= 2;
-    var lines = late ? t("boredLinesLate") : t("boredLines");
-    var idx = pickBagIndex(late ? "boredLate" : "bored", lines.length);
-    speak(function(){ return lines[idx]; }, { expr: late ? "shy" : "sleepy" });
+    var rel = stage();
+    var lines = D.relBoredLines[rel];
+    var idx = pickBagIndex("relBored." + rel, lines.length);
+    var boredExpr = rel === 0 ? "sleepy" : rel === 1 ? "pout" : "shy";
+    speak(function(){ return D.relBoredLines[rel][idx]; }, { expr: boredExpr });
   } else if (idleMs > 9000 && !reduceMotion && Math.random() < 0.16){
     stageBox.classList.add("idle-tilt");
     setTimeout(function(){ stageBox.classList.remove("idle-tilt"); }, 1300);
@@ -4637,7 +5130,9 @@ openBtn.addEventListener("click", async function(){
     beep(1180, 0.12, "sine", 0.07);
     await skippableWait(680);
     await playUnlock();
+    var relBefore = stage();
     locks++;
+    applyRelationship();
     if (earlyThisRound && hearts < 3){
       hearts++;
       healedThisRound = true;
@@ -4660,16 +5155,23 @@ openBtn.addEventListener("click", async function(){
     }
     var healed = healedThisRound, lockNow = locks;
     setPhase(function(){ return t("phaseKeyOpened")(lockNow, healed); });
-    var keyLineIdx = pickBagIndex("keyLine", D.keyLines.length);
-    /* 1段目→2段目でイカサマ指摘解禁、2段目→3段目で気分変化の予告 */
-    var stageLineKind = locks === 1 ? "calloutUnlockLines"
-      : locks === 2 ? "stage3UnlockLines" : null;
-    var stageLineIdx = stageLineKind
-      ? pickBagIndex(stageLineKind, D[stageLineKind].length) : 0;
-    await speak(function(){
-      return D.keyLines[keyLineIdx] +
-        (stageLineKind ? "\n" + D[stageLineKind][stageLineIdx] : "");
-    }, { expr: locks >= 3 ? "shy" : "pout", waitClick: true });
+    var keyPicked = pickResultLine("key", relBefore);
+    await speak(function(){ return resultLineText(keyPicked); },
+      { expr: locks >= 3 ? "shy" : relBefore === 1 ? "surprise" : "pout", waitClick: true });
+    /* 段が上がる瞬間の幕間：態度の変化を見せてから、ルール解禁を伝える。
+       1段目→2段目でイカサマ指摘解禁、2段目→3段目で気分変化の予告 */
+    if (locks === 1 || locks === 2){
+      var relIdx = locks - 1;
+      var interludeIdx = pickBagIndex("relInterlude." + relIdx,
+        D.relInterludeLines[relIdx].length);
+      var stageLineKind = locks === 1 ? "calloutUnlockLines" : "stage3UnlockLines";
+      var stageLineIdx = pickBagIndex(stageLineKind, D[stageLineKind].length);
+      playStageFx("rel");
+      await speak(function(){
+        return D.relInterludeLines[relIdx][interludeIdx] + "\n" +
+          D[stageLineKind][stageLineIdx];
+      }, { expr: locks === 1 ? "pout" : "shy", waitClick: true });
+    }
     if (locks >= 3){
       /* 結果表示の後はクリアエンド画面へ。本音はそこで彼女の台詞として出す */
       showEndScreen({
@@ -4684,23 +5186,24 @@ openBtn.addEventListener("click", async function(){
   } else if (content === "empty"){
     revealLineKind = "revealSmug";
     revealLineIdx = pickBagIndex("revealSmug", D.revealSmug.length);
-    /* 空：メイン画像の笑いの表情と台詞で見せる */
-    setExpression("laugh");
+    /* 空：笑いの表情。3段目では柔らかく、終わりが延びるのを喜ぶ温度に */
+    setExpression(locks >= 2 ? "shy" : "laugh");
     showReveal(spot);
     playStageFx("empty", spot);
     poseImg.classList.add("empty-sink");
     beep(240, 0.2, "sine", 0.05);
     setPhasePlain("phaseEmpty");
     await skippableWait(520);
-    var emptyLineIdx = pickBagIndex("emptyLine", D.emptyLines.length);
-    await speak(function(){ return D.emptyLines[emptyLineIdx]; }, { expr: "laugh", waitClick: true });
+    var emptyPicked = pickResultLine("empty", stage());
+    await speak(function(){ return resultLineText(emptyPicked); },
+      { expr: locks >= 2 ? "shy" : "laugh", waitClick: true });
     setPhaseText("phaseEmptyNext", locks, hearts);
     showNextButton("next", false);
   } else {
     revealLineKind = "revealSmug";
     revealLineIdx = pickBagIndex("revealSmug", D.revealSmug.length);
-    /* 罠：メイン画像の笑いの表情と台詞で見せる */
-    setExpression("laugh");
+    /* 罠：笑いの表情。3段目では心配が勝って、少し困った顔に */
+    setExpression(locks >= 2 ? "pout" : "laugh");
     showReveal(spot);
     hearts--; updateHUD();
     var lostHeart = $("heartIcons").children[hearts];
@@ -4718,10 +5221,11 @@ openBtn.addEventListener("click", async function(){
     beep(140, 0.35, "sawtooth", 0.035, 0.12);
     setPhasePlain("phaseTrap");
     await skippableWait(420);
-    var flavor = pickBagIndex("trapFlavor", D.trapFlavors.length),
-      trapLineIdx = pickBagIndex("trapLine", D.trapLines.length);
-    await speak(function(){ return D.trapFlavors[flavor] + D.trapLines[trapLineIdx]; },
-      { expr: "laugh", waitClick: true });
+    var flavor = pickBagIndex("trapFlavor", D.trapFlavors.length);
+    var trapPicked = pickResultLine("trap", stage());
+    await speak(function(){
+      return D.trapFlavors[flavor] + resultLineText(trapPicked);
+    }, { expr: locks >= 2 ? "pout" : "laugh", waitClick: true });
     if (hearts <= 0){
       /* 結果表示の後はバッドエンド画面へ。「また明日ね」はそこで出す */
       showEndScreen({
@@ -4740,6 +5244,7 @@ var nextBtnKind = null;
 function showNextButton(kind, reset){
   nextBtnKind = kind;
   nextRoundBtn.textContent = t(kind === "again" ? "playAgain" : "nextRound");
+  openBtn.classList.add("hidden");
   nextRoundBtn.classList.remove("hidden");
   var revealNext = $("revealNextBtn");
   revealNext.textContent = nextRoundBtn.textContent;
@@ -4776,6 +5281,8 @@ function renderCollection(){
   var complete = $("collectionComplete");
   complete.textContent = t("collectionComplete");
   complete.classList.toggle("show", count >= HONNE_TOTAL);
+  document.querySelector(".collection-head")
+    .classList.toggle("complete", count >= HONNE_TOTAL);
   $("collectionBackBtn").textContent =
     t(collectionReturnTo === "end" ? "collectionBackToEnd" : "endBackToTitle");
   var grid = $("collectionGrid");
@@ -4784,11 +5291,18 @@ function renderCollection(){
     var collected = honneCollection.indexOf(i) >= 0;
     var card = document.createElement("li");
     card.className = "honne-card " + (collected ? "collected" : "locked") +
-      (i === collectionHighlight ? " highlight" : "");
+      (i === collectionHighlight ? " highlight" : "") +
+      (i === collectionHighlight && endState && endState.honneNew ? " is-new" : "");
     var no = document.createElement("span");
     no.className = "honne-no";
     no.textContent = t("collectionNo")(i + 1);
     card.appendChild(no);
+    /* 収集済みは開いた錠前（金の傾き）、未収集は閉じた錠前 */
+    var lockIco = document.createElement("span");
+    lockIco.className = "honne-lock-ico";
+    lockIco.setAttribute("aria-hidden", "true");
+    lockIco.innerHTML = lockSVG();
+    card.appendChild(lockIco);
     if (i === collectionHighlight){
       var badge = document.createElement("span");
       badge.className = "new-badge";
@@ -4909,11 +5423,20 @@ function renderEndScreen(){
   $("endTitle").textContent = t(clear ? "endClearTitle" : "endBadTitle");
   var meta = $("endHonneMeta");
   meta.classList.toggle("show", clear);
+  /* 新規本音は鍵穴が開く演出で、コンプリートは金の特別表示で祝う */
+  var honneComplete = clear && honneCollection.length >= HONNE_TOTAL;
+  var unlockBox = $("endHonneUnlock");
+  unlockBox.classList.toggle("show", clear && (endState.honneNew || honneComplete));
+  unlockBox.classList.toggle("is-complete", honneComplete);
   if (clear){
     $("endHonneNo").textContent = t("collectionNo")(endState.honneIdx + 1);
     $("endNewBadge").style.display = endState.honneNew ? "" : "none";
     $("endCollectionRate").textContent =
       t("endCollectionRate")(honneCollection.length, HONNE_TOTAL);
+    $("endHonneUnlockTitle").textContent =
+      t(honneComplete ? "honneCompleteTitle" : "honneNewTitle");
+    $("endHonneUnlockSub").textContent =
+      t(honneComplete ? "honneCompleteSub" : "honneNewSub");
   }
   $("endLine").textContent = clear
     ? D.honne[endState.honneIdx]
@@ -5003,6 +5526,7 @@ async function nextRound(){
   /* 読み方解説は練習ラウンドと第1錠の間だけ。第2錠以降は事実だけ */
   roundGuide = tutorial || locks === 0 || roundCount === 2;
   nextRoundBtn.classList.add("hidden");
+  openBtn.classList.remove("hidden");
   hideGuide();
   hideReveal();
   contents = shuffle(["key", "empty", "trap"]);
@@ -5022,8 +5546,7 @@ async function nextRound(){
   stageBox.classList.remove("mood-careless", "mood-guarded", "mood-clingy",
     "glance-left", "glance-right", "glance-hair", "idle-tilt", "freeze");
   stageBox.classList.add("mood-" + mood);
-  stageBox.setAttribute("data-rel", String(locks));
-  dialogueBox.classList.toggle("rel-late", locks >= 2);
+  applyRelationship();
   lastInteractAt = Date.now();
   renderClueToggle();
   /* 開示画像を解除し、このラウンドの気分の表情（欠伸／警戒／甘え）で始める */
