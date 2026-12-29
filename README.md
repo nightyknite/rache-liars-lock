@@ -6,7 +6,7 @@
 
 [English README](README.en.md)
 
-![RACHE：LIAR'S LOCK タイトル画面](docs/title.svg)
+![RACHE：LIAR'S LOCK タイトル画面](docs/screenshot-title.svg)
 
 ## モード
 
@@ -57,7 +57,7 @@ RACHEは3か所に何かを隠しています。
 
 開けた後は、3か所すべての中身、そのラウンドの気分、各手がかりが気分のルール通りだったかがネタバレされます。外れた理由が分かり、彼女の癖を覚えて次に活かせます。
 
-![RACHEの表情差分](docs/expressions.svg)
+![プレイ画面](docs/screenshot-game.svg)
 
 ## キャラクター：RACHE（ラチェ）
 

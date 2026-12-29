@@ -6,7 +6,7 @@ A face-to-face psychological browser game against RACHE, a dark-punk girl. She h
 
 [日本語版 README](README.md)
 
-![RACHE: LIAR'S LOCK title screen](docs/title.svg)
+![RACHE: LIAR'S LOCK title screen](docs/screenshot-title.svg)
 
 ## Story
 
@@ -61,7 +61,7 @@ Her reactions are tendencies, not guarantees. Repeating the same action makes he
 
 After the reveal, the game shows all three places, her mood that round, and whether each clue followed her mood's rules. You can learn why you missed, pick up on her habits, and use them next time.
 
-![RACHE expression sheet](docs/expressions.svg)
+![Gameplay screen](docs/screenshot-game.svg)
 
 ## Character: RACHE
 
