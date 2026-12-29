@@ -8,6 +8,13 @@ A face-to-face psychological browser game against RACHE, a dark-punk girl. She h
 
 ![RACHE: LIAR'S LOCK title screen](docs/title.svg)
 
+## Modes
+
+- **STORY MODE**: Seven days of games with RACHE, uncovering her secrets and true feelings. She remembers how you play and adapts to your habits. Autosaves, resumes mid-story, and branches into four endings.
+- **QUICK PLAY**: Open the three stages of her heart's lock in a short session.
+- **COLLECTION / RECORDS**: 20 confessions to collect, plus records and 10 achievements.
+- Three difficulty levels: EASY / NORMAL / HARD.
+
 ## Rules
 
 RACHE hides something in three places:
