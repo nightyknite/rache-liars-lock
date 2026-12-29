@@ -1582,9 +1582,28 @@
   .choice-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #000; }
   .callout-pick-note{ display:none; margin:8px 0 0; padding:9px 11px; background:rgba(242,179,61,.16); border:2px solid var(--gold); border-radius:8px; font-size:.9rem; font-weight:700; line-height:1.55; }
   .callout-pick-note.show{ display:block; }
-  .callout-pick-note button{ margin-left:8px; min-height:36px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; background:#2b1550; color:#fff; border:2px solid #000; border-radius:6px; padding:4px 12px; }
-  .clue-list li.pickable{ cursor:pointer; outline:2px dashed rgba(242,179,61,.75); outline-offset:2px; border-radius:6px; }
+  /* キャンセルは説明文の下に全幅で固定。リストが長くても常に見えて押せる */
+  .callout-pick-note .callout-cancel-btn{ display:block; width:100%; margin-top:9px; min-height:48px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1rem; letter-spacing:.08em; background:#2b1550; color:#fff; border:3px solid #000; border-radius:6px; padding:8px 12px; box-shadow:0 3px 0 #000; }
+  .callout-pick-note .callout-cancel-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #000; }
+  .clue-list li.pickable{ cursor:pointer; outline:2px dashed rgba(242,179,61,.75); outline-offset:2px; border-radius:6px; min-height:48px; padding-top:9px; padding-bottom:9px; padding-right:8px; margin:5px 0; }
   .clue-list li.pickable:hover,.clue-list li.pickable:focus{ background:rgba(242,179,61,.28); }
+  /* 手がかりシート自体の閉じるボタン（スマホのみ表示）。
+     シートが下部のトグルボタンを覆っても、ここから必ず閉じられる */
+  .clues-close-btn{ display:none; margin-left:auto; min-width:48px; min-height:48px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.15rem; line-height:1; color:#fff; background:var(--red-d); border:3px solid #000; border-radius:6px; box-shadow:0 3px 0 #000; }
+  .clues-close-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #000; }
+  /* シート内はヘッダーと指摘案内（キャンセル含む）を固定し、手がかりリストだけスクロール */
+  .clues-head{ flex:0 0 auto; }
+  .callout-pick-note{ flex:0 0 auto; }
+  .clue-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  @media (max-width:899px){
+    .clues-close-btn{ display:block; }
+    /* シートが画面を覆い尽くさない高さに制限し、内部はリストだけスクロール */
+    .side-left{ max-height:min(78dvh, calc(100dvh - 64px)); }
+    .clues{ min-height:0; }
+    /* 指摘選択中は解説とネタバレ再表示を引っ込め、選択肢とキャンセルに高さを回す */
+    #gameScreen.callout-picking .side-left .guide-note.show{ display:none; }
+    #gameScreen.callout-picking #revealReopenBtn.show{ display:none; }
+  }
   .clue-list li.verified-true{ opacity:.92; }
   .clue-tag.verified{ background:#2e7d5b; color:#fff; }
   /* 行動ボタンは名前中心。説明はホバー／フォーカス時とタイトル属性で */
@@ -1719,6 +1738,7 @@
         <div class="clues-head">
           <span class="clues-title" id="cluesTitle">手がかり</span>
           <span class="clues-sub" id="cluesSub"></span>
+          <button class="clues-close-btn" id="cluesCloseBtn" type="button" aria-label="手がかりを閉じる">×</button>
         </div>
         <p class="callout-pick-note" id="calloutPickNote" aria-live="polite"></p>
         <ul class="clue-list" id="clueList"></ul>
@@ -5701,11 +5721,27 @@ function renderClueToggle(){
     : (currentGuide ? t(currentGuide.labelKey) + "・" + t("cluesTitle") : t("clueToggleOpen"));
   btn.classList.toggle("has-guide", !!currentGuide && !open);
   btn.setAttribute("aria-expanded", open ? "true" : "false");
+  $("cluesCloseBtn").setAttribute("aria-label", t("clueToggleClose"));
 }
 $("clueToggleBtn").addEventListener("click", function(){
+  /* 指摘選択中にシートを閉じたら、選択状態も一緒に解除する（行き止まり防止） */
+  if (calloutPicking && $("gameScreen").classList.contains("clues-open")){
+    cancelCalloutPick();
+    return;
+  }
   $("gameScreen").classList.toggle("clues-open");
   renderClueToggle();
   sfx($("gameScreen").classList.contains("clues-open") ? "select" : "back");
+});
+/* スマホではシートが下部のトグルを覆うため、シート内の×でも必ず閉じられる */
+$("cluesCloseBtn").addEventListener("click", function(){
+  if (calloutPicking){
+    cancelCalloutPick();
+    return;
+  }
+  $("gameScreen").classList.remove("clues-open");
+  renderClueToggle();
+  sfx("back");
 });
 $("guideSkipBtn").addEventListener("click", function(){
   sfx("back");
@@ -7321,19 +7357,26 @@ function startCalloutPick(){
   note.appendChild(document.createTextNode(storyText("calloutPickNote")));
   var cancel = document.createElement("button");
   cancel.type = "button";
+  cancel.className = "callout-cancel-btn";
   cancel.textContent = storyText("calloutCancel");
   cancel.addEventListener("click", function(){ cancelCalloutPick(); });
   note.appendChild(cancel);
   note.classList.add("show");
   $("gameScreen").classList.add("clues-open");
+  $("gameScreen").classList.add("callout-picking");
   renderClueToggle();
   renderClues();
+  clueList.scrollTop = 0;
   updateButtons();
 }
 function cancelCalloutPick(){
   if (!calloutPicking) return;
   calloutPicking = false;
   $("calloutPickNote").classList.remove("show");
+  /* シートを閉じて行動・決定ボタンを必ず操作可能に戻す */
+  $("gameScreen").classList.remove("clues-open");
+  $("gameScreen").classList.remove("callout-picking");
+  renderClueToggle();
   renderClues();
   updateButtons();
   sfx("back");
@@ -7344,6 +7387,10 @@ async function resolveCalloutPick(idx){
   if (!isSuspectable(clue)) return;
   calloutPicking = false;
   $("calloutPickNote").classList.remove("show");
+  /* 指摘が決まったらシートを閉じ、顔と台詞とボタンを見せる */
+  $("gameScreen").classList.remove("clues-open");
+  $("gameScreen").classList.remove("callout-picking");
+  renderClueToggle();
   calloutUsed = true;
   busy = true;
   spendAction("callout");
@@ -8545,6 +8592,7 @@ async function nextRound(){
   resetClues();
   clearStageFx();
   $("gameScreen").classList.remove("clues-open");
+  $("gameScreen").classList.remove("callout-picking");
   stageBox.classList.remove("mood-careless", "mood-guarded", "mood-clingy",
     "glance-left", "glance-right", "glance-hair", "idle-tilt", "freeze");
   stageBox.classList.add("mood-" + mood);
