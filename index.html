@@ -1893,6 +1893,144 @@
   .big-btn:hover{ transform:none; box-shadow:0 6px 0 #000; }
   /* 手がかりが多いとき、リストの行が縮んで重ならずスクロールするように */
   .clue-list{ grid-auto-rows:max-content; align-content:start; }
+
+  /* ============================================================
+     ボタンの色の役割統一（ベストプラクティス対応）
+     地色は深紫1色に統一し、区別はアイコンと名前で行う。
+     強調色は鍵の金1色だけ。決定・選択中・推奨にだけ使う。
+     押せる／押せないは色だけでなく明度・影・印でも分ける。
+     ボタンの位置・順番・大きさは変えない。
+     ============================================================ */
+  :root{
+    --btn-base:linear-gradient(180deg,#6a4fa3,#46306f);
+    --btn-base-hover:linear-gradient(180deg,#7a5db5,#51387e);
+    --btn-sunken:linear-gradient(180deg,#2c1e47,#211433);
+    --btn-primary:linear-gradient(180deg,#ffd166,#f2b33d);
+    --btn-primary-ink:#2b1800;
+  }
+  /* 行動ボタン5つ：同じ地色。アイコンと名前で区別する */
+  .act-btn, #feintBtn, #askBtn, #provokeBtn, #waitBtn, #calloutBtn{
+    background:var(--btn-base); color:#fff;
+    border:3px solid #000; box-shadow:0 5px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s, background .12s;
+  }
+  .act-btn .act-ico, #calloutBtn .act-ico{ color:#fff; }
+  .act-btn small, #calloutBtn small{ color:#efe7ff; opacity:1; }
+  /* 押せる印：右上の白い点。色に頼らない状態表示 */
+  .act-btn::before{
+    content:""; position:absolute; top:8px; right:8px; z-index:1;
+    width:10px; height:10px; border-radius:50%;
+    background:#f4ecff; border:2px solid #000;
+    box-shadow:0 1px 0 rgba(0,0,0,.55);
+  }
+  /* 押せない：沈んだ地色＋影なし＋空洞の印。理由（説明文）は常時表示のまま */
+  .act-btn:disabled, #feintBtn:disabled, #askBtn:disabled,
+  #provokeBtn:disabled, #waitBtn:disabled, #calloutBtn:disabled{
+    background:var(--btn-sunken); color:#cbbce6;
+    box-shadow:0 1px 0 #000, inset 0 0 0 1px rgba(201,184,232,.16);
+    filter:none; cursor:not-allowed;
+  }
+  .act-btn:disabled::before{
+    background:transparent; border-color:rgba(201,184,232,.55); box-shadow:none;
+  }
+  .act-btn:disabled .act-ico, #calloutBtn:disabled .act-ico{ color:#9d8ab8; }
+  .act-btn:disabled small{ color:#b7a6d6; }
+  /* 指摘が使える時だけ金の枠と金の点（推奨表示） */
+  #calloutBtn.ready{ outline:3px solid var(--gold); outline-offset:2px; }
+  #calloutBtn.ready::before{ background:var(--gold); }
+  #calloutBtn.ready::after{ content:none; }
+  .tutorial-highlight{ outline:3px dashed var(--gold) !important; outline-offset:2px; }
+
+  /* 大ボタン共通：地色は行動ボタンと同じ深紫 */
+  .big-btn{
+    background:var(--btn-base); color:#fff;
+    box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s, background .12s;
+  }
+  /* 主役だけ金の無地：タイトルのSTORY、決定、次のラウンド、再戦 */
+  .title-actions .story-btn, #openBtn, #nextRoundBtn, #revealNextBtn, #endReplayBtn{
+    background:var(--btn-primary); color:var(--btn-primary-ink);
+    box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  /* タイトルの脇役はすべて地色に揃える */
+  .title-actions .quick-btn, .title-actions .howto-btn,
+  .title-actions .collection-btn, .title-actions .records-btn,
+  .title-actions .settings-title-btn,
+  .end-collection-btn, .end-records-btn, .end-title-btn,
+  .collection-back .big-btn, .records-back .big-btn{
+    background:var(--btn-base); color:#fff;
+  }
+  /* 決定がまだ押せない間は沈んだ地色。選んだ瞬間に金へ変わって主役になる */
+  #openBtn:disabled, .big-btn:disabled{
+    background:var(--btn-sunken); color:#cbbce6;
+    box-shadow:0 1px 0 #000, inset 0 0 0 1px rgba(201,184,232,.16);
+    filter:none; cursor:not-allowed;
+  }
+  /* 手がかり・ネタバレ再表示も地色に揃え、案内がある時だけ金の点 */
+  #clueToggleBtn, #revealReopenBtn{
+    background:var(--btn-base); color:#fff;
+    box-shadow:0 4px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+  }
+  #clueToggleBtn.has-guide{ background:var(--btn-base); color:#fff; }
+
+  /* ホバー／フォーカス／押下：位置は動かさず、明るさと枠で反応する */
+  @media (hover:hover){
+    .act-btn:hover:not(:disabled), .big-btn:hover:not(:disabled),
+    .choice-btn:hover, #clueToggleBtn:hover, #revealReopenBtn:hover{
+      filter:brightness(1.13);
+      box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.42);
+    }
+    .act-btn:hover:not(:disabled){ box-shadow:0 5px 0 #000, inset 0 0 0 2px rgba(255,255,255,.42); }
+  }
+  .act-btn:focus-visible, .big-btn:focus-visible, .choice-btn:focus-visible,
+  #clueToggleBtn:focus-visible, #revealReopenBtn:focus-visible{
+    outline:3px solid var(--gold); outline-offset:3px;
+  }
+  .act-btn:active:not(:disabled), .choice-btn:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 #000, inset 0 0 0 2px rgba(255,255,255,.30);
+  }
+  .big-btn:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #000, inset 0 0 0 2px rgba(255,255,255,.30);
+  }
+
+  /* 会話選択肢：台詞ウィンドウのすぐ上に重ねて出し、視線移動なしで気付ける */
+  .dialogue-wrap{ position:relative; flex:0 0 auto; z-index:9; }
+  .choice-panel{ display:none; }
+  .choice-panel.show{
+    position:absolute; z-index:20; left:50%; right:auto; top:auto;
+    bottom:calc(100% + 12px); transform:translateX(-50%);
+    width:min(580px,100%); margin:0; padding:12px;
+    background:rgba(16,5,32,.97); border:3px solid var(--gold); border-radius:10px;
+    box-shadow:0 6px 0 #000, 0 16px 36px rgba(0,0,0,.55);
+    animation:choiceIn .28s ease;
+  }
+  /* 台詞へ向かう小さな矢印 */
+  .choice-panel.show::after{
+    content:""; position:absolute; left:50%; bottom:-11px;
+    width:16px; height:16px; transform:translateX(-50%) rotate(45deg);
+    background:rgba(16,5,32,.97);
+    border-right:3px solid var(--gold); border-bottom:3px solid var(--gold);
+  }
+  @keyframes choiceIn{
+    from{ opacity:0; transform:translate(-50%,12px) scale(.98); }
+    to{ opacity:1; transform:translate(-50%,0) scale(1); }
+  }
+  .choice-panel .choice-label{ color:var(--gold); }
+  .choice-btn{
+    background:var(--btn-base); color:#fff;
+    border:3px solid #000; box-shadow:0 4px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s;
+  }
+  @media (max-width:899px){
+    .choice-panel.show{ width:100%; bottom:calc(100% + 10px); padding:10px; }
+    .choice-btn{ min-height:48px; font-size:.95rem; padding:9px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .choice-panel.show{ animation:none; }
+  }
+  body.reduce-motion .choice-panel.show{ animation:none !important; }
 </style>
 </head>
 <body>
@@ -2036,10 +2174,13 @@
           <div id="spots"></div>
         </div>
       </div>
-      <div class="dialogue" id="dialogueBox" role="button" aria-label="台詞を進める">
-        <div class="name-tag">RACHE</div>
-        <div id="dialogueText" aria-live="polite"></div>
-        <div class="next-hint" id="nextHint">つぎへ ▸</div>
+      <div class="dialogue-wrap">
+        <div class="choice-panel" id="choicePanel" role="group" aria-label="選択肢"></div>
+        <div class="dialogue" id="dialogueBox" role="button" aria-label="台詞を進める">
+          <div class="name-tag">RACHE</div>
+          <div id="dialogueText" aria-live="polite"></div>
+          <div class="next-hint" id="nextHint">つぎへ ▸</div>
+        </div>
       </div>
     </div>
 
@@ -2049,7 +2190,6 @@
         <span id="actionLabel">行動 あと3回</span>
         <span id="actionPips"></span>
       </div>
-      <div class="choice-panel" id="choicePanel" role="group" aria-label="選択肢"></div>
       <div class="actions" id="actions">
         <button class="act-btn" id="feintBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 24c6-9 13-13 18-13s12 4 18 13c-6 9-13 13-18 13S12 33 6 24Z"/><circle cx="24" cy="24" r="6.5"/></g></svg></span><span id="feintName">選ぶふりをする</span><small id="feintDesc"></small></button>
         <button class="act-btn" id="askBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="24" cy="17" r="8"/><path d="M19 23l-3 17h16l-3-17"/><circle cx="24" cy="17" r="2.6" fill="currentColor"/></g></svg></span><span id="askName">質問する</span><small id="askDesc"></small></button>
@@ -8166,6 +8306,7 @@ function showChoices(options){
   return new Promise(function(resolve){
     choicePending = true;
     var panel = $("choicePanel");
+    panel.setAttribute("aria-label", storyText("choiceLabel"));
     panel.innerHTML = "";
     var label = document.createElement("div");
     label.className = "choice-label";
@@ -8188,6 +8329,9 @@ function showChoices(options){
     });
     panel.classList.add("show");
     updateButtons();
+    /* キーボードでもそのまま選べるよう、最初の選択肢へフォーカスを移す */
+    var first = panel.querySelector(".choice-btn");
+    if (first) first.focus({ preventScroll: true });
   });
 }
 async function enterStoryDay(withIntro, decayAdapt){
