@@ -2031,6 +2031,126 @@
     .choice-panel.show{ animation:none; }
   }
   body.reduce-motion .choice-panel.show{ animation:none !important; }
+
+  /* ============================================================
+     文字量削減：段階的開示／ツールチップ／はみ出し防止
+     行動ボタンは名前＋アイコン＋（押せない理由だけ）。
+     説明は「？」タップ／長押し／ホバーの吹き出しで出す。
+     ============================================================ */
+  .act-wrap{ position:relative; display:flex; min-width:0; }
+  .actions .act-wrap{ flex:1 1 0; min-height:0; }
+  .act-wrap .act-btn{
+    flex:1 1 auto; width:100%; height:100%; min-height:56px;
+    padding-right:44px; font-size:.97rem; overflow-wrap:anywhere;
+  }
+  .act-btn .act-name{ min-height:0; line-height:1.3; overflow-wrap:anywhere; }
+  .act-btn small.act-reason{
+    display:block; min-height:1.35em; margin-top:2px;
+    font-size:.74rem; line-height:1.35; font-weight:700;
+    overflow-wrap:anywhere;
+  }
+  /* 押せる印の点は「？」と重ならない位置へ */
+  .act-btn::before{ top:7px; right:46px; }
+  .act-help{
+    position:absolute; right:7px; top:50%; transform:translateY(-50%);
+    width:32px; height:32px; padding:0; z-index:3; cursor:pointer;
+    display:grid; place-items:center;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1rem; line-height:1;
+    color:#efe7ff; background:rgba(10,2,22,.55);
+    border:2px solid rgba(244,236,255,.65); border-radius:50%;
+  }
+  .act-help:hover, .act-help:focus-visible, .act-help[aria-expanded="true"]{
+    background:var(--gold); color:#231200; border-color:#000; outline:none;
+  }
+  #actTip{
+    position:fixed; z-index:90; display:none;
+    width:max-content; max-width:min(300px,86vw);
+    background:rgba(16,5,32,.98); color:var(--ink);
+    border:3px solid var(--gold); border-radius:10px;
+    box-shadow:0 6px 0 #000, 0 16px 36px rgba(0,0,0,.55);
+    padding:10px 13px 11px; font-size:.9rem; line-height:1.6;
+    overflow-wrap:anywhere; pointer-events:none;
+  }
+  #actTip.show{ display:block; }
+  #actTip .tip-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    color:var(--gold); letter-spacing:.06em; margin-bottom:2px;
+  }
+  /* 手がかり：副題は短い札だけ。空なら場所も取らない */
+  .clues-sub:empty{ display:none; }
+  .clue-list li{ overflow-wrap:anywhere; }
+  /* 進行ガイドは短文1つ。2行分だけ確保して配置を跳ねさせない */
+  .phase-note{ overflow:hidden; overflow-wrap:anywhere; }
+  /* 選択肢パネルが画面からはみ出さない */
+  .choice-panel.show{ max-height:min(54dvh,440px); overflow-y:auto; }
+  .choice-btn{ overflow-wrap:anywhere; }
+  /* 隠し場所ラベル（ENの結果表示含む）は折り返して切れない */
+  .spot-label{
+    white-space:normal; width:max-content; max-width:min(190px,44vw);
+    text-align:center; line-height:1.3; overflow-wrap:anywhere;
+  }
+  /* 全般のはみ出し防止 */
+  .big-btn{ line-height:1.32; overflow-wrap:anywhere; }
+  .hud .group{ min-width:0; }
+  .game-layout > *, .title-sub-actions > *, .end-actions > *,
+  .collection-grid > *, .records-stats > *, .achievement-list > *,
+  .end-stats > *{ min-width:0; }
+  .howto, .guide-note, .reveal-note, .collection-note, .records-note,
+  .end-line, .end-subline, .end-title, .collection-title, .records-title{
+    overflow-wrap:anywhere;
+  }
+  .settings-pop .vol-row{ grid-template-columns:minmax(70px,92px) minmax(0,1fr) 42px; }
+  .settings-pop .vol-row > span:first-child{ overflow-wrap:anywhere; line-height:1.35; }
+  .settings-pop .motion-row > span{ overflow-wrap:anywhere; }
+  @media (max-width:899px){
+    .actions .act-wrap{ min-height:52px; }
+    .actions.callout-unlocked .act-wrap-callout{ grid-column:1 / -1; height:60px; min-height:60px; }
+    .act-wrap .act-btn{
+      min-height:52px; padding:6px 38px 6px 8px;
+      grid-template-columns:20px 1fr; column-gap:6px;
+      font-size:.88rem; letter-spacing:0;
+    }
+    .act-btn .act-ico{ width:20px; height:20px; }
+    .act-btn .act-name, .act-btn small.act-reason{
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .act-btn small.act-reason{ display:block; font-size:.68rem; min-height:1.35em; }
+    .act-btn::before{ right:36px; }
+    .act-help{ width:30px; height:30px; right:5px; font-size:.92rem; }
+    .phase-note{ height:auto; min-height:1.42em; }
+    /* 台詞は2〜3行分だけ。浮いた高さは主画像へ */
+    .dialogue{ height:140px; }
+  }
+  @media (max-width:899px) and (max-height:780px){
+    .actions .act-wrap{ min-height:50px; }
+  }
+  @media (max-width:899px) and (min-height:780px){
+    .actions .act-wrap{ min-height:56px; }
+    .actions.callout-unlocked .act-wrap-callout{ height:60px; min-height:60px; }
+    .dialogue{ height:146px; }
+  }
+  @media (max-width:899px) and (max-height:700px){
+    .actions .act-wrap{ min-height:46px; }
+    .actions.callout-unlocked .act-wrap-callout{ height:58px; min-height:58px; }
+    .act-wrap .act-btn{ min-height:46px; }
+    .phase-note{ display:none; }
+    .dialogue{ height:128px; }
+  }
+  .title-sub-actions .big-btn{ letter-spacing:.02em; }
+  @media (max-width:759px){
+    .title-actions .big-btn{ font-size:1rem; letter-spacing:.05em; }
+    .title-actions .story-btn, .title-actions .quick-btn{ font-size:1.02rem; }
+    .title-sub-actions .big-btn{ font-size:.82rem; letter-spacing:.01em; padding:11px 4px; }
+  }
+  @media (max-width:380px){
+    .sound-btn, .settings-btn{ font-size:.66rem; padding:4px 5px; }
+    .act-wrap .act-btn{
+      padding:6px 36px 6px 7px; grid-template-columns:18px 1fr;
+      column-gap:5px; font-size:.82rem;
+    }
+    .act-btn .act-ico{ width:18px; height:18px; }
+    .act-btn::before{ right:34px; }
+  }
 </style>
 </head>
 <body>
@@ -2191,11 +2311,11 @@
         <span id="actionPips"></span>
       </div>
       <div class="actions" id="actions">
-        <button class="act-btn" id="feintBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 24c6-9 13-13 18-13s12 4 18 13c-6 9-13 13-18 13S12 33 6 24Z"/><circle cx="24" cy="24" r="6.5"/></g></svg></span><span id="feintName">選ぶふりをする</span><small id="feintDesc"></small></button>
-        <button class="act-btn" id="askBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="24" cy="17" r="8"/><path d="M19 23l-3 17h16l-3-17"/><circle cx="24" cy="17" r="2.6" fill="currentColor"/></g></svg></span><span id="askName">質問する</span><small id="askDesc"></small></button>
-        <button class="act-btn" id="provokeBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M27 4c2 9-8 13-8 22a9 9 0 0 0 18 0c0-5-3-8-5-12-1 4-3 6-5 7 2-6 1-12 0-17Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M14 42h22"/></svg></span><span id="provokeName">挑発する</span><small id="provokeDesc"></small></button>
-        <button class="act-btn" id="waitBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M34 6a18 18 0 1 0 8 26A20 20 0 0 1 34 6Z"/><path fill="currentColor" d="M36 8l1.6 4.4L42 14l-4.4 1.6L36 20l-1.6-4.4L30 14l4.4-1.6Z"/></svg></span><span id="waitName">黙って待つ</span><small id="waitDesc"></small></button>
-        <button class="act-btn" id="calloutBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><circle cx="15" cy="24" r="9"/><path d="M23 24h19M35 24v9M42 24v7"/></g></svg></span><span id="calloutName">イカサマ指摘</span><small id="calloutDesc"></small></button>
+        <div class="act-wrap"><button class="act-btn" id="feintBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 24c6-9 13-13 18-13s12 4 18 13c-6 9-13 13-18 13S12 33 6 24Z"/><circle cx="24" cy="24" r="6.5"/></g></svg></span><span class="act-name" id="feintName">選ぶふりをする</span><small class="act-reason" id="feintDesc"></small></button><button class="act-help" type="button" data-act="feint" aria-expanded="false" aria-label="選ぶふりをするの説明">?</button></div>
+        <div class="act-wrap"><button class="act-btn" id="askBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="24" cy="17" r="8"/><path d="M19 23l-3 17h16l-3-17"/><circle cx="24" cy="17" r="2.6" fill="currentColor"/></g></svg></span><span class="act-name" id="askName">質問する</span><small class="act-reason" id="askDesc"></small></button><button class="act-help" type="button" data-act="ask" aria-expanded="false" aria-label="質問するの説明">?</button></div>
+        <div class="act-wrap"><button class="act-btn" id="provokeBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M27 4c2 9-8 13-8 22a9 9 0 0 0 18 0c0-5-3-8-5-12-1 4-3 6-5 7 2-6 1-12 0-17Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M14 42h22"/></svg></span><span class="act-name" id="provokeName">挑発する</span><small class="act-reason" id="provokeDesc"></small></button><button class="act-help" type="button" data-act="provoke" aria-expanded="false" aria-label="挑発するの説明">?</button></div>
+        <div class="act-wrap"><button class="act-btn" id="waitBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" d="M34 6a18 18 0 1 0 8 26A20 20 0 0 1 34 6Z"/><path fill="currentColor" d="M36 8l1.6 4.4L42 14l-4.4 1.6L36 20l-1.6-4.4L30 14l4.4-1.6Z"/></svg></span><span class="act-name" id="waitName">黙って待つ</span><small class="act-reason" id="waitDesc"></small></button><button class="act-help" type="button" data-act="wait" aria-expanded="false" aria-label="黙って待つの説明">?</button></div>
+        <div class="act-wrap act-wrap-callout"><button class="act-btn" id="calloutBtn" type="button"><span class="act-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><circle cx="15" cy="24" r="9"/><path d="M23 24h19M35 24v9M42 24v7"/></g></svg></span><span class="act-name" id="calloutName">イカサマ指摘</span><small class="act-reason" id="calloutDesc"></small></button><button class="act-help" type="button" data-act="callout" aria-expanded="false" aria-label="イカサマ指摘の説明">?</button></div>
       </div>
       <button class="big-btn" id="openBtn" type="button">隠し場所を選んでね</button>
       <button class="big-btn hidden" id="nextRoundBtn" type="button">次のラウンドへ</button>
@@ -2299,6 +2419,8 @@
   </section>
 </div>
 
+<div id="actTip" role="tooltip" aria-hidden="true"><div class="tip-title" id="actTipTitle"></div><div id="actTipBody"></div></div>
+
 <div id="achievementToasts" aria-live="polite"></div>
 
 <div id="unlockOverlay" aria-hidden="true">
@@ -2323,9 +2445,9 @@ var JA_DATA = {
   contentNames: { key: "鍵", empty: "空", trap: "罠" },
   moodNames: { careless: "油断", guarded: "警戒", clingy: "甘え" },
   moodRules: {
-    careless: "気が緩んでいて、反応が素直に出る。視線は鍵へ、挑発で避けるのは鍵、選ぶふりで止めるのも鍵。",
-    guarded: "身構えていて、視線はわざと鍵を外す。挑発で避けるのは鍵だが、選ぶふりで止めるのは罠への誘い込み。",
-    clingy: "距離が近くて、心配している。視線は鍵へ向くが、挑発で避けるのも選ぶふりで止めるのも罠（開けさせたくない）。"
+    careless: "視線→鍵／挑発で避ける→鍵／選ぶふりで止める→鍵",
+    guarded: "視線は鍵を外す／挑発で避ける→鍵／選ぶふりで止める→罠",
+    clingy: "視線→鍵／挑発で避ける→罠／選ぶふりで止める→罠"
   },
   /* ラウンド開始時の様子。気分ごとに確定で分かる手がかりを1つ含む */
   moodIntros: {
@@ -2959,9 +3081,9 @@ var EN_DATA = {
   contentNames: { key: "Key", empty: "Empty", trap: "Trap" },
   moodNames: { careless: "Careless", guarded: "Guarded", clingy: "Clingy" },
   moodRules: {
-    careless: "Loose and drowsy, her reactions come out straight. Her eyes go to the key, she avoids the key when provoked, and she stops a fake pick on the key.",
-    guarded: "On guard, her eyes deliberately avoid the key. She still avoids the key when provoked, but stopping a fake pick is a lure toward the trap.",
-    clingy: "Close and worried about you. Her eyes go to the key, but she avoids the trap when provoked and stops a fake pick on the trap — she doesn't want you hurt."
+    careless: "Eyes → key / avoids → key / stops a fake pick → key",
+    guarded: "Eyes avoid the key / avoids → key / stops a fake pick → trap",
+    clingy: "Eyes → key / avoids → trap / stops a fake pick → trap"
   },
   moodIntros: {
     careless: [
@@ -3597,48 +3719,40 @@ ja: {
   soundOn: "音 ON", soundOff: "音 OFF",
   logoAlt: "RACHE ロゴ", titleAlt: "大きな歯車に腰掛けて頬杖をつくRACHEの全身", poseAlt: "RACHE",
   subtitle: "ラチェと嘘つきの鍵",
-  protoNote: "なくしものをした夜、鍵穴の向こうで。嘘つきの管理人と、3つの隠し場所。",
+  protoNote: "鍵穴の向こうで、嘘つきの管理人と3つの隠し場所。",
   howtoBtn: "遊び方", howtoBtnClose: "遊び方を閉じる",
   howtoHtml:
     '<h2>勝ち方</h2>' +
-    '<p>なくしものをした人が、眠りの中でたどり着く部屋がある。鍵穴の向こう側。RACHEは、誰かがなくした鍵を預かる<b>管理人</b>で、鍵は本当に必要な人にしか渡せない決まりらしい。だから彼女は嘘と反応で、あんたを見極めている。</p>' +
-    '<p>RACHEが<b>金の鍵</b>を自分の体に隠した。隠し場所は<b>右手・左手・髪の中</b>の3か所で、1か所に鍵、1か所は空、1か所は<span class="trap-word"><b>罠</b></span>（画鋲やびっくり虫のいたずら）。鍵を当てると心の錠前が1段開き、<b>3段</b>開けたらRACHEの本音が聞ける。空ならミス、罠ならハートが1つ減って、ハートが0になると終了。</p>' +
-    '<h2>1ラウンドの流れ</h2>' +
-    '<ul><li>まずRACHEの<b>様子</b>を見る。ラウンドごとに彼女の気分が違い、反応の意味が変わる</li>' +
-    '<li>隠し場所を1つ選ぶ（選ぶだけでは開かない）</li>' +
-    '<li><b>行動を合計3回まで</b>使って、反応や発言を集める</li>' +
-    '<li>様子と手がかりを合わせて、一番鍵らしい場所を開ける。<b>行動を1回だけ使って当てればハートが1回復</b>するので、探り続けるか早く開けるかも判断</li></ul>' +
-    '<h2>気分で変わる反応の意味</h2>' +
-    '<p>気分の名前は開けた後のネタバレまで出ない。開始時の様子から読んでね。</p>' +
+    '<p>鍵は<b>右手・左手・髪の中</b>のどこか。残りは空と<span class="trap-word"><b>罠</b></span>。鍵を3回当てると本音が聞ける。罠でハート−1、0で終了。</p>' +
+    '<h2>流れ</h2>' +
+    '<ul><li>RACHEの<b>様子</b>を見る（気分で反応の意味が変わる）</li>' +
+    '<li>場所を選ぶ（選ぶだけでは開かない）</li>' +
+    '<li><b>行動3回まで</b>で手がかりを集める</li>' +
+    '<li>一番鍵らしい場所を開ける。行動1回だけで当てると<b>ハート+1</b></li></ul>' +
+    '<h2>様子と反応</h2>' +
     '<div class="mood-table">' +
-    '<div class="mood-row"><span class="mood-look">欠伸して、気が緩んでいる様子</span><br>視線は<b>鍵</b>へ <span class="arrow">／</span> 挑発で避けるのは<b>鍵</b> <span class="arrow">／</span> 選ぶふりで止めるのは<b>鍵</b></div>' +
-    '<div class="mood-row"><span class="mood-look">身構えて、目つきが鋭い様子</span><br>視線は<b>わざと鍵を外す</b> <span class="arrow">／</span> 挑発で避けるのは<b>鍵</b> <span class="arrow">／</span> 選ぶふりで止めるのは<span class="trap-word"><b>罠</b></span>への誘い込み</div>' +
-    '<div class="mood-row"><span class="mood-look">距離が近くて、そわそわしている様子</span><br>視線は<b>鍵</b>へ <span class="arrow">／</span> 挑発で避けるのは<span class="trap-word"><b>罠</b></span>（心配している） <span class="arrow">／</span> 選ぶふりで止めるのも<span class="trap-word"><b>罠</b></span></div>' +
+    '<div class="mood-row"><span class="mood-look">欠伸して、気が緩んでいる</span><br>視線→<b>鍵</b>／挑発で避ける→<b>鍵</b>／選ぶふりで止める→<b>鍵</b></div>' +
+    '<div class="mood-row"><span class="mood-look">身構えて、目つきが鋭い</span><br>視線は<b>鍵を外す</b>／挑発で避ける→<b>鍵</b>／選ぶふりで止める→<span class="trap-word"><b>罠</b></span></div>' +
+    '<div class="mood-row"><span class="mood-look">距離が近くて、そわそわ</span><br>視線→<b>鍵</b>／挑発で避ける→<span class="trap-word"><b>罠</b></span>／選ぶふりで止める→<span class="trap-word"><b>罠</b></span></div>' +
     '</div>' +
-    '<p><b>反応は気分のルール寄りの傾向であって、確定サインではない。</b>ごまかしたり外れたりもする。種類の違う手がかりを合わせて、一番鍵らしい場所を開けるのが勝ち方。</p>' +
-    '<p>なお、待っている間のあくびや頬杖、机を叩く仕草は<b>ただの待機</b>で、手がかりではない。手がかりになるのは、行動した直後の視線と反応だけ。直前の仕草は手がかりメモで見直せるよ。</p>' +
-    '<h2>行動の使い分け</h2>' +
-    '<ul><li><b>選ぶふり</b>（<b>1ラウンドに1回だけ</b>）：「右手、見せて」と迫るふりをして反応を見る、一番強い情報。止める／勧めるの意味は気分で逆になる</li>' +
-    '<li><b>質問する</b>：場所を1つ指定して中身を聞く。答えは嘘のこともあるが、最初の発言と合わせると矛盾が見えることがある</li>' +
-    '<li><b>挑発する</b>：意地になって、避けている場所を口走る。避けるのが鍵か罠かは気分次第</li>' +
-    '<li><b>黙って待つ</b>：視線が向く場所が分かる（見た場所が淡く光る）。鍵を見る日と、わざと外す日があり、警戒の日は外す視線が少し芝居がかる</li></ul>' +
-    '<p><b>1ラウンド目は練習</b>で、気が緩んだ様子に固定され、反応が素直に出る。読み方の解説は練習と第1錠の間だけ付き、その後は手がかりメモに事実だけが残る。選ぶふりは1回だけ。同じ行動ばかり繰り返すと慣れて反応が薄くなる。</p>' +
-    '<p>開けた後は、3か所の中身と、そのラウンドの気分、手がかり1つ1つが気分のルール通りだったかを明かす。外れた理由もそこで分かるよ。</p>' +
-    '<h2>錠前が開くほど変わるルール</h2>' +
-    '<ul><li><b>2段目</b>（錠前を1段開けた後）：新アクション<b>イカサマ指摘</b>が解禁。1ラウンドに1回、行動を1回消費する。行動で手がかりを2つ集めたら、<b>疑わしい手がかりを1つ選んで</b>指摘する。当たればその手がかりだけが嘘だったと分かり、外れればその手がかりだけが本当だったと分かる。他の手がかりの真偽は分からないまま。反応が薄い・何も漏らさない手がかりは指摘できない</li>' +
-    '<li><b>3段目</b>（錠前を2段開けた後）：約半分のラウンドで、1回目か2回目の行動の後に彼女の気分が一度だけ変わることがある。変わる時は台詞と表情で知らせるので、変化前の手がかりは前の気分で、変化後の反応は新しい気分で読み直してね。開けた後のネタバレでは、気分の変化前後と各手がかりがどちらの気分で出たかも明かす</li></ul>' +
-    '<h2>開くほど近づく距離</h2>' +
-    '<p>気分はラウンドごとの一時的な様子。心の錠前は関係性の変化で、開くほどRACHEの距離感と態度が変わる。最初は見下ろして挑発的、1段開くと本気で勝ちにきて悔しさが顔に出て、2段開くと少し素直になって終わることを惜しむ。近さや色味、台詞の温度で感じ取ってね。</p>' +
-    '<h2>本音図鑑</h2>' +
-    '<p>クリアで聞いた本音は<b>本音図鑑</b>に残る。全<b>20パターン</b>で、タイトルとクリア画面から見返せる。集めた分はこのブラウザに保存されるよ。</p>' +
-    '<h2>記録と実績</h2>' +
-    '<p>通算プレイや鍵的中率、実績は<b>記録・実績</b>で見返せる。タイトルとエンド画面から開けて、このブラウザに保存されるよ。</p>' +
-    '<h2>ストーリーモードと難易度</h2>' +
-    '<p><b>STORY MODE</b>は7晩。あんたは大事なものをなくして、毎晩この部屋へ来る。日ごとにルールと彼女の態度が変わり、会話の選択や助言を信じるかどうかで結末が変わる。進行は自動で保存され、途中から再開できる。<b>QUICK PLAY</b>は3つの錠前だけの短い勝負。難易度は設定でEASY（行動4回・解説あり）／NORMAL／HARD（解説なし・気分変化と適応が強い）を選べる。同じ行動ばかり繰り返すと、彼女も慣れて反応を隠したり視線で誘導したりする。</p>' +
-    '<h2>音</h2>' +
-    '<p>BGMと効果音は<b>設定</b>から別々に音量を変えられて、ミュートもできる。設定はこのブラウザに保存されるよ。</p>' +
-    '<h2>キーボード</h2>' +
-    '<p><b>1・2・3</b>で隠し場所を選び、<b>F</b>選ぶふり／<b>A</b>質問／<b>P</b>挑発／<b>W</b>黙って待つ／<b>C</b>イカサマ指摘。<b>Enter</b>で台詞送りと開ける、<b>Space</b>で台詞送り。</p>',
+    '<p>反応は傾向で、確定ではない。違う種類の手がかりを合わせよう。待機中の仕草は手がかりではない。</p>' +
+    '<h2>行動</h2>' +
+    '<ul><li><b>選ぶふり</b>（1回だけ）：一番強い反応。止める／勧めるの意味は気分で逆</li>' +
+    '<li><b>質問する</b>：中身を聞く。最初の発言との矛盾が見えることがある</li>' +
+    '<li><b>挑発する</b>：避けている場所を口走る</li>' +
+    '<li><b>黙って待つ</b>：視線の先が光る</li>' +
+    '<li><b>イカサマ指摘</b>（2段目から・1回だけ）：手がかり2つ集めて、疑わしい1つを指摘</li></ul>' +
+    '<p>解説は練習と1段目だけ。以後は手がかりメモに事実だけ残る。同じ行動の繰り返しは反応が薄くなる。</p>' +
+    '<h2>錠前が開くと</h2>' +
+    '<ul><li><b>2段目</b>：イカサマ指摘が解禁</li>' +
+    '<li><b>3段目</b>：途中で気分が変わることがある（台詞で知らせる）</li>' +
+    '<li>開くほど、距離が近づく</li></ul>' +
+    '<h2>モード・難易度</h2>' +
+    '<p><b>STORY</b>は7晩。選択で結末が変わる。<b>QUICK</b>は錠前3つ。EASYは行動4回、HARDは解説なし・気分変化が強い。</p>' +
+    '<h2>その他</h2>' +
+    '<p>本音図鑑（全20）・記録・実績はタイトルから。音量は設定から。</p>' +
+    '<h2>キー</h2>' +
+    '<p><b>1・2・3</b>場所／<b>F</b>選ぶふり <b>A</b>質問 <b>P</b>挑発 <b>W</b>待つ <b>C</b>指摘／<b>Enter・Space</b>台詞送り</p>',
   startBtn: "彼女の前に座る",
   openingPill: "オープニング", openingSkip: "スキップ ▸▸",
   openingBegin: "はじめる ▸", openingAria: "オープニング。タップで台詞を進める",
@@ -3648,8 +3762,8 @@ ja: {
   speedNames: { instant: "一括", fast: "速い", normal: "普通", slow: "ゆっくり" },
   motionLabel: "演出を軽くする",
   soundLabel: "音", bgmLabel: "BGMの音量", seLabel: "効果音の音量", muteLabel: "ミュート",
-  clueToggleOpen: "手がかりを見る", clueToggleClose: "手がかりを閉じる",
-  guideSkip: "解説を閉じる（2回目以降はこれでOK）",
+  clueToggleOpen: "手がかり", clueToggleClose: "閉じる",
+  guideSkip: "解説を閉じる",
   revealCloseAria: "ネタバレを閉じる", revealReopen: "ネタバレを見る",
   boredLines: [
     "……まだ？　あたしの顔、そんなに面白い？",
@@ -3672,30 +3786,33 @@ ja: {
   feintName: function(name){ return "「" + name + "、見せて」と迫るふり"; },
   askNameNone: "質問する",
   askName: function(name){ return "「" + name + "には何がある？」"; },
-  provokeName: "挑発する", provokeDesc: "意地になって、避けている場所を口走る。避けるのが鍵か罠かは気分次第",
-  waitName: "黙って待つ", waitDesc: "視線が向く場所が分かる。鍵を見る日と、わざと外す日がある",
+  provokeName: "挑発する", provokeDesc: "意地になって、避けている場所を口走る。避けるのが鍵か罠かは気分次第。",
+  waitName: "黙って待つ", waitDesc: "視線が向く場所が光る。鍵を見る日と、わざと外す日がある。",
   calloutName: "イカサマ指摘",
-  calloutDescReady: "疑わしい手がかりを1つ選んで指摘する",
-  calloutDescLockedQuick: "錠前を1つ開けると使えるようになる",
-  calloutDescLockedStory: "DAY2から使えるようになる",
-  calloutDescNeedClue: "先に行動で手がかりを2つ集めてね。1ラウンド1回",
-  calloutDescNeedSuspect: "指摘できる手がかりがまだない。別の行動で手がかりを集めてね",
-  calloutDescNoActions: "このラウンドの行動はもう残っていない",
-  calloutDescUsed: "使用済み。イカサマ指摘は1ラウンド1回まで",
+  calloutDescReady: "",
+  calloutDescLockedQuick: "錠前1段で解禁",
+  calloutDescLockedStory: "DAY2で解禁",
+  calloutDescNeedClue: "手がかり2つで解禁",
+  calloutDescNeedSuspect: "指摘できる手がかりなし",
+  calloutDescNoActions: "行動なし",
+  calloutDescUsed: "使用済み（1回まで）",
+  calloutTip: "疑わしい手がかりを1つ指摘する。当たればその手がかりだけ嘘、外れれば本当。手がかり2つ集めてから、1ラウンド1回。",
+  noActionsReason: "行動なし",
+  actHelpLabel: function(name){ return name + "の説明"; },
   cluesTitle: "手がかり",
-  cluesSubGuide: "反応は傾向であって確定ではない。「→」の先が読み方。選ぶふりは1回だけ。開始時の様子を思い出して",
-  cluesSubFacts: function(calloutUnlocked){ return "事実だけを残している。読み方は自分で。選ぶふりは1回だけ" + (calloutUnlocked ? "。イカサマ指摘も1回だけ" : ""); },
-  clueEmpty: "まだ何もない。RACHEの様子と反応を集めよう。",
+  cluesSubGuide: "→は読み方",
+  cluesSubFacts: function(calloutUnlocked){ return "事実だけ"; },
+  clueEmpty: "まだ何もない。",
   cluesAria: "このラウンドの手がかり",
   unlockText: "錠前が開いた",
   actionLabel: function(left){ return left > 0 ? "行動 あと" + left + "回" : "行動はここまで"; },
-  chooseSpot: "隠し場所を選んでね",
-  spotOpen: ["右手を開いてもらう", "左手を開いてもらう", "「髪、見せて」と言う"],
-  feintDescUsed: "使用済み。選ぶふりは1ラウンド1回まで",
-  feintDescReady: "1ラウンド1回だけの一番強い反応。止める／勧めるの意味は気分で逆になる",
-  feintDescNone: "先に隠し場所を選んでね。1ラウンド1回だけ",
-  askDesc: "選んだ場所の中身を聞く。最初の発言と合わせると矛盾が見えることがある",
-  askDescNone: "先に隠し場所を選んでね",
+  chooseSpot: "場所を選んでね",
+  spotOpen: ["右手を開く", "左手を開く", "髪を見せて"],
+  feintDescUsed: "使用済み（1回まで）",
+  feintDescReady: "迫るふりをして反応を見る。一番強い手がかり。止める／勧めるの意味は気分で逆になる。1ラウンド1回。",
+  feintDescNone: "場所を選んでね",
+  askDesc: "中身を聞く。答えは嘘のこともある。最初の発言と比べると矛盾が見えることがある。",
+  askDescNone: "場所を選んでね",
   spotAria: function(name){ return name + "を選ぶ"; },
   nextRound: "次のラウンドへ", playAgain: "もう一度遊ぶ",
   endClearTitle: "心の錠前が、開いた",
@@ -3715,7 +3832,7 @@ ja: {
   collectionTitle: "本音コレクション",
   collectionAria: "本音コレクション図鑑",
   collectionRate: function(count, total){ return count + " / " + total; },
-  collectionNote: "これは管理人の保管記録。クリアするたび、RACHEの本音が1つずつここに残る。全部で20パターン。集めるほど、彼女のことが分かるよ。",
+  collectionNote: "クリアのたび、本音が1つ残る。全20。",
   collectionComplete: "コンプリート！ RACHEの本音、全部聞けたね。",
   collectionLocked: "？？？",
   collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
@@ -3729,7 +3846,7 @@ ja: {
   recordsTitle: "記録と実績",
   recordsAria: "記録と実績",
   recordsRate: function(done, total){ return "実績 " + done + " / " + total; },
-  recordsNote: "通算の記録と、彼女との思い出の証。同じブラウザで遊ぶほど、少しずつ増えていくよ。",
+  recordsNote: "通算の記録と実績。",
   recordsStatsTitle: "通算記録",
   recordsAchTitle: "実績",
   recordsBackToEnd: "エンド画面へ戻る",
@@ -3773,117 +3890,109 @@ ja: {
     ["気分を読めた回数", s.moodReads + "回"]
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
-    if (left <= 0) return "<b>" + name + "</b>。開ける？";
-    var early = used === 1 ? "今当てれば<b>ハート+1</b>。"
-      : used === 0 ? "行動1回だけで当てれば<b>ハート+1</b>。" : "";
-    return "<b>" + name + "</b>。" + early;
+    if (left <= 0) return "<b>" + name + "</b>を開ける？";
+    if (used === 1) return "<b>" + name + "</b>。今当てれば<b>ハート+1</b>。";
+    return "<b>" + name + "</b>。行動するか、開けてね。";
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
-    if (left > 0){
-      var early = used === 1 ? "今当てれば<b>ハート+1</b>。" : "";
-      return "行動あと<b>" + left + "回</b>。" + early;
-    }
-    return "行動はここまで。<b>1か所開けて</b>。";
+    if (left <= 0) return "<b>1か所開けて</b>。";
+    if (used === 1) return "今当てれば<b>ハート+1</b>。";
+    return "行動あと<b>" + left + "回</b>。";
   },
   phaseKeyOpened: function(locks, healed){
-    return "金の鍵だ。心の錠前が<b>" + locks + "段</b>開いた。" +
-      (healed ? "早く開けたので<b>ハートが1回復</b>した。" : "");
+    return "鍵だ。錠前<b>" + locks + "段</b>。" + (healed ? " <b>ハート+1</b>。" : "");
   },
-  phaseLocksProgress: function(locks){ return "錠前は<b>" + locks + "段</b>。あと" + (3 - locks) + "段。様子が変わったら、反応の読み方も変えてね。"; },
-  phaseEmpty: "空っぽだった。ミス。ハートは減らない。",
-  phaseEmptyNext: function(locks, hearts){ return "錠前は<b>" + locks + "段</b>、ハートは<b>" + hearts + "つ</b>。次で取り返そう。"; },
-  phaseTrap: "罠だ。ハートが<b>1つ</b>減った。",
-  phaseTrapNext: function(hearts){ return "ハートは残り<b>" + hearts + "つ</b>。勧めてくる場所と、止めにくる場所。意味は気分で逆になるよ。"; },
-  phaseRoundPractice: "ラウンド<b>1</b>は練習。彼女の様子をよく見て。",
-  phaseRound2: "ラウンド<b>2</b>。ここからは本番。様子が変わったら読み方も変わるよ。",
-  phaseRoundN: function(n){ return "ラウンド<b>" + n + "</b>。まず様子を見て。発言は本当のことも、嘘のこともある。"; },
-  phaseChoose: function(tut){
-    return tut
-      ? "まずは気になる場所を<b>指さしてみて</b>。選ぶだけでは開かないよ。"
-      : "開始時の様子を覚えておいて。場所を選んで、行動は<b>合計3回まで</b>（選ぶふりは<b>1回だけ</b>）。<b>行動を1回だけ使って当てればハートが1回復</b>する。";
-  },
+  phaseLocksProgress: function(locks){ return "錠前<b>" + locks + " / 3段</b>。"; },
+  phaseEmpty: "空っぽ。ミス。",
+  phaseEmptyNext: function(locks, hearts){ return "錠前<b>" + locks + "段</b>・ハート<b>" + hearts + "</b>。"; },
+  phaseTrap: "罠。ハート<b>−1</b>。",
+  phaseTrapNext: function(hearts){ return "ハート残り<b>" + hearts + "</b>。"; },
+  phaseRoundPractice: "練習ラウンド。",
+  phaseRound2: "ラウンド<b>2</b>。本番。",
+  phaseRoundN: function(n){ return "ラウンド<b>" + n + "</b>。"; },
+  phaseChoose: function(tut){ return "隠し場所を選んでね。"; },
   guidePracticeIntro: "練習だよ。光ってるところを触ってみて。反応は素直に出る。",
-  guideReadingIntro: "ここからは様子が変わる日がある。開始時の様子を思い出して、反応の意味を読み替えてね。詳しくはタイトルの「遊び方」で。",
-  guidePracticeDone: " 手がかりは3回分そろった。一番鍵らしい場所を選んで開けよう。",
+  guideReadingIntro: "様子が変わる日がある。開始時の様子で読み替えてね。",
+  guidePracticeDone: " 一番鍵らしい場所を開けよう。",
   guideFeint: {
     stop: function(name, tut){
       return tut
-        ? "止めようとしたね。気が緩んでいる日は、鍵の場所では開けられそうになると止めに入る。" + name + "が鍵の可能性が高い。選ぶふりは1回だけの一番強い手がかりだよ。"
-        : "止めようとしたね。意味は様子次第。気が緩んでいる日は鍵を守っているけど、身構えている日は罠への誘い込み、距離が近い日は罠を心配している。開始時の様子を思い出して。";
+        ? "止めたね。緩んだ日は鍵で止める。" + name + "が鍵寄り。"
+        : "止めたね。緩んだ日は鍵寄り、身構えた日・近い日は罠寄り。";
     },
     encourage: function(name, tut){
       return tut
-        ? "勧めてきたね。気が緩んでいる日は、罠の場所では開けさせようと勧めてくる。" + name + "は避ける候補。選ぶふりは1回だけの一番強い手がかりだよ。"
-        : "勧めてきたね。意味は様子次第。気が緩んでいる日は罠へ誘っているけど、身構えている日や距離が近い日は、鍵なのに勧めてくることがある。開始時の様子を思い出して。";
+        ? "勧めたね。緩んだ日は罠を勧める。" + name + "は避け寄り。"
+        : "勧めたね。緩んだ日は罠寄り、身構えた日・近い日は鍵寄り。";
     },
     neutral: function(name, tut){
-      return "反応が薄かったね。空の場所では反応が薄いことが多いけど、鍵や罠でもごまかして薄くすることがある。選ぶふりは1回だけの一番強い手がかりだよ。";
+      return "反応なし。空寄りだけど、ごまかしもある。";
     }
   },
-  guideAsk: "今の答えは本当のことを言っている。2ラウンド目からは嘘も混ざるので、最初の発言と一致するか矛盾するかを見て、他の手がかりと合わせよう。",
+  guideAsk: "最初の発言と、一致するか矛盾するか見てね。",
   guideProvoke: function(name, tut){
     return tut
-      ? "意地になって、避けている場所を口走ったね。気が緩んでいる日は鍵の場所を避ける。" + name + "が鍵の可能性が高い。ただし様子が違う日は、避けるのが罠のこともあるよ。"
-      : "避けている場所を口走ったね。気が緩んでいる日と身構えている日は鍵を避けるけど、距離が近くてそわそわしている日は罠を避ける（心配している）。開始時の様子を思い出して。";
+      ? "避けたね。緩んだ日は鍵を避ける。" + name + "が鍵寄り。"
+      : "避けたね。緩んだ日・身構えた日は鍵寄り、近い日は罠寄り。";
   },
   guideWait: function(name, tut){
     return tut
-      ? "視線が" + name + "へ向いたね。気が緩んでいる日は、退屈して鍵の場所を見てしまう。挑発の「避ける場所」と合わせて見よう。"
-      : "視線が" + name + "へ向いたね。気が緩んでいる日と距離が近い日は鍵を見てしまうけど、身構えている日は視線をわざと鍵から外す。開始時の様子を思い出して。";
+      ? "視線は" + name + "。緩んだ日は鍵を見る。"
+      : "視線は" + name + "。身構えた日だけ、わざと鍵を外す。";
   },
-  clueOpening: function(name, content){ return "最初の発言：「" + name + "は" + content + "」"; },
-  clueAsk: function(name, content){ return "質問（" + name + "）：「" + content + "」と言った"; },
-  claimTutorial: function(name, content){ return "練習では、発言は素直。でも自分で確かめてみて。"; },
-  claimKey: function(name){ return "本当なら" + name + "が鍵。嘘なら鍵は他の場所。単独では決めない。"; },
-  claimTrap: function(name){ return "本当なら" + name + "は罠で避ける場所。嘘なら" + name + "が鍵か空。"; },
-  claimEmpty: function(name){ return "本当なら" + name + "は空。嘘なら" + name + "が鍵か罠。"; },
-  claimSuffix: "質問で聞き返すと、一致／矛盾で真偽が読みやすくなる。",
-  askTutorial: function(name, content){ return "練習では答えも素直。2ラウンド目からは、最初の発言との一致／矛盾で読む。"; },
+  clueOpening: function(name, content){ return "発言：" + name + "＝" + content; },
+  clueAsk: function(name, content){ return "質問：" + name + "＝" + content; },
+  claimTutorial: function(name, content){ return "発言は素直。"; },
+  claimKey: function(name){ return "本当なら鍵。単独で決めない。"; },
+  claimTrap: function(name){ return "本当なら罠。嘘なら鍵か空。"; },
+  claimEmpty: function(name){ return "本当なら空。嘘なら鍵か罠。"; },
+  claimSuffix: "",
+  askTutorial: function(name, content){ return "答えも素直。"; },
   askAgree: function(oName, oClaim, name, claim){
-    return "最初の発言「" + oName + "は" + oClaim + "」と一致。2回とも同じことを言うなら、本当の可能性が上がる。" + name + "は" + claim + "寄り。";
+    return "最初の発言と一致。本当寄り。";
   },
   askContradictSameSpot: function(oName, oClaim, name, claim){
-    return "最初の発言「" + oName + "は" + oClaim + "」と矛盾。どちらかは嘘で、質問の答えの方が本音寄り。" + name + "は" + claim + "寄りだが、確定ではない。";
+    return "最初の発言と矛盾。答えが本音寄り。";
   },
   askContradictSameContent: function(oName, oClaim){
-    return "最初の発言「" + oName + "は" + oClaim + "」と矛盾。同じ中身は1か所だけなので、どちらかは嘘。質問の答えの方が本音寄りだが、他の手がかりと合わせよう。";
+    return "最初の発言と矛盾。どちらか嘘。";
   },
   askCompatible: function(oName, oClaim, thirdName, thirdContent){
-    return "最初の発言「" + oName + "は" + oClaim + "」と両立する。両方本当なら" + thirdName + "は" + thirdContent + "。ただし嘘も混ざるので、他の手がかりと合わせよう。";
+    return "両立する。両方本当なら" + thirdName + "＝" + thirdContent + "。";
   },
   clueFeintText: {
-    stop: function(name){ return name + "を選ぶふり：止めようとした"; },
-    encourage: function(name){ return name + "を選ぶふり：開けるよう勧めた"; },
-    neutral: function(name){ return name + "を選ぶふり：反応は薄かった"; }
+    stop: function(name){ return "選ぶふり（" + name + "）：止めた"; },
+    encourage: function(name){ return "選ぶふり（" + name + "）：勧めた"; },
+    neutral: function(name){ return "選ぶふり（" + name + "）：反応なし"; }
   },
   clueFeintInterp: {
     stop: function(name, tut){
-      return tut ? name + "が鍵かも。気が緩んでいる日は鍵で止めに入る。"
-        : "様子次第。気が緩んでいる日は" + name + "が鍵寄り、身構えている日・距離が近い日は" + name + "が罠寄り。";
+      return tut ? name + "が鍵寄り。"
+        : "緩んだ日は鍵寄り、身構えた日・近い日は罠寄り。";
     },
     encourage: function(name, tut){
-      return tut ? name + "は罠かも。気が緩んでいる日は罠を勧めてくる。"
-        : "様子次第。気が緩んでいる日は" + name + "が罠寄り、身構えている日・距離が近い日は" + name + "が鍵寄り。";
+      return tut ? name + "は罠寄り。"
+        : "緩んだ日は罠寄り、身構えた日・近い日は鍵寄り。";
     },
-    neutral: function(name){ return name + "は空寄り。ただし鍵や罠でもごまかすことがある。"; }
+    neutral: function(name){ return name + "は空寄り。ごまかしもある。"; }
   },
-  clueProvoke: function(name){ return "挑発：" + name + "を避けて口走った"; },
+  clueProvoke: function(name){ return "挑発：" + name + "を避けた"; },
   clueProvokeInterp: function(name, tut){
-    return tut ? name + "が鍵かも。気が緩んでいる日は鍵を避ける。"
-      : "様子次第。気が緩んでいる日・身構えている日は" + name + "が鍵寄り、距離が近い日は" + name + "が罠寄り（心配）。";
+    return tut ? name + "が鍵寄り。"
+      : "緩んだ日・身構えた日は鍵寄り、近い日は罠寄り。";
   },
-  clueProvokeVague: "挑発：慣れて、何も漏らさなかった",
-  clueWait: function(name){ return "黙って待つ：視線が" + name + "へ泳いだ"; },
+  clueProvokeVague: "挑発：反応なし",
+  clueWait: function(name){ return "待つ：視線→" + name; },
   clueWaitInterp: function(name, tut){
-    return tut ? name + "が鍵かも。気が緩んでいる日は鍵を見てしまう。"
-      : "様子次第。気が緩んでいる日・距離が近い日は" + name + "が鍵寄り、身構えている日は視線が鍵を外すので" + name + "は鍵以外寄り。";
+    return tut ? name + "が鍵寄り。"
+      : "身構えた日だけ鍵を外す。それ以外は鍵寄り。";
   },
-  clueWaitVague: "黙って待つ：慣れて、視線は動かなかった",
-  clueCalloutHit: function(label){ return "イカサマ指摘：" + label + "は嘘だった"; },
-  clueCalloutMiss: function(label){ return "イカサマ指摘：" + label + "は本当だった"; },
+  clueWaitVague: "待つ：視線動かず",
+  clueCalloutHit: function(label){ return "指摘：" + label + "は嘘"; },
+  clueCalloutMiss: function(label){ return "指摘：" + label + "は本当"; },
   clueExposedTag: "嘘だった",
-  cluePhaseBefore: "気分の変化前", cluePhaseAfter: "気分の変化後",
-  clueNoInfoInterp: "情報なし。同じ行動の繰り返しは薄くなる。別の行動を使おう。",
+  cluePhaseBefore: "変化前", cluePhaseAfter: "変化後",
+  clueNoInfoInterp: "情報なし。別の行動を。",
   clueGeneric: "手がかり",
   revealChip: function(name, content, opened){ return name + "：" + content + (opened ? "（開けた）" : ""); },
   labelOpening: function(name, content){ return "最初の発言「" + name + "は" + content + "」"; },
@@ -3915,20 +4024,20 @@ ja: {
     return "気分のルール通り。" + moodName + "の日は" + content + "を避ける。避けた" + name + "は" + content + "だった。";
   },
   verdictProvokeOff: function(name, content, moodName, ruleContent){
-    return "ルールから外れた。" + moodName + "の日は" + ruleContent + "を避けるはずが、" + name + "（" + content + "）を避けて口走った。ごまかしだね。";
+    return "ルールから外れた。" + moodName + "の日は" + ruleContent + "を避けるはずが、" + name + "（" + content + "）を避けた。ごまかしだね。";
   },
   verdictWaitVague: "慣れて視線は動かなかった。中身の手がかりにはならない。",
   verdictWaitRuleKey: function(name, moodName){
-    return "気分のルール通り。" + moodName + "の日は視線が鍵へ向く。視線の先の" + name + "が鍵だった。";
+    return "気分のルール通り。" + moodName + "の日は視線が鍵へ向く。見た" + name + "が鍵だった。";
   },
   verdictWaitRuleOff: function(name, content, keyName){
-    return "気分のルール通り。警戒の日は視線をわざと鍵から外す。視線の先の" + name + "は" + content + "で、鍵は" + keyName + "だった。";
+    return "気分のルール通り。警戒の日は視線をわざと鍵から外す。見た" + name + "は" + content + "で、鍵は" + keyName + "だった。";
   },
   verdictWaitOff: function(name, content, keyName, moodName){
     return "ルールから外れた。" + moodName + "の日は視線が鍵へ向くはずが、" + name + "（" + content + "）へ泳いだ。鍵は" + keyName + "だった。";
   },
   verdictWaitOffGuarded: function(name){
-    return "ルールから外れた。警戒の日は視線を鍵から外すはずが、鍵の" + name + "を見てしまった。";
+    return "ルールから外れた。警戒の日は鍵を外すはずが、鍵の" + name + "をまっすぐ見た。";
   },
   verdictFeintRule: function(name, content, moodName, signalWord){
     return "気分のルール通り。" + moodName + "の日は" + content + "で" + signalWord + "。" + name + "は" + content + "だった。";
@@ -3936,98 +4045,90 @@ ja: {
   verdictFeintOff: function(name, content, moodName, ruleContent, signalWord){
     return "ルールから外れた。" + moodName + "の日は" + ruleContent + "で" + signalWord + "はずが、" + name + "（" + content + "）でそうした。ごまかしだね。";
   },
-  verdictFeintNeutralEmpty: function(name){ return "本当の反応。" + name + "は空で、反応が薄かった。"; },
-  verdictFeintNeutralHidden: function(name, content){ return name + "は" + content + "なのに、反応を薄くしてごまかしていた。"; },
+  verdictFeintNeutralEmpty: function(name){ return "素直な反応。" + name + "は空だったから、反応が薄かった。"; },
+  verdictFeintNeutralHidden: function(name, content){ return name + "は" + content + "だったのに、反応を薄くしてごまかした。"; },
   signalWords: { stop: "止めに入る", encourage: "勧めてくる" },
   verdictGeneric: "何も漏らさなかった。中身の手がかりにはならない。",
-  verdictCalloutHit: function(label){ return "イカサマ指摘が当たった。" + label + "は嘘・ブラフだったので、その手がかりは逆に読むのが正解。"; },
-  verdictCalloutMiss: function(label){ return "指摘は外れた。" + label + "は本当だった。他の手がかりは未確定のままだった。"; },
+  verdictCalloutHit: function(label){ return "指摘が当たった。" + label + "は嘘だったので、逆に読むのが正解。"; },
+  verdictCalloutMiss: function(label){ return "指摘は外れた。" + label + "は本当だった。他は分からないまま。"; },
   revealMoodShiftHead: function(fromName, toName){
     return "今回の気分：<span class=\"mood-name\">" + fromName + " → " + toName + "</span>（途中で変化）";
   },
   revealMoodRuleLabel: function(phase, moodName){ return (phase === 0 ? "変化前" : "変化後") + "・" + moodName + "："; },
   revealClueMood: function(phase, moodName){ return (phase === 0 ? "変化前" : "変化後") + "・" + moodName; },
   revealExposedSuffix: "（イカサマ指摘で暴いた）",
-  conclKeyLuck: "当てたが、<b>運</b>だよ。行動を使わずに開けたので、読みではない。次は様子と反応を読んでから開けよう。",
+  conclKeyLuck: "当たったけど、これは<b>運</b>。行動なしで開けたので、読んだとは言えない。次は様子と反応を見てね。",
   conclKeyRead: function(openedName, keyClueLabel, moodName){
-    return "<b>読みが当たっていた。</b>" + moodName + "の日の読み方で、手がかりは" + openedName + "を一番鍵らしく指していた" +
-      (keyClueLabel ? "（" + keyClueLabel + "、が気分のルール通りだった）" : "") + "。その読み方で合っている。";
+    return "<b>読みが当たった。</b>" + moodName + "の読み方で、手がかりは" + openedName + "を鍵らしく指していた" +
+      (keyClueLabel ? "（" + keyClueLabel + "が気分のルール通りだった）" : "") + "。その読み方で合っている。";
   },
   conclKeyLuckBig: function(bestName, openedName, moodName){
-    return "当てたが、<b>運の要素が大きい</b>。" + moodName + "の日の読み方では、手がかりは" +
-      (bestName ? bestName + "を指していて、" + openedName + "を強くは指していなかった"
-                : openedName + "を強くは指していなかった") +
-      "。上の真偽を見て、次は気分のルール通りの反応の出方を覚えよう。";
+    return "当たったけど、<b>運が大きかった</b>。" + moodName + "の読み方では、手がかりは" +
+      (bestName ? bestName + "を指していて、" + openedName + "は強く指していなかった"
+                : openedName + "を強く指していなかった") +
+      "。上の答え合わせで、ルール通りの手がかりを確認してね。";
   },
-  conclKeyWas: function(keyName){ return "鍵は<b>" + keyName + "</b>だった。"; },
-  conclNoActions: "行動を使わずに開けたので、運任せだった。次は様子を読んで、行動で手がかりを集めてから開けよう。",
+  conclKeyWas: function(keyName){ return "鍵は<b>" + keyName + "</b>にあった。"; },
+  conclNoActions: "行動なしで開けたので、ただの運。次は様子を見て、手がかりを集めてね。",
   conclTrapWarning: function(warnLabel, openedName, keyClueLabel){
-    return warnLabel + "のは気分のルール通りのサインで、" + openedName + "は罠だと警告していた。その警告を避けて" +
-      (keyClueLabel ? "、" + keyClueLabel + "のを信じれば" : "他の場所を選べば") + "当たった。";
+    return "でも" + warnLabel + "は、" + openedName + "が罠だと知らせるルール通りのサインだった。" +
+      (keyClueLabel ? keyClueLabel + "を信じていれば" : "別の場所を選んでいれば") + "当たっていた。";
   },
   conclBluff: function(openedName, bluffLabels, keyClueLabel){
-    return "<b>ごまかしに引っかかった。</b>" + openedName + "を鍵らしく見せた" + bluffLabels + "は、嘘・ルール外れだった。" +
-      (keyClueLabel ? "本当は、" + keyClueLabel + "のを信じれば当たった。"
-                    : "鍵を指すルール通りの手がかりは薄かったので、次は違う行動を組み合わせよう。");
+    return "<b>ごまかしに引っかかった。</b>" + bluffLabels + "が" + openedName + "を鍵らしく見せたけど、嘘かルール外れだった。" +
+      (keyClueLabel ? keyClueLabel + "を信じていれば当たっていた。"
+                    : "鍵を強く指す手がかりはなかった。次は違う行動を組み合わせよう。");
   },
   conclKeyClue: function(keyClueLabel, openedName, keyName, moodName){
-    return keyClueLabel + "のを信じれば当たった。" + moodName + "の日の読み方では、開けた" + openedName + "より" + keyName + "の方が鍵らしく指されていた。";
+    return keyClueLabel + "を信じていれば当たっていた。" + moodName + "の読み方では、開けた" + openedName + "より" + keyName + "が鍵らしく指されていた。";
   },
-  conclSplit: "手がかりが割れていて、鍵を指す決め手が薄かった。次は開始時の様子を思い出して、種類の違う行動（選ぶふり・質問の矛盾・挑発の回避・待つの視線）を組み合わせよう。",
-  conclFeintHint: " 選ぶふりは1回だけ使える一番強い手がかりなので、次は気になる場所に使おう。",
-  conclTutorialHint: " 練習ラウンドの反応と発言は全部本当で、気分のルール通りだったので、上の行をそのまま信じれば当たるよ。",
-  conclHealed: " 行動1回だけで当てたので、<b>ハートが1回復</b>した。",
-  conclEarlyFull: " 行動1回だけで当てた。ハートは満タンだったので回復はなし。",
+  conclSplit: "手がかりが割れていて、決め手が薄かった。次は開始時の様子を思い出して、違う種類の行動を組み合わせよう。",
+  conclFeintHint: " 選ぶふりは一番強い手がかり。次は気になる場所に使ってね。",
+  conclTutorialHint: " 練習では反応も発言も全部本当でルール通りだった。",
+  conclHealed: " 行動1回で当てたので<b>ハートが1回復</b>した。",
+  conclEarlyFull: " 行動1回で当てた。ハートは満タンだったので回復なし。",
   joinAnd: function(labels){ return labels.join("と"); }
 },
 en: {
-  docTitle: "RACHE: LIAR'S LOCK",
+  docTitle: "RACHE: LIAR'S LOCK (The Liar's Key)",
   lockLabel: "Heart locks", heartLabel: "Hearts",
   soundOn: "Sound ON", soundOff: "Sound OFF",
-  logoAlt: "RACHE logo", titleAlt: "RACHE sitting full-length on a large gear, chin in her hand", poseAlt: "RACHE",
+  logoAlt: "RACHE logo", titleAlt: "RACHE in full, sitting on a huge gear with her chin in her hand", poseAlt: "RACHE",
   subtitle: "The Liar's Key",
-  protoNote: "On the night you lost something, beyond the keyhole: a lying keeper, and three hiding spots.",
+  protoNote: "Beyond the keyhole: a lying keeper, three hiding spots.",
   howtoBtn: "How to play", howtoBtnClose: "Close how to play",
   howtoHtml:
     '<h2>How to win</h2>' +
-    '<p>People who have lost something sometimes reach a small room in their sleep — the other side of the keyhole. RACHE is its <b>keeper</b>, holding the keys people lose, and the rule says she may only hand one over to someone who truly needs it. So she tests you with lies and reactions.</p>' +
-    '<p>RACHE has hidden the <b>gold key</b> on herself. There are three hiding spots — her <b>right hand, left hand, and hair</b> — one with the key, one empty, and one with a <span class="trap-word"><b>trap</b></span> (a thumbtack or surprise-bug prank). Find the key to open one lock on her heart; open <b>all 3</b> and she\'ll tell you how she really feels. An empty spot is a miss, a trap costs you a heart, and at 0 hearts it\'s over.</p>' +
-    '<h2>One round, step by step</h2>' +
-    '<ul><li>First, watch <b>how she\'s acting</b>. Her mood changes every round, and so does what her reactions mean</li>' +
-    '<li>Pick a hiding spot (picking doesn\'t open it)</li>' +
-    '<li>Use <b>up to 3 actions</b> to collect her reactions and statements</li>' +
-    '<li>Combine her mood with the clues and open the spot that most likely holds the key. <b>Find it using exactly one action and you recover 1 heart</b> — so deciding whether to keep probing or open early matters too</li></ul>' +
-    '<h2>How her mood changes her reactions</h2>' +
-    '<p>The mood\'s name isn\'t revealed until after you open a spot. Read it from how she acts at the start.</p>' +
+    '<p>The key is in her <b>right hand, left hand, or hair</b>. The rest are empty and a <span class="trap-word"><b>trap</b></span>. Find the key 3 times to hear how she really feels. A trap costs 1 heart; at 0 it ends.</p>' +
+    '<h2>One round</h2>' +
+    '<ul><li>Watch <b>how she acts</b> — her mood changes what reactions mean</li>' +
+    '<li>Pick a spot (picking does not open it)</li>' +
+    '<li>Use <b>up to 3 actions</b> to gather clues</li>' +
+    '<li>Open the likeliest key spot. Find it with one action for <b>+1 heart</b></li></ul>' +
+    '<h2>Mood and reactions</h2>' +
     '<div class="mood-table">' +
-    '<div class="mood-row"><span class="mood-look">Yawning, loose and drowsy</span><br>Her eyes go to the <b>key</b> <span class="arrow">/</span> she avoids the <b>key</b> when provoked <span class="arrow">/</span> she stops a fake pick on the <b>key</b></div>' +
-    '<div class="mood-row"><span class="mood-look">On guard, eyes sharp</span><br>Her eyes <b>deliberately avoid the key</b> <span class="arrow">/</span> she avoids the <b>key</b> when provoked <span class="arrow">/</span> stopping a fake pick is a lure toward the <span class="trap-word"><b>trap</b></span></div>' +
-    '<div class="mood-row"><span class="mood-look">Close and fidgety</span><br>Her eyes go to the <b>key</b> <span class="arrow">/</span> she avoids the <span class="trap-word"><b>trap</b></span> when provoked (she\'s worried) <span class="arrow">/</span> she stops a fake pick on the <span class="trap-word"><b>trap</b></span></div>' +
+    '<div class="mood-row"><span class="mood-look">Yawning, loose and drowsy</span><br>Eyes → <b>key</b> / avoids → <b>key</b> / stops a fake pick → <b>key</b></div>' +
+    '<div class="mood-row"><span class="mood-look">On guard, eyes sharp</span><br>Eyes <b>avoid the key</b> / avoids → <b>key</b> / stops a fake pick → <span class="trap-word"><b>trap</b></span></div>' +
+    '<div class="mood-row"><span class="mood-look">Close and fidgety</span><br>Eyes → <b>key</b> / avoids → <span class="trap-word"><b>trap</b></span> / stops a fake pick → <span class="trap-word"><b>trap</b></span></div>' +
     '</div>' +
-    '<p><b>Her reactions lean toward her mood\'s rules — they aren\'t certainties.</b> She can cover up or slip off-rule. Combine clues of different kinds and open the likeliest key spot.</p>' +
-    '<p>Yawns, chin-in-hand poses, and table-tapping while you wait are <b>just idle gestures</b>, not clues. Only her gaze and reactions right after your actions count — and you can re-check them in the clue memo.</p>' +
-    '<h2>Using your actions</h2>' +
-    '<ul><li><b>Fake a pick</b> (<b>once per round</b>): press her with "Show me your right hand" and watch her react — your strongest information. Whether stopping or encouraging you means key or trap flips with her mood</li>' +
-    '<li><b>Ask her</b>: name a spot and ask what\'s there. She may lie, but comparing her answer with her opening statement can reveal contradictions</li>' +
-    '<li><b>Provoke her</b>: worked up, she blurts out which spot she\'s avoiding. Whether that\'s the key or the trap depends on her mood</li>' +
-    '<li><b>Wait in silence</b>: see where her eyes drift (the spot she looks at glows faintly). Some days she looks at the key; on on-guard days her look-away is a little theatrical</li></ul>' +
-    '<p><b>Round 1 is practice</b>, fixed to her loose, drowsy mood, with reactions coming out straight. Reading guides appear only during practice and the first lock; after that, the clue memo keeps facts only. Fake a pick works once, and repeating the same other action makes her reactions go flat.</p>' +
-    '<p>After you open a spot, everything is revealed: what was in all three spots, that round\'s mood, and whether each clue followed her mood\'s rules. That\'s where you\'ll see why you missed.</p>' +
-    '<h2>Rules that change as locks open</h2>' +
-    '<ul><li><b>Second lock</b> (after opening one lock): the new action <b>Call out a bluff</b> unlocks. Once per round, it uses one action. Once you have gathered two clues with actions, <b>pick the one clue you suspect</b> and call it out. If you are right, only that clue is exposed as a lie; if you are wrong, only that clue is confirmed true. The rest stay unknown. Flat reactions and clues that gave nothing away cannot be called out</li>' +
-    '<li><b>Third lock</b> (after opening two locks): in about half of rounds, her mood may change once, after your first or second action. She announces it with a line and her expression, so read clues from before the change under the old mood and reactions after it under the new one. The reveal after opening a spot shows the mood before and after, and which mood each clue came from</li></ul>' +
-    '<h2>Closer with every lock</h2>' +
-    '<p>Her mood is how she happens to be acting that round. The locks on her heart are the relationship changing: the more you open, the more her distance and attitude shift. At first she looks down on you and provokes you; after one lock she plays seriously to win and her frustration shows; after two she softens, gets a little more honest, and seems reluctant for it to end. Feel it in how close she is, the color of the scene, and the temperature of her lines.</p>' +
-    '<h2>Confession Collection</h2>' +
-    '<p>The confession you hear when you clear the game is kept in the <b>Confession Collection</b> — <b>20</b> in all, viewable from the title and clear screens. Your collection is saved in this browser.</p>' +
-    '<h2>Records and achievements</h2>' +
-    '<p>Your total plays, key accuracy, and achievements live under <b>Records</b> — open it from the title or end screens. They are saved in this browser.</p>' +
-    '<h2>Story mode and difficulty</h2>' +
-    '<p><b>STORY MODE</b> runs for seven nights. You have lost something important, and every night you find your way back to her room. The rules and her attitude change each day, and your conversation choices — and whether you trust her advice — change the ending. Progress saves automatically. <b>QUICK PLAY</b> is just the three locks. Difficulty lives in Settings: EASY (four actions, with explanations), NORMAL, and HARD (no explanations, stronger mood shifts and adaptation). Repeat the same action too often and she will learn to hide her reactions or lead your eyes astray.</p>' +
-    '<h2>Sound</h2>' +
-    '<p>BGM and sound effects have separate volume sliders under <b>Settings</b>, plus a mute switch. Your settings are saved in this browser.</p>' +
-    '<h2>Keyboard</h2>' +
-    '<p><b>1 / 2 / 3</b> pick a hiding spot. <b>F</b> fake a pick, <b>A</b> ask, <b>P</b> provoke, <b>W</b> wait quietly, <b>C</b> call out a bluff. <b>Enter</b> advances dialogue and opens; <b>Space</b> advances dialogue.</p>',
+    '<p>Reactions are tendencies, not certainties. Combine different kinds of clues. Idle gestures are not clues.</p>' +
+    '<h2>Actions</h2>' +
+    '<ul><li><b>Fake a pick</b> (once): your strongest reaction; stopping vs. encouraging flips with her mood</li>' +
+    '<li><b>Ask her</b>: what is inside — contradictions with her opening statement may show</li>' +
+    '<li><b>Provoke her</b>: she blurts out the spot she avoids</li>' +
+    '<li><b>Wait in silence</b>: where her eyes drift lights up</li>' +
+    '<li><b>Call out a bluff</b> (from the 2nd lock, once): gather 2 clues, then call out the one you suspect</li></ul>' +
+    '<p>Guides appear only in practice and the first lock; after that the memo keeps facts only. Repeating one action makes reactions go flat.</p>' +
+    '<h2>As locks open</h2>' +
+    '<ul><li><b>2nd lock</b>: Call out a bluff unlocks</li>' +
+    '<li><b>3rd lock</b>: her mood may change partway (she announces it)</li>' +
+    '<li>Each lock brings her closer</li></ul>' +
+    '<h2>Modes and difficulty</h2>' +
+    '<p><b>STORY</b> runs seven nights; choices change the ending. <b>QUICK</b> is three locks. EASY gives four actions; HARD has no guide and stronger mood shifts.</p>' +
+    '<h2>More</h2>' +
+    '<p>Confessions (20), records, and achievements are on the title screen. Volume lives in Settings.</p>' +
+    '<h2>Keys</h2>' +
+    '<p><b>1 / 2 / 3</b> spots · <b>F</b> fake pick <b>A</b> ask <b>P</b> provoke <b>W</b> wait <b>C</b> call out · <b>Enter / Space</b> advance</p>',
   startBtn: "Take your seat across from her",
   openingPill: "OPENING", openingSkip: "Skip ▸▸",
   openingBegin: "Begin ▸", openingAria: "Opening. Tap to advance the dialogue",
@@ -4037,8 +4138,8 @@ en: {
   speedNames: { instant: "Instant", fast: "Fast", normal: "Normal", slow: "Slow" },
   motionLabel: "Reduce effects",
   soundLabel: "Sound", bgmLabel: "BGM volume", seLabel: "Sound effects", muteLabel: "Mute",
-  clueToggleOpen: "View clues", clueToggleClose: "Close clues",
-  guideSkip: "Hide the guide (for repeat plays)",
+  clueToggleOpen: "Clues", clueToggleClose: "Close",
+  guideSkip: "Hide guide",
   revealCloseAria: "Close the reveal", revealReopen: "View the reveal",
   boredLines: [
     "...Still deciding? Is my face really that interesting?",
@@ -4054,37 +4155,40 @@ en: {
     "...You'll come back next time, right? Then decide already. ...No, take your time.",
     "Heh. Mesmerized by me? ...Kidding. ...Half kidding."
   ],
-  guidePractice: "Practice", guideReading: "How to read her",
+  guidePractice: "Practice", guideReading: "Reading her",
   revealTitle: "The reveal", revealAria: "Reveal after opening",
   revealMoodHead: function(name){ return "This round's mood: <span class=\"mood-name\">" + name + "</span>"; },
   feintNameNone: "Fake a pick",
   feintName: function(name){ return "Fake it: \"Show me your " + name + "\""; },
   askNameNone: "Ask her",
   askName: function(name){ return "\"What's in your " + name + "?\""; },
-  provokeName: "Provoke her", provokeDesc: "Worked up, she blurts out the spot she avoids. Key or trap depends on her mood",
-  waitName: "Wait in silence", waitDesc: "See where her eyes drift. Some days she looks at the key, some days she looks away on purpose",
+  provokeName: "Provoke her", provokeDesc: "Worked up, she blurts out the spot she avoids. Key or trap depends on her mood.",
+  waitName: "Wait in silence", waitDesc: "Where her eyes drift lights up. Some days she looks at the key, some days she looks away on purpose.",
   calloutName: "Call out a bluff",
-  calloutDescReady: "Pick one clue you suspect and call it out",
-  calloutDescLockedQuick: "Unlocks after you open the first lock",
-  calloutDescLockedStory: "Unlocks from DAY 2",
-  calloutDescNeedClue: "Gather two clues with actions first. Once per round",
-  calloutDescNeedSuspect: "No clue you can call out yet. Gather another clue first",
-  calloutDescNoActions: "No actions left this round",
-  calloutDescUsed: "Used up. Calling out a bluff works once per round",
+  calloutDescReady: "",
+  calloutDescLockedQuick: "After the 1st lock",
+  calloutDescLockedStory: "From DAY 2",
+  calloutDescNeedClue: "Needs 2 clues",
+  calloutDescNeedSuspect: "No clue to call out",
+  calloutDescNoActions: "No actions left",
+  calloutDescUsed: "Used (once only)",
+  calloutTip: "Call out one clue you suspect. Right: only that clue was a lie. Wrong: only that clue was true. Needs 2 clues; once per round.",
+  noActionsReason: "No actions left",
+  actHelpLabel: function(name){ return name + " — what it does"; },
   cluesTitle: "Clues",
-  cluesSubGuide: "Her reactions are tendencies, not certainties. The text after \"→\" is how to read each line. Fake a pick works once. Remember how she acted at the start",
-  cluesSubFacts: function(calloutUnlocked){ return "Facts only now — the reading is up to you. Fake a pick works once" + (calloutUnlocked ? ". Calling out a bluff works once, too" : ""); },
-  clueEmpty: "Nothing yet. Gather how RACHE is acting and how she reacts.",
+  cluesSubGuide: "→ = how to read it",
+  cluesSubFacts: function(calloutUnlocked){ return "Facts only"; },
+  clueEmpty: "Nothing yet.",
   cluesAria: "Clues from this round",
   unlockText: "A lock opened",
   actionLabel: function(left){ return left > 0 ? "Actions left: " + left : "No actions left"; },
-  chooseSpot: "Pick a hiding spot first",
-  spotOpen: ["Ask her to open her right hand", "Ask her to open her left hand", "Ask her to show her hair"],
-  feintDescUsed: "Used up. Fake a pick works once per round",
-  feintDescReady: "Once per round, your strongest reaction. Stopping vs. encouraging flips meaning with her mood",
-  feintDescNone: "Pick a hiding spot first. Once per round",
-  askDesc: "Ask what's in the selected spot. Comparing with her opening statement can reveal contradictions",
-  askDescNone: "Pick a hiding spot first",
+  chooseSpot: "Pick a spot",
+  spotOpen: ["Open her right hand", "Open her left hand", "Show me your hair"],
+  feintDescUsed: "Used (once only)",
+  feintDescReady: "Press her and watch her react — your strongest clue. Stopping vs. encouraging flips meaning with her mood. Once per round.",
+  feintDescNone: "Pick a spot first",
+  askDesc: "Ask what's inside. She may lie; comparing with her opening statement can reveal contradictions.",
+  askDescNone: "Pick a spot first",
   spotAria: function(name){ return "Select her " + name; },
   nextRound: "Next round", playAgain: "Play again",
   endClearTitle: "The locks on her heart are open",
@@ -4104,7 +4208,7 @@ en: {
   collectionTitle: "Confession Collection",
   collectionAria: "Confession collection",
   collectionRate: function(count, total){ return count + " / " + total; },
-  collectionNote: "The keeper's record. Every clear leaves one of RACHE's honest confessions here — 20 in all. The more you gather, the more of her you understand.",
+collectionNote: "Each clear leaves one confession. 20 in all.",
   collectionComplete: "Complete! You've heard everything RACHE really feels.",
   collectionLocked: "???",
   collectionNo: function(n){ return "No." + (n < 10 ? "0" : "") + n; },
@@ -4118,7 +4222,7 @@ en: {
   recordsTitle: "Records & Achievements",
   recordsAria: "Records and achievements",
   recordsRate: function(done, total){ return "Achievements " + done + " / " + total; },
-  recordsNote: "Your running record, and proof of every visit. Keep playing in this browser and it grows, little by little.",
+  recordsNote: "Your record and achievements.",
   recordsStatsTitle: "All-time record",
   recordsAchTitle: "Achievements",
   recordsBackToEnd: "Back to end screen",
@@ -4162,129 +4266,112 @@ en: {
     ["Times you read her mood", String(s.moodReads)]
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
-    if (left <= 0) return "Her <b>" + name + "</b>. Hit the button below to open it.";
-    var early = used === 1 ? " Open it now and find the key to <b>recover 1 heart</b>."
-      : used === 0 ? " Find it using exactly one action to <b>recover 1 heart</b>." : "";
-    return feintUsed
-      ? "You picked her <b>" + name + "</b>. Fake a pick is used up. Gather clues by asking, provoking, or waiting — or just open it." + early
-      : "You picked her <b>" + name + "</b>. Fake a pick (once only) or ask her to see how she reacts — or just open it." + early;
+    if (left <= 0) return "Open her <b>" + name + "</b>?";
+    if (used === 1) return "Her <b>" + name + "</b>. Key now = <b>+1 heart</b>.";
+    return "Her <b>" + name + "</b> — act, or open it.";
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
-    if (left > 0){
-      var early = used === 1 ? " Find the key now to <b>recover 1 heart</b>." : "";
-      return "<b>" + left + "</b> action" + (left > 1 ? "s" : "") + " left." + early;
-    }
-    return "No actions left. <b>Open one spot.</b>";
+    if (left <= 0) return "<b>Open one spot.</b>";
+    if (used === 1) return "Key now = <b>+1 heart</b>.";
+    return "<b>" + left + "</b> action" + (left > 1 ? "s" : "") + " left.";
   },
   phaseKeyOpened: function(locks, healed){
-    return "It's the gold key. Lock <b>" + locks + "</b> on her heart is open." +
-      (healed ? " Opening it early <b>recovered 1 heart</b>." : "");
+    return "The key. Lock <b>" + locks + "</b> open." +
+      (healed ? " <b>+1 heart</b>." : "");
   },
   phaseLocksProgress: function(locks){
-    return "<b>" + locks + "</b> lock" + (locks > 1 ? "s" : "") + " open, " + (3 - locks) + " to go. When how she acts changes, change how you read her.";
+    return "Locks <b>" + locks + " / 3</b>.";
   },
-  phaseEmpty: "It's empty. A miss, but you don't lose a heart.",
-  phaseEmptyNext: function(locks, hearts){ return "Locks open: <b>" + locks + "</b>. Hearts: <b>" + hearts + "</b>. Win it back next round."; },
-  phaseTrap: "It's a trap. You lost <b>1 heart</b>.",
-  phaseTrapNext: function(hearts){ return "Hearts left: <b>" + hearts + "</b>. Spots she encourages and spots she stops you on — what they mean flips with her mood."; },
-  phaseRoundPractice: "Round <b>1</b> is practice. Watch how she's acting.",
-  phaseRound2: "Round <b>2</b>. The real game starts here. When how she acts changes, the reading changes too.",
-  phaseRoundN: function(n){ return "Round <b>" + n + "</b>. Watch how she's acting first. What she says may be true, or may be a lie."; },
-  phaseChoose: function(tut){
-    return tut
-      ? "First, <b>point at a spot</b> you're curious about. Picking doesn't open it."
-      : "Remember how she acted at the start. Pick a spot, then use <b>up to 3 actions</b> (Fake a pick only <b>once</b>). <b>Find the key using exactly one action to recover 1 heart.</b>";
-  },
-  guidePracticeIntro: "Practice. Just tap the highlighted spots one step at a time. She is loose and drowsy, so her reactions come out straight. Up to 3 actions; Fake a pick only once.",
-  guideReadingIntro: "From here, how she acts can change. Remember her opening mood and re-read what her reactions mean. Details are under How to play on the title screen.",
-  guidePracticeDone: " That's all 3 clues. Pick the spot that most likely holds the key and open it.",
+  phaseEmpty: "Empty. A miss.",
+  phaseEmptyNext: function(locks, hearts){ return "Locks <b>" + locks + "</b> · Hearts <b>" + hearts + "</b>."; },
+  phaseTrap: "A trap. <b>−1 heart</b>.",
+  phaseTrapNext: function(hearts){ return "Hearts left: <b>" + hearts + "</b>."; },
+  phaseRoundPractice: "Practice round.",
+  phaseRound2: "Round <b>2</b>. For real.",
+  phaseRoundN: function(n){ return "Round <b>" + n + "</b>."; },
+  phaseChoose: function(tut){ return "Pick a hiding spot."; },
+  guidePracticeIntro: "Practice. Tap the highlighted spots. Her reactions come out straight.",
+  guideReadingIntro: "How she acts can change now. Re-read reactions by her opening mood.",
+  guidePracticeDone: " Open the likeliest key spot.",
   guideFeint: {
     stop: function(name, tut){
       return tut
-        ? "She tried to stop you. On loose, drowsy days she steps in when the key spot is about to be opened. Her " + name + " is likely the key. Fake a pick is your once-only, strongest clue."
-        : "She tried to stop you. What it means depends on how she's acting. On loose days she's protecting the key; on on-guard days it's a lure toward the trap; on close days she's worried about the trap. Remember how she acted at the start.";
+        ? "She stopped you. On loose days she stops you on the key. Her " + name + " leans key."
+        : "She stopped you. Loose days: key. On-guard or close days: trap.";
     },
     encourage: function(name, tut){
       return tut
-        ? "She encouraged you. On loose, drowsy days she tries to get you to open the trap spot. Her " + name + " is one to avoid. Fake a pick is your once-only, strongest clue."
-        : "She encouraged you. What it means depends on how she's acting. On loose days she's luring you to the trap; on on-guard or close days she may encourage you even though it's the key. Remember how she acted at the start.";
+        ? "She encouraged you. On loose days she encourages the trap. Avoid her " + name + "."
+        : "She encouraged you. Loose days: trap. On-guard or close days: key.";
     },
     neutral: function(name, tut){
-      return "Her reaction was flat. Empty spots often get a flat reaction, but she can also cover up the key or the trap by going flat. Fake a pick is your once-only, strongest clue.";
+      return "No reaction. Leans empty — but she can cover up.";
     }
   },
-  guideAsk: "That answer was the truth. From round 2 she may lie, so check whether it matches or contradicts her opening statement, and combine it with your other clues.",
+  guideAsk: "Does it match her opening statement, or contradict it?",
   guideProvoke: function(name, tut){
     return tut
-      ? "Worked up, she blurted out the spot she's avoiding. On loose, drowsy days she avoids the key spot. Her " + name + " is likely the key. But on days she acts differently, she may avoid the trap instead."
-      : "She blurted out the spot she's avoiding. On loose and on-guard days she avoids the key; on close, fidgety days she avoids the trap because she's worried. Remember how she acted at the start.";
+      ? "She avoided it. On loose days she avoids the key. Her " + name + " leans key."
+      : "She avoided it. Loose or on-guard days: key. Close days: trap.";
   },
   guideWait: function(name, tut){
     return tut
-      ? "Her eyes went to her " + name + ". On loose, drowsy days, boredom makes her look at the key spot. Compare it with the spot she avoids when provoked."
-      : "Her eyes went to her " + name + ". On loose and close days she looks at the key; on on-guard days she deliberately looks away from it. Remember how she acted at the start.";
+      ? "Her eyes went to her " + name + ". On loose days she looks at the key."
+      : "Her eyes went to her " + name + ". Only on on-guard days does she look away from the key.";
   },
-  clueOpening: function(name, content){ return "Opening statement: \"My " + name + " is " + enContent(content) + "\""; },
-  clueAsk: function(name, content){ return "Asked about her " + name + ": she said it's " + enContent(content); },
-  claimTutorial: function(name, content){ return "In practice her words are straightforward — but check for yourself."; },
-  claimKey: function(name){ return "If it's true, her " + name + " holds the key. If it's a lie, the key is somewhere else. Don't decide on this alone."; },
-  claimTrap: function(name){ return "If it's true, her " + name + " is the trap — avoid it. If it's a lie, her " + name + " holds the key or is empty."; },
-  claimEmpty: function(name){ return "If it's true, her " + name + " is empty. If it's a lie, her " + name + " holds the key or the trap."; },
-  claimSuffix: " Ask her about it and the match or contradiction will make the truth easier to read.",
-  askTutorial: function(name, content){
-    return "In practice her answers are straightforward. From round two, read them against her first statement.";
-  },
+  clueOpening: function(name, content){ return "Said: " + name + " = " + content.toLowerCase(); },
+  clueAsk: function(name, content){ return "Asked: " + name + " = " + content.toLowerCase(); },
+  claimTutorial: function(name, content){ return "Her words are straight."; },
+  claimKey: function(name){ return "If true, the key. Don't decide on this alone."; },
+  claimTrap: function(name){ return "If true, the trap. If a lie, key or empty."; },
+  claimEmpty: function(name){ return "If true, empty. If a lie, key or trap."; },
+  claimSuffix: "",
+  askTutorial: function(name, content){ return "Her answer is straight."; },
   askAgree: function(oName, oClaim, name, claim){
-    return "It matches her opening statement, \"my " + oName + " is " + enContent(oClaim) +
-      "\". Saying the same thing twice makes it more likely to be true. Her " + name + " leans toward " + enContent(claim) + ".";
+    return "Matches her opening statement. Leans true.";
   },
   askContradictSameSpot: function(oName, oClaim, name, claim){
-    return "It contradicts her opening statement, \"my " + oName + " is " + enContent(oClaim) +
-      "\". One of them is a lie, and her answer to your question leans closer to the truth. Her " + name +
-      " leans toward " + enContent(claim) + ", but it's not certain.";
+    return "Contradicts her opening statement. The answer leans true.";
   },
   askContradictSameContent: function(oName, oClaim){
-    return "It contradicts her opening statement, \"my " + oName + " is " + enContent(oClaim) +
-      "\". Each content exists in only one spot, so one of them is a lie. Her answer leans closer to the truth, but combine it with your other clues.";
+    return "Contradicts her opening statement. One is a lie.";
   },
   askCompatible: function(oName, oClaim, thirdName, thirdContent){
-    return "It fits with her opening statement, \"my " + oName + " is " + enContent(oClaim) +
-      "\". If both are true, her " + thirdName + " is " + enContent(thirdContent) +
-      ". But lies mix in, so combine it with your other clues.";
+    return "Fits together. If both true: " + thirdName + " = " + thirdContent.toLowerCase() + ".";
   },
   clueFeintText: {
-    stop: function(name){ return "Fake pick on her " + name + ": she tried to stop you"; },
-    encourage: function(name){ return "Fake pick on her " + name + ": she encouraged you to open it"; },
-    neutral: function(name){ return "Fake pick on her " + name + ": her reaction was flat"; }
+    stop: function(name){ return "Fake pick (" + name + "): stopped you"; },
+    encourage: function(name){ return "Fake pick (" + name + "): encouraged you"; },
+    neutral: function(name){ return "Fake pick (" + name + "): no reaction"; }
   },
   clueFeintInterp: {
     stop: function(name, tut){
-      return tut ? "Her " + name + " might hold the key. On loose days she steps in on the key."
-        : "Depends on how she's acting. On loose days her " + name + " leans key; on on-guard or close days it leans trap.";
+      return tut ? "Her " + name + " leans key."
+        : "Loose days: key. On-guard or close days: trap.";
     },
     encourage: function(name, tut){
-      return tut ? "Her " + name + " might be the trap. On loose days she encourages the trap."
-        : "Depends on how she's acting. On loose days her " + name + " leans trap; on on-guard or close days it leans key.";
+      return tut ? "Her " + name + " leans trap."
+        : "Loose days: trap. On-guard or close days: key.";
     },
-    neutral: function(name){ return "Her " + name + " leans empty. But she can cover up the key or trap, too."; }
+    neutral: function(name){ return "Her " + name + " leans empty. Cover-ups happen."; }
   },
-  clueProvoke: function(name){ return "Provoked her: she blurted out avoiding her " + name; },
+  clueProvoke: function(name){ return "Provoked: avoided her " + name; },
   clueProvokeInterp: function(name, tut){
-    return tut ? "Her " + name + " might hold the key. On loose days she avoids the key."
-      : "Depends on how she's acting. On loose or on-guard days her " + name + " leans key; on close days it leans trap (she's worried).";
+    return tut ? "Her " + name + " leans key."
+      : "Loose or on-guard days: key. Close days: trap.";
   },
-  clueProvokeVague: "Provoked her: she's used to it and gave nothing away",
-  clueWait: function(name){ return "Waited in silence: her eyes drifted to her " + name; },
+  clueProvokeVague: "Provoked: no reaction",
+  clueWait: function(name){ return "Waited: eyes → " + name; },
   clueWaitInterp: function(name, tut){
-    return tut ? "Her " + name + " might hold the key. On loose days she looks at the key."
-      : "Depends on how she's acting. On loose or close days her " + name + " leans key; on on-guard days her eyes avoid the key, so her " + name + " leans not-key.";
+    return tut ? "Her " + name + " leans key."
+      : "Only on-guard days look away from the key; otherwise key.";
   },
-  clueWaitVague: "Waited in silence: she's used to it and her eyes didn't move",
-  clueCalloutHit: function(label){ return "Called out a bluff: " + label + " was a lie"; },
+  clueWaitVague: "Waited: eyes didn't move",
+  clueCalloutHit: function(label){ return "Callout: " + label + " was a lie"; },
   clueCalloutMiss: function(label){ return "Callout: " + label + " was true"; },
   clueExposedTag: "Was a lie",
-  cluePhaseBefore: "Before mood shift", cluePhaseAfter: "After mood shift",
-  clueNoInfoInterp: "No information. Repeating the same action goes flat. Use a different action.",
+  cluePhaseBefore: "Before shift", cluePhaseAfter: "After shift",
+  clueNoInfoInterp: "No info. Try a different action.",
   clueGeneric: "Clue",
   revealChip: function(name, content, opened){ return name + ": " + content + (opened ? " (opened)" : ""); },
   labelOpening: function(name, content){ return "her opening statement that her " + name + " is " + enContent(content); },
@@ -6016,21 +6103,129 @@ setInterval(function(){
   }
 }, 1000);
 
-/* ================= 台詞表示 ================= */
-var typing = false, typeTimer = null, fullText = "", waitResolver = null, pendingAfterType = null;
+/* ================= 台詞表示 =================
+   1回の表示は2〜3行を目安に、長い台詞は文ごとに区切って
+   ページ送りする。地の文と台詞と解説を一度に積まない。 */
+var typing = false, typeTimer = null, fullText = "", waitResolver = null;
 var currentDialogueFn = null;
+var dialoguePages = [], dialoguePageIndex = 0;
+var dialogueOpts = null, dialogueResolve = null;
 function renderDialogue(){ return currentDialogueFn ? currentDialogueFn() : ""; }
+function splitDialoguePages(text){
+  var limit = lang === "ja" ? 76 : 150;
+  var lines = text.split("\n").filter(function(l){ return l.trim(); });
+  if (text.length <= limit && lines.length <= 2) return [text];
+  var units = [];
+  lines.forEach(function(line, li){
+    var parts = line.match(/[^。！？.!?]+[。！？.!?]*\s*/g) || [line];
+    parts.forEach(function(part, pi){
+      var t = part.trim();
+      if (!t) return;
+      units.push({ text: t, br: li > 0 && pi === 0 });
+    });
+  });
+  var pages = [], page = "";
+  function pushPage(){ if (page) pages.push(page); page = ""; }
+  units.forEach(function(u){
+    var t = u.text;
+    while (t.length > limit){
+      var cut = t.lastIndexOf(lang === "ja" ? "、" : " ", limit);
+      if (cut < limit * 0.5) cut = limit;
+      var head = t.slice(0, cut + (lang === "ja" ? 1 : 0)).trim();
+      if (page) pushPage();
+      pages.push(head);
+      t = t.slice(cut + 1).trim();
+    }
+    if (!t) return;
+    var sep = !page ? "" : u.br ? "\n" : lang === "ja" ? "" : " ";
+    if (page && page.length + sep.length + t.length > limit){
+      pushPage();
+      page = t;
+    } else {
+      page += sep + t;
+    }
+  });
+  pushPage();
+  if (pages.length > 1){
+    var lastPage = pages[pages.length - 1];
+    var prevPage = pages[pages.length - 2];
+    if (lastPage.length < limit * 0.35 &&
+        prevPage.length + lastPage.length <= limit * 1.3){
+      pages.splice(pages.length - 2, 2,
+        prevPage + (lang === "ja" ? "" : " ") + lastPage);
+    }
+  }
+  return pages.length ? pages : [text];
+}
 function finishTyping(){
   if (!typing) return;
-  if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+  if (typeTimer){ clearTimeout(typeTimer); typeTimer = null; }
   typing = false;
-  fullText = renderDialogue();
   dialogueText.textContent = fullText;
-  if (pendingAfterType){ var f = pendingAfterType; pendingAfterType = null; f(); }
+  afterDialoguePage();
 }
 var autoAdvanceTimer = null;
 function clearAutoAdvance(){
   if (autoAdvanceTimer){ clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+}
+function afterDialoguePage(){
+  dialogueText.scrollTop = 0;
+  var opts = dialogueOpts || {};
+  var last = dialoguePageIndex >= dialoguePages.length - 1;
+  if (opts.waitClick){
+    nextHint.textContent = last ? t("nextHint")
+      : t("nextHint") + " " + (dialoguePageIndex + 1) + "/" + dialoguePages.length;
+    nextHint.classList.remove("typing-hint");
+    nextHint.style.visibility = "visible";
+    waitResolver = function(){
+      nextHint.style.visibility = "hidden";
+      if (!last){
+        dialoguePageIndex++;
+        showDialoguePage();
+      } else {
+        var r = dialogueResolve; dialogueResolve = null;
+        if (r) r();
+      }
+    };
+    /* 読む間だけ置いて自動で進む。タップで早送りもできる */
+    var autoMs = opts.autoMs == null ? 1500 : opts.autoMs;
+    if (!last && autoMs > 0)
+      autoMs = Math.max(autoMs,
+        Math.min(4200, 1400 + fullText.length * (lang === "ja" ? 42 : 16)));
+    if (autoMs > 0) autoAdvanceTimer = setTimeout(advanceDialogue, autoMs);
+  } else {
+    nextHint.style.visibility = "hidden";
+    var r2 = dialogueResolve; dialogueResolve = null;
+    if (r2) r2();
+  }
+}
+function showDialoguePage(){
+  var text = dialoguePages[dialoguePageIndex] || "";
+  fullText = text;
+  dialogueText.textContent = "";
+  dialogueText.scrollTop = 0;
+  if (textSpeed === "instant"){
+    dialogueText.textContent = text;
+    typing = false;
+    afterDialoguePage();
+    return;
+  }
+  typing = true;
+  nextHint.textContent = t("typingHint");
+  nextHint.classList.add("typing-hint");
+  nextHint.style.visibility = "visible";
+  var i = 0;
+  (function step(){
+    if (!typing) return;
+    i++;
+    dialogueText.textContent = text.slice(0, i);
+    if (i >= text.length){
+      typing = false;
+      afterDialoguePage();
+      return;
+    }
+    typeTimer = setTimeout(step, charDelay(text[i - 1]));
+  })();
 }
 function speak(textOrFn, opts){
   opts = opts || {};
@@ -6039,65 +6234,36 @@ function speak(textOrFn, opts){
   actToken++;
   if (actTimer){ clearTimeout(actTimer); actTimer = null; }
   setActing(opts.actCls || null, opts.blush || 0);
-  currentDialogueFn = typeof textOrFn === "function" ? textOrFn : function(){ return textOrFn; };
+  currentDialogueFn = typeof textOrFn === "function"
+    ? textOrFn : function(){ return textOrFn; };
+  dialogueOpts = opts;
   return new Promise(function(resolve){
+    dialogueResolve = resolve;
     setExpression(opts.expr || "normal");
-    var text = renderDialogue();
-    fullText = text;
-    dialogueText.textContent = "";
-    dialogueText.scrollTop = 0;
-    typing = true;
-    var i = 0;
-    pendingAfterType = afterType;
-    if (textSpeed === "instant"){
-      dialogueText.textContent = text;
-      typing = false; pendingAfterType = null;
-      afterType();
-      return;
-    }
-    nextHint.textContent = t("typingHint");
-    nextHint.classList.add("typing-hint");
-    nextHint.style.visibility = "visible";
-    function step(){
-      if (!typing) return;
-      i++;
-      dialogueText.textContent = text.slice(0, i);
-      dialogueText.scrollTop = dialogueText.scrollHeight;
-      if (i >= text.length){ typing = false; pendingAfterType = null; afterType(); return; }
-      typeTimer = setTimeout(step, charDelay(text[i - 1]));
-    }
-    function afterType(){
-      dialogueText.scrollTop = dialogueText.scrollHeight;
-      if (opts.waitClick){
-        nextHint.textContent = t("nextHint");
-        nextHint.classList.remove("typing-hint");
-        nextHint.style.visibility = "visible";
-        waitResolver = function(){
-          nextHint.style.visibility = "hidden";
-          resolve();
-        };
-        /* 読む間だけ置いて自動で操作可能に戻す。クリックで早送りもできる */
-        var autoMs = opts.autoMs == null ? 1500 : opts.autoMs;
-        if (autoMs > 0) autoAdvanceTimer = setTimeout(advanceDialogue, autoMs);
-      } else {
-        nextHint.style.visibility = "hidden";
-        resolve();
-      }
-    }
-    step();
+    dialoguePages = opts.waitClick
+      ? splitDialoguePages(renderDialogue()) : [renderDialogue()];
+    dialoguePageIndex = 0;
+    showDialoguePage();
   });
 }
 function refreshDialogue(){
   if (!currentDialogueFn) return;
-  if (typing){
-    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
-    typing = false;
-    fullText = renderDialogue();
-    dialogueText.textContent = fullText;
-    if (pendingAfterType){ var f = pendingAfterType; pendingAfterType = null; f(); }
-  } else {
-    fullText = renderDialogue();
-    dialogueText.textContent = fullText;
+  var wasTyping = typing;
+  if (typeTimer){ clearTimeout(typeTimer); typeTimer = null; }
+  typing = false;
+  dialoguePages = dialogueOpts && dialogueOpts.waitClick
+    ? splitDialoguePages(renderDialogue()) : [renderDialogue()];
+  dialoguePageIndex = Math.min(dialoguePageIndex, dialoguePages.length - 1);
+  fullText = dialoguePages[dialoguePageIndex] || "";
+  dialogueText.textContent = fullText;
+  dialogueText.scrollTop = 0;
+  if (wasTyping) afterDialoguePage();
+  else if (waitResolver){
+    var last = dialoguePageIndex >= dialoguePages.length - 1;
+    nextHint.textContent = last ? t("nextHint")
+      : t("nextHint") + " " + (dialoguePageIndex + 1) + "/" + dialoguePages.length;
+    nextHint.classList.remove("typing-hint");
+    nextHint.style.visibility = "visible";
   }
 }
 function advanceDialogue(fromUser){
@@ -6288,20 +6454,29 @@ function selectSpot(i){
   var spot = i, usedFeint = feintUsed, leftNow = actionsLeft, usedNow = actionsUsed();
   setPhase(function(){ return t("phaseSelected")(D.spotNames[spot], usedFeint, leftNow, usedNow); });
 }
+var actTipData = {};
 function updateButtons(){
   var canAct = started && !busy && !resolved && actionsLeft > 0 && !choicePending;
+  /* ボタンには名前＋アイコンだけ。押せない理由だけ短く常時表示し、
+     説明は「？」のツールチップへ回す（段階的開示） */
+  var showReason = started && !busy && !resolved && !choicePending;
   feintBtn.disabled = !canAct || selected < 0 || feintUsed;
-  /* ボタンの名前は常に同じ。選んだ場所は説明文の方に出す */
   $("feintName").textContent = t("feintNameNone");
-  $("feintDesc").textContent = feintUsed ? t("feintDescUsed")
+  $("feintDesc").textContent = !showReason ? ""
+    : feintUsed ? t("feintDescUsed")
     : selected < 0 ? t("feintDescNone")
-    : t("feintName")(D.spotNames[selected]) + "。" + t("feintDescReady");
+    : actionsLeft <= 0 ? t("noActionsReason") : "";
   askBtn.disabled = !canAct || selected < 0;
   $("askName").textContent = t("askNameNone");
-  $("askDesc").textContent = selected < 0 ? t("askDescNone")
-    : t("askName")(D.spotNames[selected]) + " " + t("askDesc");
+  $("askDesc").textContent = !showReason ? ""
+    : selected < 0 ? t("askDescNone")
+    : actionsLeft <= 0 ? t("noActionsReason") : "";
   provokeBtn.disabled = !canAct;
   waitBtn.disabled = !canAct;
+  $("provokeDesc").textContent =
+    showReason && actionsLeft <= 0 ? t("noActionsReason") : "";
+  $("waitDesc").textContent =
+    showReason && actionsLeft <= 0 ? t("noActionsReason") : "";
   var cState = calloutState();
   /* 指摘ボタンは最初から同じ場所に出し続ける（後から現れて
      他のボタンがずれることがない）。使えない間は理由を表示 */
@@ -6311,17 +6486,31 @@ function updateButtons(){
   calloutBtn.classList.toggle("ready", canAct && cState === "ready" && !calloutPicking);
   $("calloutName").textContent = calloutPicking && typeof storyText === "function"
     ? storyText("calloutPicking") : t("calloutName");
-  $("calloutDesc").textContent = cState === "locked"
+  $("calloutDesc").textContent = !showReason ? ""
+    : cState === "locked"
     ? t(gameMode === "story" ? "calloutDescLockedStory" : "calloutDescLockedQuick")
     : cState === "used" ? t("calloutDescUsed")
     : cState === "needClue" ? (actionClueCount() >= 2 ? t("calloutDescNeedSuspect") : t("calloutDescNeedClue"))
-    : actionsLeft <= 0 ? t("calloutDescNoActions") : t("calloutDescReady");
-  /* 説明は名前中心のボタンの補足として、ホバー／長押しのタイトルにも出す */
-  feintBtn.title = $("feintDesc").textContent;
-  askBtn.title = $("askDesc").textContent;
-  provokeBtn.title = t("provokeDesc");
-  waitBtn.title = t("waitDesc");
-  calloutBtn.title = $("calloutDesc").textContent;
+    : actionsLeft <= 0 ? t("calloutDescNoActions") : "";
+  /* 説明文はツールチップ用データとして保持する */
+  var sep = lang === "ja" ? "。" : " ";
+  actTipData = {
+    feint: { title: t("feintNameNone"),
+      body: (selected >= 0 ? t("feintName")(D.spotNames[selected]) + sep : "") + t("feintDescReady") },
+    ask: { title: t("askNameNone"),
+      body: (selected >= 0 ? t("askName")(D.spotNames[selected]) + sep : "") + t("askDesc") },
+    provoke: { title: t("provokeName"), body: t("provokeDesc") },
+    wait: { title: t("waitName"), body: t("waitDesc") },
+    callout: { title: t("calloutName"), body: t("calloutTip") }
+  };
+  var helpBtns = document.querySelectorAll(".act-help");
+  for (var h = 0; h < helpBtns.length; h++){
+    var hid = helpBtns[h].getAttribute("data-act");
+    if (actTipData[hid])
+      helpBtns[h].setAttribute("aria-label", t("actHelpLabel")(actTipData[hid].title));
+  }
+  if (busy || resolved || choicePending) hideActTip();
+  else refreshActTip();
   openBtn.disabled = !started || busy || resolved || selected < 0 || choicePending;
   openBtn.textContent = selected < 0 ? t("chooseSpot") : t("spotOpen")[selected];
   for (var j = 0; j < 3; j++){
@@ -6331,6 +6520,110 @@ function updateButtons(){
   updateHUD();
   updateTutorialHighlight();
 }
+/* ================= 行動ボタンのツールチップ =================
+   「？」タップ／ホバー／フォーカス／長押しで説明を吹き出す。
+   スマホにホバーはないので「？」タップが主経路。 */
+var actTipOpenId = null, actTipPinned = false, actTipAnchor = null;
+function positionActTip(){
+  var tip = $("actTip");
+  if (!actTipAnchor || !tip.classList.contains("show")) return;
+  var r = actTipAnchor.getBoundingClientRect();
+  var w = tip.offsetWidth, h = tip.offsetHeight;
+  var left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
+  var top = r.top - h - 10;
+  if (top < 8) top = r.bottom + 10;
+  if (top + h > window.innerHeight - 8)
+    top = Math.max(8, window.innerHeight - h - 8);
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+function refreshActTip(){
+  if (!actTipOpenId || !actTipData[actTipOpenId]) return;
+  $("actTipTitle").textContent = actTipData[actTipOpenId].title;
+  $("actTipBody").textContent = actTipData[actTipOpenId].body;
+  positionActTip();
+}
+function showActTip(id, anchor, pinned){
+  if (!actTipData[id]) return;
+  actTipOpenId = id; actTipAnchor = anchor;
+  actTipPinned = !!pinned;
+  var tip = $("actTip");
+  tip.classList.add("show");
+  tip.setAttribute("aria-hidden", "false");
+  var helpBtns = document.querySelectorAll(".act-help");
+  for (var i = 0; i < helpBtns.length; i++)
+    helpBtns[i].setAttribute("aria-expanded",
+      helpBtns[i].getAttribute("data-act") === id ? "true" : "false");
+  refreshActTip();
+}
+function hideActTip(){
+  actTipOpenId = null; actTipPinned = false; actTipAnchor = null;
+  var tip = $("actTip");
+  if (tip){
+    tip.classList.remove("show");
+    tip.setAttribute("aria-hidden", "true");
+  }
+  var helpBtns = document.querySelectorAll(".act-help");
+  for (var i = 0; i < helpBtns.length; i++)
+    helpBtns[i].setAttribute("aria-expanded", "false");
+}
+(function(){
+  var helpBtns = document.querySelectorAll(".act-help");
+  var actBtnById = { feint: feintBtn, ask: askBtn, provoke: provokeBtn,
+                     wait: waitBtn, callout: calloutBtn };
+  helpBtns.forEach(function(help){
+    var id = help.getAttribute("data-act");
+    help.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (actTipOpenId === id && actTipPinned) hideActTip();
+      else { sfx("select"); showActTip(id, help, true); }
+    });
+    help.addEventListener("mouseenter", function(){
+      if (!actTipPinned) showActTip(id, help, false);
+    });
+    help.addEventListener("mouseleave", function(){
+      if (!actTipPinned) hideActTip();
+    });
+    help.addEventListener("focus", function(){
+      if (!actTipPinned) showActTip(id, help, false);
+    });
+    help.addEventListener("blur", function(){
+      if (!actTipPinned) hideActTip();
+    });
+    /* 長押しでも説明を出す（押した行動は実行しない） */
+    var btn = actBtnById[id];
+    if (!btn) return;
+    var pressTimer = null, longPressed = false;
+    btn.addEventListener("pointerdown", function(){
+      longPressed = false;
+      pressTimer = setTimeout(function(){
+        longPressed = true;
+        showActTip(id, help, true);
+      }, 520);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){
+      btn.addEventListener(ev, function(){
+        if (pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+      });
+    });
+    btn.addEventListener("click", function(e){
+      if (longPressed){
+        longPressed = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+    btn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  });
+  document.addEventListener("click", function(e){
+    if (actTipOpenId && !e.target.closest(".act-wrap")) hideActTip();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.code === "Escape") hideActTip();
+  });
+  window.addEventListener("resize", hideActTip);
+})();
+
 /* 練習ラウンドは1つずつ光らせて案内する */
 var guideSkipped = false;
 function updateTutorialHighlight(){
@@ -7191,14 +7484,14 @@ ja: {
   storyAgain: "STORY MODE ― もう一度、7日間",
   storyNew: "ストーリーを最初から",
   storyNewConfirm: "本当に最初から？ もう一度押してね",
-  settingsTitleBtn: "SETTINGS ― 設定",
+  settingsTitleBtn: "設定",
   dayKeysLabel: "今日の鍵",
   calloutPicking: "指摘をやめる",
-  calloutPickNote: "疑わしい手がかりを1つ選んで。当たればその手がかりだけが嘘、外れればその手がかりだけが本当。他は分からないまま。",
+  calloutPickNote: "疑わしい手がかりを1つ選んでね。",
   calloutCancel: "やめる",
   clueVerifiedTrue: "本当だった",
-  clueWaitHair: "黙って待つ：視線が髪の中へ泳いだ（前髪を気にして首を傾けた）",
-  clueAdvice: function(name, content){ return "ラチェの助言：「" + name + "は" + content + "。やめといたら？」"; },
+  clueWaitHair: "待つ：視線→髪の中",
+  clueAdvice: function(name, content){ return "助言：" + name + "＝" + content + "（開けないで）"; },
   labelAdvice: function(name, content){ return "ラチェの助言「" + name + "は" + content + "」"; },
   verdictAdvice: function(name, content, wasTrue){
     return wasTrue
@@ -7217,15 +7510,15 @@ ja: {
       (healed ? "<b>ハート+1</b>。" : "");
   },
   phaseDayRound: function(day, round, max, keys, target){
-    return "DAY <b>" + day + "</b>・勝負 <b>" + round + " / " + max +
-      "</b>・今日の鍵 <b>" + keys + " / " + target + "</b>";
+    return "DAY <b>" + day + "</b>・<b>" + round + " / " + max +
+      "</b>・鍵 <b>" + keys + " / " + target + "</b>";
   },
   nextDay: "次の日へ",
   difficultyLabel: "難易度",
-  difficultyNote: "EASYは行動4回＋解説あり。HARDは解説なしで、気分変化と彼女の適応が強くなる。",
+  difficultyNote: "EASYは行動4回。HARDは解説なし・気分変化が強い。",
   choiceLabel: "どうする？",
-  adviceBelieve: "信じる（その場所は開けない）",
-  adviceDoubt: "疑う（自分の読みで行く）",
+  adviceBelieve: "信じる",
+  adviceDoubt: "疑う",
   dayRule: function(target, max){
     return "今日は鍵を" + target + "つ、" + max + "勝負以内に。";
   },
@@ -7260,11 +7553,11 @@ en: {
   settingsTitleBtn: "SETTINGS",
   dayKeysLabel: "Today's keys",
   calloutPicking: "Cancel callout",
-  calloutPickNote: "Pick the one clue you suspect. If you're right, only that clue was a lie; if you're wrong, only that clue was true. The rest stay unknown.",
+  calloutPickNote: "Pick the clue you suspect.",
   calloutCancel: "Cancel",
   clueVerifiedTrue: "Was true",
-  clueWaitHair: "Wait quietly: her eyes drifted to her hair (fussing with her bangs, head tilted)",
-  clueAdvice: function(name, content){ return "Her advice: \"My " + name + " is " + content + ". Maybe don't.\""; },
+  clueWaitHair: "Waited: eyes → hair",
+  clueAdvice: function(name, content){ return "Advice: " + name + " = " + content.toLowerCase() + " (don't open)"; },
   labelAdvice: function(name, content){ return "her advice that her " + name + " was " + content; },
   verdictAdvice: function(name, content, wasTrue){
     return wasTrue
@@ -7283,15 +7576,15 @@ en: {
       (healed ? " <b>Heart +1</b>." : "");
   },
   phaseDayRound: function(day, round, max, keys, target){
-    return "DAY <b>" + day + "</b> · Match <b>" + round + " / " + max +
+    return "DAY <b>" + day + "</b> · <b>" + round + " / " + max +
       "</b> · Keys <b>" + keys + " / " + target + "</b>";
   },
   nextDay: "To the next day",
   difficultyLabel: "Difficulty",
-  difficultyNote: "EASY gives four actions and explanations. HARD removes explanations and strengthens her mood shifts and adaptation.",
+  difficultyNote: "EASY: four actions. HARD: no guide, stronger mood shifts.",
   choiceLabel: "What do you do?",
-  adviceBelieve: "Believe her (don't open that spot)",
-  adviceDoubt: "Doubt her (trust your own read)",
+  adviceBelieve: "Believe her",
+  adviceDoubt: "Doubt her",
   dayRule: function(target, max){
     return "Today: " + target + " keys within " + max + " matches.";
   },
@@ -9423,11 +9716,11 @@ async function nextRound(){
   tutorial = gameMode === "story"
     ? (storyDay === 1 && storyDayRound === 1)
     : roundCount === 1;
-  /* 読み方解説：EASYは常時、HARDは練習だけ、NORMALは序盤だけ */
-  roundGuide = difficulty === "easy" ? true
-    : difficulty === "hard" ? tutorial
+  /* 読み方解説は練習と1段目だけ。以後は手がかりメモに事実だけ残す。
+     HARDは練習だけ。ストーリーはDAY1が序盤にあたる */
+  roundGuide = difficulty === "hard" ? tutorial
     : gameMode === "story" ? storyDay === 1
-    : tutorial || locks === 0 || roundCount === 2;
+    : tutorial || locks === 0;
   if (gameMode === "story" && typeof storySaveCheckpoint === "function"){
     storySaveCheckpoint("mid");
   }
@@ -9493,7 +9786,8 @@ async function nextRound(){
     showGuide("guidePractice", function(){ return t("guidePracticeIntro"); });
   } else if (roundCount === 2){
     setPhasePlain("phaseRound2");
-    showGuide("guideReading", function(){ return t("guideReadingIntro"); });
+    if (roundGuide)
+      showGuide("guideReading", function(){ return t("guideReadingIntro"); });
   } else {
     setPhaseText("phaseRoundN", roundCount);
   }
@@ -9523,8 +9817,10 @@ async function nextRound(){
   clearActing();
   await speak(function(){
     return (memoryLine ? memoryLine + "\n" : "") +
-      D.moodIntros[moodNow][introIdx] + "\n" +
-      fillSpot(D.openingClaims[claim][claimLineIdx], claimSpot);
+      D.moodIntros[moodNow][introIdx];
+  }, { expr: moodExpression(), waitClick: true });
+  await speak(function(){
+    return fillSpot(D.openingClaims[claim][claimLineIdx], claimSpot);
   }, { expr: moodExpression(), waitClick: true });
   if (gameMode === "story" && typeof maybeStoryHelpAdvice === "function"){
     await maybeStoryHelpAdvice();
@@ -9570,9 +9866,7 @@ function applyStaticText(){
   $("revealTitle").textContent = t("revealTitle");
   $("revealNote").setAttribute("aria-label", t("revealAria"));
   $("provokeName").textContent = t("provokeName");
-  $("provokeDesc").textContent = t("provokeDesc");
   $("waitName").textContent = t("waitName");
-  $("waitDesc").textContent = t("waitDesc");
   $("calloutName").textContent = t("calloutName");
   $("cluesTitle").textContent = t("cluesTitle");
   clueEmpty.textContent = t("clueEmpty");
