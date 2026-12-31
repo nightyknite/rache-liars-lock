@@ -6,7 +6,10 @@ import assert from 'node:assert';
 import { BASELINE, extractBalance, currentConfig, runBatch, merge } from './balance-sim.mjs';
 
 const { balance, indexPath } = extractBalance(process.env.RACHE_INDEX || null);
-const html = fs.readFileSync(indexPath, 'utf8');
+// Production code is split across js/; check symbols across all of it.
+const html = ['index.html','js/asset-loader.js','js/i18n/ja-dialogue.js','js/i18n/en-dialogue.js',
+  'js/i18n/ui-text.js','js/game-core.js','js/actions.js','js/story.js','js/round-flow.js']
+  .map(f => fs.readFileSync(new URL('../'+f, import.meta.url), 'utf8')).join('\n');
 const N = 6000, SEED = 20261231;
 let passed = 0;
 function check(name, fn){ fn(); passed++; console.log('ok -', name); }

@@ -3,7 +3,7 @@
 // never changed after the player chooses. Player policies only use
 // observable information, except the clearly separated 'oracle' policy.
 // Current balance numbers are extracted from the BALANCE JSON block in
-// index.html so production and simulation share one source of truth.
+// js/game-core.js so production and simulation share one source of truth.
 export function RNG(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const MOODS=['careless','guarded','clingy'], CONTENTS=['key','empty','trap'];
 const PERMS=[]; for(const a of CONTENTS)for(const b of CONTENTS)for(const c of CONTENTS)if(new Set([a,b,c]).size===3)PERMS.push([a,b,c]);
@@ -582,9 +582,9 @@ export const BASELINE = merge(BASE, {
 
 export function extractBalance(indexPath){
   const candidates = indexPath ? [indexPath] : [
-    'index.html', '../index.html',
+    'js/game-core.js', '../js/game-core.js',
     '../../ts-spaces/rache-jian-xue-noxu/index.html',
-    path.join(path.dirname(fileURLToPath(import.meta.url)), '../index.html'),
+    path.join(path.dirname(fileURLToPath(import.meta.url)), '../js/game-core.js'),
     path.join(path.dirname(fileURLToPath(import.meta.url)),
       '../../ts-spaces/rache-jian-xue-noxu/index.html')
   ];
@@ -595,7 +595,7 @@ export function extractBalance(indexPath){
       if(m) return { balance: JSON.parse(m[1]), indexPath: cand };
     }catch(e){ /* try next */ }
   }
-  throw new Error('BALANCE block not found in index.html; pass --index <path>');
+  throw new Error('BALANCE block not found in js/game-core.js; pass --index <path>');
 }
 
 export function currentConfig(balance, mode){

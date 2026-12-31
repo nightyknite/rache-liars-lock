@@ -18,6 +18,20 @@ for (const [name, e] of Object.entries(manifest)) {
   if (hash !== e.sha256_16) throw new Error(`hash mismatch for ${name}: manifest ${e.sha256_16} != actual ${hash}`);
   writeFileSync(join('dist', e.output), Buffer.from(b64, 'base64'));
 }
+// Point dist code at hashed WebP files instead of Base64 sources.
+import { readdirSync, statSync } from 'node:fs';
+function rewrite(dir) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) rewrite(p);
+    else if (/\.(html|js|css)$/.test(f)) {
+      let t = readFileSync(p, 'utf8');
+      for (const e of Object.values(manifest)) t = t.split(e.source).join(e.output);
+      writeFileSync(p, t);
+    }
+  }
+}
+rewrite('dist');
 console.log(`built dist/ with ${Object.keys(manifest).length} images`);
 
 if (single) {
@@ -30,7 +44,7 @@ if (single) {
     (_, src) => `<script>${readFileSync(src, 'utf8')}</script>`);
   for (const e of Object.values(manifest)) {
     const uri = `data:image/webp;base64,${readFileSync(e.source, 'utf8').trim()}`;
-    html = html.split(e.output).join(uri);
+    html = html.split(e.source).join(uri);
   }
   writeFileSync('dist-single/index.html', html);
   console.log('built dist-single/index.html');
