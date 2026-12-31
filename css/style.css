@@ -2282,3 +2282,9 @@
 .hud{ position:relative; z-index:150; }
 .howto:not([hidden]){ margin-left:0 !important; transform:none !important; width:auto !important; z-index:300; }
 .settings-pop{ z-index:400; }
+
+/* 図鑑・記録も画面内に収まるオーバーレイにして、戻る操作を常に可能にする */
+#collectionScreen.show, #recordsScreen.show{
+  position:fixed; inset:0; z-index:250; overflow-y:auto; overscroll-behavior:contain;
+  padding:14px 16px 44px; background:rgba(14,5,25,.97);
+}
