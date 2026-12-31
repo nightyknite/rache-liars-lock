@@ -1,0 +1,2258 @@
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#150826; --bg2:#1e0d38; --panel:#22103f; --panel2:#2b1550;
+    --ink:#f4ecff; --ink-dim:#c9b8e8; --red:#e83a52; --red-d:#b81f38;
+    --purple:#9b5de5; --purple-l:#c39bff; --gold:#f2b33d; --line:#000;
+  }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(1100px 700px at 50% -10%, #341763 0%, transparent 60%),
+      radial-gradient(800px 600px at 90% 110%, #2a0f4a 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 40%, #0e0519);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+    min-height:100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-x:hidden;
+  }
+  .bg-gear{ position:fixed; z-index:0; opacity:.10; pointer-events:none; color:var(--purple-l); }
+  .bg-gear svg{ width:100%; height:100%; display:block; animation:spin 90s linear infinite; }
+  .bg-gear.g1{ width:520px; height:520px; left:-190px; top:-160px; }
+  .bg-gear.g2{ width:420px; height:420px; right:-150px; bottom:-140px; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .wrap{ position:relative; z-index:1; max-width:880px; margin:0 auto; padding:14px 16px 44px; }
+
+  /* ---------- HUD ---------- */
+  .hud{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:rgba(20,8,38,.82); border:3px solid var(--line); border-radius:16px;
+    padding:8px 14px; box-shadow:0 4px 0 #000;
+  }
+  .hud .group{ display:flex; align-items:center; gap:8px; }
+  .hud .label{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.82rem; letter-spacing:.06em; color:var(--ink-dim); }
+  #lockIcons{ display:flex; gap:5px; }
+  .lock-ico{ position:relative; width:26px; height:30px; color:#57406e; transition:color .4s, transform .4s; }
+  .lock-ico.just-opened{ animation:lockPop .95s cubic-bezier(.2,1.5,.4,1); }
+  .lock-ico.just-opened::after{
+    content:""; position:absolute; left:50%; top:50%; width:34px; height:34px;
+    border:3px solid var(--gold); border-radius:50%; pointer-events:none;
+    transform:translate(-50%,-50%) scale(.4); opacity:0;
+    animation:lockRing .9s ease-out;
+  }
+  @keyframes lockPop{
+    0%{ transform:rotate(0) scale(1); }
+    35%{ transform:rotate(-20deg) scale(1.55); filter:drop-shadow(0 0 12px rgba(242,179,61,.95)); }
+    100%{ transform:rotate(-10deg) scale(1.14); }
+  }
+  @keyframes lockRing{
+    0%{ opacity:.95; transform:translate(-50%,-50%) scale(.4); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.7); }
+  }
+  .lock-ico svg{ width:100%; height:100%; display:block; }
+  .lock-ico.open{ color:var(--gold); transform:rotate(-10deg) scale(1.14); filter:drop-shadow(0 0 6px rgba(242,179,61,.75)); }
+  #heartIcons{ display:flex; gap:4px; }
+  .heart-ico{ width:26px; height:24px; color:var(--red); transition:color .3s, transform .3s; filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
+  .heart-ico svg{ width:100%; height:100%; display:block; }
+  .heart-ico.lost{ color:#3a2456; transform:scale(.78) rotate(-12deg); filter:none; }
+  .heart-ico.healed{ animation:healPop .7s ease; }
+  .heart-ico.heart-hit{ animation:heartHit .65s ease; }
+  @keyframes heartHit{
+    0%{ transform:scale(1.5) rotate(10deg); color:#ff5d73; filter:drop-shadow(0 0 10px rgba(232,58,82,.9)); }
+    55%{ transform:scale(.62) rotate(-18deg); }
+    100%{ transform:scale(.78) rotate(-12deg); }
+  }
+  @keyframes healPop{ 0%{ transform:scale(.6);} 45%{ transform:scale(1.45) rotate(8deg);} 100%{ transform:scale(1);} }
+  .sound-btn{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem;
+    background:var(--panel2); color:var(--ink); border:3px solid #000; border-radius:999px;
+    padding:6px 12px; min-height:36px; cursor:pointer; box-shadow:0 3px 0 #000;
+  }
+  .sound-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #000; }
+  .lang-toggle{
+    display:flex; border:3px solid #000; border-radius:999px; overflow:hidden;
+    box-shadow:0 3px 0 #000; background:var(--panel2);
+  }
+  .lang-toggle button{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem;
+    background:transparent; color:var(--ink-dim); border:none;
+    padding:6px 12px; min-height:36px; cursor:pointer;
+  }
+  .lang-toggle button + button{ border-left:3px solid #000; }
+  .lang-toggle button.active{ background:var(--gold); color:#231200; }
+  @media (max-width:560px){
+    .hud{ padding:8px 10px; gap:8px; }
+    .lock-ico{ width:21px; height:24px; }
+    .heart-ico{ width:21px; height:19px; }
+    .hud .label{ font-size:.74rem; }
+  }
+
+  /* ---------- Title ---------- */
+  /* タイトルでは錠前・ハートを出さず、言語と音だけを上に残す */
+  .hud.title-mode{ justify-content:flex-end; }
+  .hud.title-mode #lockGroup, .hud.title-mode #heartGroup{ display:none; }
+  #titleScreen{ padding-top:14px; }
+  .title-hero{
+    position:relative; display:flex; min-height:540px;
+    border:3px solid #000; border-radius:22px; overflow:hidden;
+    box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55);
+    background:linear-gradient(180deg,#8a68b8 0%,#5b4390 55%,#24103f 100%);
+  }
+  .title-keyvisual{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:65% 50%; display:block;
+    transform-origin:68% 55%;
+    animation:titleDrift 16s ease-in-out infinite alternate;
+  }
+  @keyframes titleDrift{
+    from{ transform:scale(1.015) translateX(0); }
+    to{ transform:scale(1.05) translateX(-8px); }
+  }
+  .title-sparkles{ position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .title-sparkle{
+    position:absolute; left:var(--x); top:var(--y); width:var(--s); aspect-ratio:1;
+    background:linear-gradient(180deg,#ffe9a8,var(--gold));
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.85));
+    opacity:0; animation:titleTwinkle var(--d) ease-in-out var(--delay) infinite;
+  }
+  @keyframes titleTwinkle{
+    0%,100%{ opacity:0; transform:translateY(7px) rotate(0deg) scale(.55); }
+    50%{ opacity:.95; transform:translateY(-9px) rotate(38deg) scale(1); }
+  }
+  .floating-key{
+    position:absolute; width:56px; color:rgba(255,209,102,.88);
+    filter:drop-shadow(0 0 9px rgba(242,179,61,.65));
+    animation:floatKey 7s ease-in-out infinite alternate;
+  }
+  .floating-key svg{ width:100%; display:block; }
+  @keyframes floatKey{
+    from{ transform:translateY(6px) rotate(var(--r)); opacity:.55; }
+    to{ transform:translateY(-12px) rotate(var(--r2)); opacity:.92; }
+  }
+  /* ロゴと文言の登場（タイトルに戻るたび再生） */
+  .title-hero.title-enter .title-pill{ animation:titleRise .55s ease .05s backwards; }
+  .title-hero.title-enter .logo-frame{ animation:logoIn .8s cubic-bezier(.2,1.35,.4,1) .12s backwards; }
+  .title-hero.title-enter .subtitle{ animation:titleRise .55s ease .3s backwards; }
+  .title-hero.title-enter .catchcopy{ animation:titleRise .55s ease .4s backwards; }
+  .title-hero.title-enter .title-actions{ animation:titleRise .6s ease .5s backwards; }
+  @keyframes titleRise{ from{ opacity:0; translate:0 13px; } to{ opacity:1; translate:0 0; } }
+  @keyframes logoIn{
+    from{ opacity:0; transform:translateY(-18px) rotate(-7deg) scale(.92); }
+    to{ opacity:1; transform:translateY(0) rotate(-2deg) scale(1); }
+  }
+  .title-shade{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(90deg, rgba(21,8,38,.78) 0%, rgba(21,8,38,.52) 40%, rgba(21,8,38,0) 66%),
+      linear-gradient(0deg, rgba(14,5,25,.55), transparent 42%);
+  }
+  .title-content{
+    position:relative; z-index:2; width:100%; max-width:460px;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:30px 34px;
+  }
+  .title-pill{
+    align-self:flex-start; transform:rotate(-2deg); margin-bottom:14px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.24em;
+    background:rgba(10,2,22,.82); color:var(--gold);
+    border:3px solid #000; border-radius:999px; padding:3px 16px 3px 19px;
+    box-shadow:0 3px 0 #000;
+  }
+  .logo-frame{
+    width:min(380px,100%); aspect-ratio:2.05/1;
+    border:4px solid #fff; border-radius:16px; overflow:hidden;
+    box-shadow:0 6px 0 #000; transform:rotate(-2deg); background:#1e0d38;
+  }
+  .logo-frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 46%; }
+  .subtitle{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:clamp(1.35rem,3.4vw,1.7rem); letter-spacing:.12em;
+    margin:18px 0 0; color:var(--gold); text-shadow:2px 2px 0 #000;
+  }
+  .catchcopy{
+    margin:10px 0 0; max-width:380px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+    font-size:1.05rem; line-height:1.75; color:#fff;
+    text-shadow:2px 2px 0 rgba(0,0,0,.65);
+  }
+  .title-actions{ display:grid; gap:12px; margin-top:22px; width:min(380px,100%); }
+  .title-actions .big-btn{ margin-top:0; }
+  .title-sub-actions{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .title-actions .howto-btn, .title-actions .collection-btn{
+    font-size:.98rem; letter-spacing:.04em; min-height:52px; padding:12px 6px;
+  }
+  .title-actions .howto-btn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  .title-actions .collection-btn{
+    background:linear-gradient(180deg,#ffd166,#e09a1f); color:#2b1800;
+  }
+  @media (max-width:759px){
+    .title-hero{ min-height:520px; height:min(720px, calc(100dvh - 118px)); }
+    /* 全身と顔がロゴに隠れずブーツまで入るよう、縦画面では
+       画像を右下に縮小配置し、ボタン分を空ける。縁は背景に溶かす */
+    .title-keyvisual{
+      inset:auto; right:-52px; bottom:150px;
+      width:auto; height:305px; object-fit:fill;
+      -webkit-mask-image:
+        linear-gradient(180deg, transparent 0, #000 56px),
+        linear-gradient(90deg, transparent 0, #000 80px);
+      -webkit-mask-composite:source-in;
+      mask-image:
+        linear-gradient(180deg, transparent 0, #000 56px),
+        linear-gradient(90deg, transparent 0, #000 80px);
+      mask-composite:intersect;
+    }
+    .title-shade{
+      background:
+        linear-gradient(180deg, rgba(21,8,38,.62) 0%, rgba(21,8,38,.18) 34%, rgba(21,8,38,0) 52%, rgba(14,5,25,.88) 88%),
+        linear-gradient(90deg, rgba(21,8,38,.45), transparent 62%);
+    }
+    .title-content{ justify-content:flex-start; max-width:none; padding:20px 18px 18px; }
+    .logo-frame{ width:min(210px,58vw); }
+    .subtitle{ font-size:1.18rem; margin-top:14px; }
+    .catchcopy{ font-size:.95rem; max-width:230px; }
+    .title-actions{ margin-top:auto; width:100%; }
+    .title-actions .big-btn{ font-size:1.15rem; }
+    .title-keyvisual{ transform-origin:72% 92%; animation-name:titleDriftMobile; }
+    .floating-key{ width:38px; }
+    .floating-key.fk2{ display:none; }
+  }
+  @keyframes titleDriftMobile{
+    from{ transform:scale(1) translateY(0); }
+    to{ transform:scale(1.028) translateY(-4px); }
+  }
+  @media (min-width:560px) and (max-width:759px){
+    .title-keyvisual{ height:380px; right:-40px; }
+    .logo-frame{ width:min(270px,52vw); }
+    .catchcopy{ max-width:320px; }
+  }
+  .howto{
+    background:rgba(20,8,38,.85); border:3px solid #000; border-radius:16px; box-shadow:0 4px 0 #000;
+    padding:14px 18px; margin-top:18px; line-height:1.8; font-size:.98rem;
+  }
+  .howto[hidden]{ display:none; }
+  .howto b{ color:var(--gold); }
+  .howto .trap-word{ color:#ff8fa0; }
+  .howto h2{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.05rem;
+    letter-spacing:.08em; margin:14px 0 4px; color:var(--ink);
+  }
+  .howto h2:first-child{ margin-top:0; }
+  .howto p{ margin:4px 0; }
+  .howto ul{ margin:4px 0; padding-left:1.25em; }
+  .howto li{ margin:2px 0; }
+  .howto .arrow{ color:var(--gold); font-weight:900; }
+  .howto .mood-table{ display:grid; gap:8px; margin:8px 0; }
+  .howto .mood-row{
+    background:rgba(255,255,255,.06); border:2px solid rgba(195,155,255,.4);
+    border-radius:12px; padding:8px 12px; line-height:1.65;
+  }
+  .howto .mood-row .mood-look{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:var(--purple-l); }
+
+  .big-btn{
+    display:block; width:100%; margin-top:18px; cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.3rem; letter-spacing:.12em;
+    color:#fff; background:linear-gradient(180deg,#f04a63,var(--red-d));
+    border:3px solid #000; border-radius:16px; padding:16px; min-height:60px;
+    box-shadow:0 6px 0 #000; transition:transform .08s, box-shadow .08s;
+  }
+  .big-btn:hover{ transform:translateY(-1px); box-shadow:0 7px 0 #000; }
+  .big-btn:active{ transform:translateY(4px); box-shadow:0 2px 0 #000; }
+  .big-btn:disabled{ opacity:.45; cursor:default; transform:none; }
+
+  /* ---------- Stage: RACHE herself hides the key ---------- */
+  #gameScreen{ display:none; }
+  .stage{ display:flex; justify-content:center; margin-top:14px; }
+  .stage-box{
+    position:relative; width:min(760px,96vw); aspect-ratio:4/3;
+    border:3px solid #000; border-radius:22px; overflow:hidden;
+    box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55);
+    background:#7d5aa8;
+  }
+  /* メイン画像そのものが表情で切り替わる（両手を握る同じポーズの6コマ） */
+  .stage-box img.pose{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block;
+    animation:breathe 5.2s ease-in-out infinite; }
+  .stage-box img.pose.reveal-pose{ object-position:50% 50%; }
+  .stage-box img.pose.hair-pose{ object-position:50% 30%; }
+  /* 表情の切り替えはフェード＋わずかな拡大。呼吸（translate）は止めない */
+  .stage-box img.pose.fade-in{ animation:breathe 5.2s ease-in-out infinite, faceIn .45s ease; }
+  @keyframes breathe{
+    0%,100%{ translate:0 0; scale:1.01; }
+    50%{ translate:0 -4px; scale:1.015; }
+  }
+  @keyframes faceIn{ from{ opacity:.2; scale:1.032; } to{ opacity:1; scale:1.012; } }
+  /* 空っぽ：わずかに沈んで、色も少し引く気まずさ */
+  .stage-box img.pose.empty-sink{ animation:emptySink 1.6s ease forwards; }
+  @keyframes emptySink{
+    0%{ translate:0 0; scale:1.01; object-position:50% 42%; filter:saturate(1) brightness(1); }
+    45%{ translate:0 3px; scale:1.012; object-position:50% 35%; filter:saturate(.7) brightness(.9); }
+    100%{ translate:0 2px; scale:1.011; object-position:50% 37%; filter:saturate(.78) brightness(.93); }
+  }
+  .stage-box.trap-hit{ animation:trapShake .55s ease; }
+  @keyframes trapShake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-6px) rotate(-.55deg); }
+    45%{ transform:translateX(6px) rotate(.55deg); }
+    70%{ transform:translateX(-4px); }
+  }
+  /* ---------- 結果・変化の演出レイヤー（画像の上、隠し場所ボタンの下） ---------- */
+  .stage-fx{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; border-radius:inherit; }
+  .fx-glow{
+    position:absolute; left:var(--fx-x,50%); top:var(--fx-y,46%);
+    width:64%; aspect-ratio:1; border-radius:50%; opacity:0;
+    transform:translate(-50%,-50%) scale(.5);
+    background:radial-gradient(circle, rgba(255,222,130,.9), rgba(242,179,61,.4) 38%, transparent 68%);
+    mix-blend-mode:screen;
+  }
+  .fx-ring{
+    position:absolute; left:var(--fx-x,50%); top:var(--fx-y,46%);
+    width:36%; aspect-ratio:1; border-radius:50%; opacity:0;
+    border:4px solid rgba(255,209,102,.9);
+    transform:translate(-50%,-50%) scale(.35);
+  }
+  .fx-flash{ position:absolute; inset:0; opacity:0; }
+  .fx-sparks span{
+    position:absolute; left:var(--fx-x,50%); top:var(--fx-y,46%);
+    width:var(--s,14px); aspect-ratio:1; opacity:0;
+    background:linear-gradient(180deg,#ffe9a8,var(--gold));
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    filter:drop-shadow(0 0 6px rgba(242,179,61,.9));
+  }
+  .fx-key-icon{
+    position:absolute; left:var(--fx-x,50%); top:var(--fx-y,46%);
+    width:78px; color:var(--gold); opacity:0;
+    filter:drop-shadow(0 0 13px rgba(242,179,61,.95));
+    transform:translate(-50%,-35%) rotate(-24deg) scale(.6);
+  }
+  .fx-key-icon svg{ width:100%; display:block; }
+  @keyframes fxGlow{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.45); }
+    28%{ opacity:.95; }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.3); }
+  }
+  @keyframes fxRing{
+    0%{ opacity:.95; transform:translate(-50%,-50%) scale(.35); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.65); }
+  }
+  @keyframes fxSpark{
+    0%{ opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.4); }
+    18%{ opacity:1; }
+    100%{ opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(150deg) scale(1.05); }
+  }
+  @keyframes fxKeyRise{
+    0%{ opacity:0; transform:translate(-50%,-30%) rotate(-26deg) scale(.55); }
+    30%{ opacity:1; transform:translate(-50%,-72%) rotate(-6deg) scale(1.05); }
+    72%{ opacity:1; }
+    100%{ opacity:0; transform:translate(-50%,-128%) rotate(9deg) scale(1); }
+  }
+  /* 鍵：金の光ときらめき、枠もほんのり光る */
+  .stage-box.fx-key{ animation:keyStageGlow 1.6s ease-out; }
+  @keyframes keyStageGlow{
+    0%{ box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55); }
+    30%{ box-shadow:0 8px 0 #000, 0 0 46px rgba(242,179,61,.75), 0 18px 44px rgba(0,0,0,.55); }
+    100%{ box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55); }
+  }
+  .stage-box.fx-key .fx-glow{ animation:fxGlow 1.5s ease-out forwards; }
+  .stage-box.fx-key .fx-ring{ animation:fxRing 1.2s ease-out .05s forwards; }
+  .stage-box.fx-key .fx-sparks span{ animation:fxSpark 1.05s ease-out var(--delay) forwards; }
+  .stage-box.fx-key .fx-key-icon{ animation:fxKeyRise 1.45s ease-out forwards; }
+  /* 罠：赤いフラッシュ（揺れは trap-hit 側） */
+  .stage-box.fx-trap .fx-flash{
+    background:radial-gradient(ellipse at var(--fx-x,50%) var(--fx-y,46%), rgba(255,90,110,.5), rgba(184,31,56,.34) 55%, rgba(120,10,30,.42));
+    box-shadow:inset 0 0 70px rgba(184,31,56,.65);
+    animation:trapFlash .55s ease-out forwards;
+  }
+  @keyframes trapFlash{ 0%{ opacity:0; } 18%{ opacity:1; } 100%{ opacity:0; } }
+  .stage-box.fx-trap .fx-ring{ border-color:rgba(255,120,140,.9); animation:fxRing .6s ease-out forwards; }
+  /* 空：薄紫のもやがゆっくり引く */
+  .stage-box.fx-empty .fx-glow{
+    background:radial-gradient(circle, rgba(195,170,235,.42), rgba(120,95,180,.2) 45%, transparent 70%);
+    animation:emptyGlow 1.9s ease-out forwards;
+  }
+  @keyframes emptyGlow{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.7); }
+    35%{ opacity:.8; }
+    100%{ opacity:0; transform:translate(-50%,-46%) scale(1.15); }
+  }
+  /* 気分変化：紫の波紋 */
+  .stage-box.fx-mood .fx-glow{
+    background:radial-gradient(circle, rgba(195,155,255,.55), rgba(155,93,229,.28) 45%, transparent 70%);
+    animation:fxGlow 1.3s ease-out forwards;
+  }
+  .stage-box.fx-mood .fx-ring{ border-color:rgba(195,155,255,.95); animation:fxRing 1.25s ease-out forwards; }
+  .dialogue.mood-pulse{ animation:moodDialogue 1.25s ease; }
+  @keyframes moodDialogue{
+    0%{ box-shadow:0 5px 0 #000; }
+    35%{ box-shadow:0 5px 0 #000, 0 0 30px rgba(155,93,229,.75); }
+    100%{ box-shadow:0 5px 0 #000; }
+  }
+  /* イカサマ指摘ヒット：金の斬線ときらめき */
+  .stage-box.fx-callout .fx-flash{
+    background:linear-gradient(115deg, transparent 43%, rgba(255,222,130,.85) 49%, rgba(232,58,82,.55) 51%, transparent 57%);
+    animation:calloutSlash .7s ease-out forwards;
+  }
+  @keyframes calloutSlash{
+    0%{ opacity:0; transform:translateX(-7%); }
+    25%{ opacity:1; }
+    100%{ opacity:0; transform:translateX(7%); }
+  }
+  .stage-box.fx-callout .fx-glow{ animation:fxGlow 1.1s ease-out forwards; }
+  .stage-box.fx-callout .fx-ring{ border-color:rgba(232,58,82,.9); animation:fxRing 1s ease-out forwards; }
+  .stage-box.fx-callout .fx-sparks span{ animation:fxSpark .95s ease-out var(--delay) forwards; }
+  /* イカサマ指摘ミス：灰色の輪がしぼむ */
+  .stage-box.fx-callout-miss .fx-ring{
+    border-color:rgba(201,184,232,.75);
+    animation:calloutMiss .85s ease-out forwards;
+  }
+  @keyframes calloutMiss{
+    0%{ opacity:.8; transform:translate(-50%,-50%) scale(1.15); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(.55); }
+  }
+  /* hiding-spot hotspots over her hands and hair */
+  .spot-btn{
+    position:absolute; z-index:4; background:transparent; border:none; cursor:pointer;
+    padding:0; font-family:inherit; color:var(--ink); -webkit-tap-highlight-color:transparent;
+  }
+  .spot-btn:disabled{ cursor:default; }
+  .spot-btn .spot-ring{
+    position:absolute; inset:6% 8%; border:3px dashed transparent; border-radius:50%;
+    transition:border-color .15s, background .15s, transform .15s; pointer-events:none;
+  }
+  .spot-btn:hover:not(:disabled) .spot-ring{ border-color:rgba(244,236,255,.75); }
+  .spot-btn.selected .spot-ring{
+    border-color:var(--gold); border-style:solid;
+    background:radial-gradient(closest-side, rgba(242,179,61,.20), transparent 72%);
+    transform:scale(1.04);
+  }
+  .spot-label{
+    position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.95rem; letter-spacing:.12em;
+    background:rgba(10,2,22,.78); border:3px solid #000; border-radius:999px; padding:2px 16px;
+    transition:background .15s, color .15s; pointer-events:none;
+  }
+  .spot-btn.selected .spot-label{ background:var(--gold); color:#231200; }
+  .spot-result{ display:none; }
+  .spot-label.result-key{ background:var(--gold); color:#231200; }
+  .spot-label.result-trap{ background:#ffd3da; color:#7a0f22; }
+  .spot-label.result-empty{ background:#e2d8f5; color:#4a3570; }
+  /* right hand: viewer's lower left / left hand: viewer's lower right / hair: upper right */
+  #spot0{ left:0; bottom:0; width:36%; height:46%; }
+  #spot0 .spot-label{ bottom:5%; left:8px; transform:none; }
+  #spot1{ right:0; bottom:0; width:36%; height:46%; }
+  #spot1 .spot-label{ bottom:5%; left:auto; right:8px; transform:none; }
+  #spot2{ right:24%; top:0; width:34%; height:44%; }
+  #spot2 .spot-label{ top:4%; }
+  .spot-btn.feinting .spot-ring{ animation:feintPulse .6s ease; }
+  @keyframes feintPulse{
+    0%,100%{ transform:scale(1.04); }
+    35%{ transform:scale(1.16); }
+    65%{ transform:scale(.98); }
+  }
+  /* 黙って待つ：視線の先が月明かり色に淡く光る。選ぶふりの
+     拡縮パルス（金の選択リング）とは色も動きも分ける。
+     光るのは「見た場所」であって、中身の答えではない */
+  .spot-gaze{
+    position:absolute; inset:2% 4%; border-radius:50%; opacity:0;
+    pointer-events:none; mix-blend-mode:screen;
+    background:radial-gradient(closest-side, rgba(155,231,255,.55),
+      rgba(155,231,255,.20) 55%, transparent 76%);
+  }
+  #spot2 .spot-gaze{ inset:0 6% 16%; }
+  .spot-eye{
+    position:absolute; z-index:2; width:36px; height:36px; opacity:0;
+    display:grid; place-items:center; pointer-events:none;
+    color:#173a4d; background:rgba(205,243,255,.94);
+    border:3px solid #000; border-radius:50%;
+    box-shadow:0 3px 0 #000, 0 0 16px rgba(155,231,255,.85);
+    transform:scale(.5) rotate(-10deg);
+  }
+  .spot-eye svg{ width:24px; height:24px; display:block; }
+  #spot0 .spot-eye{ left:10px; top:6%; }
+  #spot1 .spot-eye{ right:10px; top:6%; }
+  #spot2 .spot-eye{ right:4px; top:17%; }
+  .spot-btn.gaze-lit .spot-gaze{ animation:gazeGlow 2.9s ease forwards; }
+  .spot-btn.gaze-lit .spot-ring{
+    border-color:rgba(155,231,255,.95); border-style:solid;
+    box-shadow:0 0 20px rgba(155,231,255,.85),
+      inset 0 0 26px rgba(155,231,255,.45);
+    animation:gazeRing 2.9s ease forwards;
+  }
+  .spot-btn.gaze-lit .spot-eye{ animation:gazeEye 2.9s ease forwards; }
+  .spot-btn.gaze-lit .spot-label{ background:#cdf3ff; color:#173a4d; }
+  @keyframes gazeGlow{
+    0%{ opacity:0; transform:scale(.9); }
+    14%{ opacity:1; transform:scale(1.04); }
+    72%{ opacity:.9; transform:scale(1.02); }
+    100%{ opacity:0; transform:scale(1.06); }
+  }
+  @keyframes gazeRing{
+    0%{ opacity:0; transform:scale(1.14); }
+    14%{ opacity:1; transform:scale(1.03); }
+    72%{ opacity:1; transform:scale(1.05); }
+    100%{ opacity:0; transform:scale(1.08); }
+  }
+  @keyframes gazeEye{
+    0%{ opacity:0; transform:scale(.5) rotate(-10deg); }
+    12%{ opacity:1; transform:scale(1.14) rotate(3deg); }
+    22%{ transform:scale(1) rotate(0); }
+    78%{ opacity:1; transform:scale(1) rotate(0); }
+    100%{ opacity:0; transform:scale(.82) rotate(0); }
+  }
+  /* 警戒の日：わざと外す視線は芝居がかる。薔薇色に二度瞬いてから
+     止まる（答えの場所は指さない。気分の読み違いを減らすため） */
+  .spot-btn.gaze-lit.gaze-guarded .spot-gaze{
+    background:radial-gradient(closest-side, rgba(255,143,160,.66),
+      rgba(255,143,160,.28) 55%, transparent 76%);
+    animation:gazeGlowGuarded 2.9s ease forwards;
+  }
+  .spot-btn.gaze-lit.gaze-guarded .spot-ring{
+    border-color:rgba(255,160,175,1); border-style:dashed; border-width:4px;
+    box-shadow:0 0 24px rgba(255,120,140,.95),
+      inset 0 0 30px rgba(255,120,140,.55);
+    animation:gazeRingGuarded 2.9s ease forwards;
+  }
+  .spot-btn.gaze-lit.gaze-guarded .spot-eye{
+    color:#7a0f22; background:rgba(255,211,218,.95);
+    box-shadow:0 3px 0 #000, 0 0 16px rgba(255,120,140,.85);
+  }
+  @keyframes gazeGlowGuarded{
+    0%{ opacity:0; transform:scale(.9); }
+    10%{ opacity:1; }
+    18%{ opacity:.25; }
+    27%{ opacity:1; transform:scale(1.04); }
+    72%{ opacity:.9; transform:scale(1.02); }
+    100%{ opacity:0; transform:scale(1.06); }
+  }
+  @keyframes gazeRingGuarded{
+    0%{ opacity:0; transform:scale(1.16) rotate(0); }
+    10%{ opacity:1; }
+    18%{ opacity:.3; }
+    27%{ opacity:1; transform:scale(1.03) rotate(2deg); }
+    72%{ opacity:1; transform:scale(1.05) rotate(2deg); }
+    100%{ opacity:0; transform:scale(1.08) rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .spot-btn.gaze-lit .spot-gaze,
+    .spot-btn.gaze-lit .spot-ring,
+    .spot-btn.gaze-lit .spot-eye{ animation:none; opacity:1; }
+    .spot-btn.gaze-lit .spot-eye{ transform:none; }
+  }
+  body.reduce-motion .spot-btn.gaze-lit .spot-gaze,
+  body.reduce-motion .spot-btn.gaze-lit .spot-ring,
+  body.reduce-motion .spot-btn.gaze-lit .spot-eye{
+    animation:none !important; opacity:1;
+  }
+  body.reduce-motion .spot-btn.gaze-lit .spot-eye{ transform:none; }
+  @media (max-width:560px){
+    .spot-label{ font-size:.82rem; padding:1px 11px; }
+  }
+
+  /* ---------- Dialogue ---------- */
+  .dialogue{
+    position:relative; margin:20px auto 0; max-width:760px;
+    background:rgba(18,6,34,.92); border:3px solid #000; border-radius:18px;
+    box-shadow:0 5px 0 #000; padding:20px 20px 26px; min-height:104px; cursor:pointer;
+  }
+  .name-tag{
+    position:absolute; top:-15px; left:16px; transform:rotate(-2deg);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; letter-spacing:.14em; font-size:.95rem;
+    background:var(--red); color:#fff; border:3px solid #000; border-radius:10px; padding:2px 14px;
+    box-shadow:0 3px 0 #000;
+  }
+  #dialogueText, #openingText{ font-size:1.14rem; line-height:1.75; font-weight:500; white-space:pre-wrap; }
+  .next-hint{
+    position:absolute; right:16px; bottom:8px; color:var(--gold);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem;
+    animation:bob 1s ease-in-out infinite; visibility:hidden;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(3px);} }
+  .phase-note{ text-align:center; color:var(--ink-dim); font-size:.95rem; margin:14px auto 0; max-width:760px; min-height:1.4em; line-height:1.6; }
+  .phase-note b{ color:var(--gold); }
+
+  /* ---------- Opening (skippable, before round 1) ---------- */
+  #openingScreen{ display:none; padding-top:14px; }
+  #openingScreen.show{ display:block; animation:endIn .45s ease; }
+  .opening-frame{
+    position:relative; width:100%; max-width:760px; margin:0 auto; aspect-ratio:4/3;
+    border:3px solid #000; border-radius:22px; overflow:hidden; cursor:pointer;
+    box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55);
+    background:#7d5aa8;
+  }
+  .opening-frame img.pose{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; display:block;
+    animation:breathe 5.2s ease-in-out infinite; }
+  .opening-frame img.pose.fade-in{ animation:breathe 5.2s ease-in-out infinite, faceIn .45s ease; }
+  .opening-pill{
+    position:absolute; z-index:5; top:14px; left:14px; transform:rotate(-2deg);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.82rem; letter-spacing:.22em;
+    background:rgba(10,2,22,.82); color:var(--gold);
+    border:3px solid #000; border-radius:999px; padding:3px 14px 3px 17px;
+    box-shadow:0 3px 0 #000; pointer-events:none;
+  }
+  .skip-btn{
+    position:absolute; z-index:6; top:12px; right:12px; cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.95rem; letter-spacing:.14em;
+    background:rgba(10,2,22,.86); color:var(--gold);
+    border:3px solid #000; border-radius:999px; padding:8px 18px; min-height:44px;
+    box-shadow:0 4px 0 #000; transition:transform .08s, box-shadow .08s, background .15s, color .15s;
+  }
+  .skip-btn:hover{ background:var(--gold); color:#231200; }
+  .skip-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #000; }
+  .opening-progress{
+    position:absolute; left:20px; bottom:8px; color:var(--ink-dim);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.18em;
+  }
+  @media (max-width:560px){
+    .opening-pill{ font-size:.72rem; top:10px; left:10px; padding:2px 11px 2px 14px; }
+    .skip-btn{ top:8px; right:8px; font-size:.88rem; padding:7px 15px; }
+  }
+
+  /* ---------- Guide ---------- */
+  .guide-note{
+    display:none; max-width:760px; margin:14px auto 0;
+    background:#fff3d6; color:#3a2403;
+    border:3px solid #000; border-radius:16px; box-shadow:0 4px 0 #000;
+    padding:12px 16px 13px; line-height:1.7; font-size:.98rem; font-weight:500;
+  }
+  .guide-note.show{ display:block; }
+  .guide-label{
+    display:inline-block; margin-right:10px; padding:1px 12px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.12em;
+    background:var(--gold); color:#231200; border:3px solid #000; border-radius:999px;
+  }
+
+  /* ---------- Reveal (spoiler after opening) ---------- */
+  .reveal-note{
+    display:none; max-width:760px; margin:14px auto 0;
+    background:#efe6ff; color:#2b1550;
+    border:3px solid #000; border-radius:16px; box-shadow:0 4px 0 #000;
+    padding:14px 18px 15px; line-height:1.7; font-size:.97rem;
+  }
+  .reveal-note.show{ display:block; }
+  .reveal-head{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;
+  }
+  .reveal-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.05rem;
+    letter-spacing:.1em; color:var(--red-d);
+  }
+  .reveal-contents{ display:flex; gap:8px; flex-wrap:wrap; }
+  .reveal-chip{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.92rem;
+    border:3px solid #000; border-radius:999px; padding:2px 14px; background:#fff;
+  }
+  .reveal-chip.key{ background:var(--gold); color:#231200; }
+  .reveal-chip.trap{ background:#ffd3da; color:#7a0f22; }
+  .reveal-chip.empty{ background:#e2d8f5; color:#4a3570; }
+  .reveal-chip.opened{ outline:3px solid var(--red); outline-offset:2px; }
+  .reveal-mood{
+    margin:2px 0 10px; padding:10px 14px; border-radius:12px;
+    background:#fff; border:2px solid rgba(43,21,80,.4); line-height:1.7;
+  }
+  .reveal-mood .mood-name{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.08rem;
+    color:var(--red-d); letter-spacing:.08em;
+  }
+  .reveal-rache{
+    margin:0 0 10px; padding:8px 14px; border-radius:12px;
+    background:rgba(232,58,82,.10); border:2px solid rgba(184,31,56,.45);
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:var(--red-d);
+    line-height:1.65;
+  }
+  .reveal-rache:empty{ display:none; }
+  .reveal-list{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:6px; }
+  .reveal-list li{
+    background:rgba(255,255,255,.65); border:2px solid rgba(43,21,80,.35);
+    border-radius:10px; padding:6px 12px;
+  }
+  .verdict{
+    display:inline-block; margin-right:8px; padding:0 10px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.82rem;
+    border:2px solid #000; border-radius:999px; background:#fff;
+  }
+  .verdict.true{ background:#bfe8c8; color:#14532d; }
+  .verdict.bluff{ background:#ffd3da; color:#7a0f22; }
+  .verdict.vague{ background:#e2d8f5; color:#4a3570; }
+  .reveal-conclusion{
+    margin-top:10px; padding:10px 14px; border-radius:12px;
+    background:#2b1550; color:#f4ecff; font-weight:700; line-height:1.75;
+  }
+  .reveal-conclusion b{ color:var(--gold); }
+
+  /* ---------- Actions ---------- */
+  .action-head{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:16px auto 0; max-width:760px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; letter-spacing:.1em; color:var(--ink-dim);
+    font-size:.92rem;
+  }
+  #actionPips{ display:flex; gap:6px; }
+  .action-pip{ width:15px; height:15px; border-radius:50%; border:3px solid #000; background:var(--gold); transition:background .25s, transform .25s; }
+  .action-pip.used{ background:#3a2456; transform:scale(.75); }
+  .actions{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin:12px auto 0; max-width:760px;
+  }
+  @media (min-width:700px){
+    .actions{ grid-template-columns:repeat(4,1fr); }
+    .actions.callout-unlocked{ grid-template-columns:repeat(5,1fr); }
+  }
+  @media (max-width:699px){
+    .actions.callout-unlocked #calloutBtn{ grid-column:1 / -1; min-height:76px; }
+  }
+  .act-btn{
+    cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.02rem; letter-spacing:.03em; color:#fff;
+    border:3px solid #000; border-radius:16px; padding:12px 10px; min-height:92px;
+    box-shadow:0 5px 0 #000; transition:transform .08s, box-shadow .08s, opacity .15s;
+  }
+  .act-btn small{ display:block; font-size:.76rem; font-weight:700; opacity:.94; letter-spacing:.01em; margin-top:4px; line-height:1.45; }
+  .act-btn:active:not(:disabled){ transform:translateY(3px); box-shadow:0 2px 0 #000; }
+  .act-btn:disabled{ opacity:.35; cursor:default; }
+  #feintBtn{ background:linear-gradient(180deg,#a86fe8,#7b3fd4); }
+  #askBtn{ background:linear-gradient(180deg,#5a8fe8,#3455b8); }
+  #provokeBtn{ background:linear-gradient(180deg,#e88a3d,#b85a1f); }
+  #waitBtn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  #calloutBtn{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+  #calloutBtn small{ opacity:.88; }
+  #openBtn{ max-width:760px; margin-left:auto; margin-right:auto; }
+  #openBtn:disabled{ opacity:.4; cursor:default; transform:none; box-shadow:0 6px 0 #000; }
+
+  /* ---------- Clue log ---------- */
+  .clues{
+    position:relative; max-width:760px; margin:20px auto 0;
+    background:#efe6ff; color:#2b1550;
+    border:3px solid #000; border-radius:6px 18px 18px 18px;
+    box-shadow:0 4px 0 #000; padding:10px 16px 12px;
+    transform:rotate(-.4deg);
+  }
+  .clues::before{
+    content:""; position:absolute; top:-12px; left:38px; width:88px; height:20px;
+    background:rgba(242,179,61,.75); border:2px solid rgba(0,0,0,.55);
+    transform:rotate(-3deg); border-radius:2px;
+  }
+  .clues-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .clues-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1rem; letter-spacing:.18em;
+    color:var(--red-d);
+  }
+  .clues-sub{ font-size:.82rem; font-weight:700; color:#5b4390; }
+  .clue-list{
+    list-style:none; margin:6px 0 0; padding:0;
+    display:grid; grid-template-columns:1fr; gap:3px 22px;
+    font-size:.92rem; line-height:1.6; font-weight:500;
+  }
+  @media (min-width:700px){ .clue-list{ grid-template-columns:1fr 1fr; } }
+  .clue-list li{ position:relative; padding-left:16px; }
+  .clue-list li::before{
+    content:"◆"; position:absolute; left:0; top:0; font-size:.62rem; line-height:2.2; color:var(--purple);
+  }
+  .clue-list li.new{ background:rgba(242,179,61,.45); border-radius:6px; animation:clueNew .5s ease; }
+  /* 待つの手がかりは目の印＋場所名の札で、事実だけの段でも
+     視線の先が一目で分かるようにする */
+  .clue-list li.clue-wait{
+    padding-left:8px; padding-right:8px; border-radius:8px; font-weight:700;
+    background:linear-gradient(90deg, rgba(155,231,255,.38), rgba(155,231,255,.10));
+    box-shadow:inset 0 0 0 2px rgba(52,120,160,.45);
+  }
+  .clue-list li.clue-wait::before{ content:none; }
+  .clue-list li.clue-wait.new{
+    background:linear-gradient(90deg, rgba(242,179,61,.55), rgba(155,231,255,.30));
+    box-shadow:inset 0 0 0 2px rgba(52,120,160,.6);
+  }
+  .clue-list li.clue-wait-vague{ background:rgba(155,231,255,.14); box-shadow:none; font-weight:500; }
+  .clue-eye{
+    display:inline-grid; place-items:center; vertical-align:-5px;
+    width:24px; height:24px; margin-right:7px;
+    color:#173a4d; background:#cdf3ff;
+    border:2px solid #000; border-radius:50%;
+  }
+  .clue-eye svg{ width:17px; height:17px; display:block; }
+  .clue-wait-vague .clue-eye{ color:#5b6b78; background:#dfe9ee; opacity:.75; }
+  .clue-spot{
+    display:inline-block; padding:0 9px; margin:0 1px; vertical-align:0;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:#fff;
+    background:var(--purple); border:2px solid #000; border-radius:999px;
+    line-height:1.5;
+  }
+  .clue-list li.just-exposed{
+    background:rgba(232,58,82,.20); border-radius:6px;
+    outline:2px solid rgba(184,31,56,.55); outline-offset:1px;
+    animation:exposedPop .65s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes exposedPop{
+    0%{ transform:scale(.96) rotate(-.6deg); }
+    45%{ transform:scale(1.035) rotate(.4deg); }
+    100%{ transform:scale(1) rotate(0); }
+  }
+  .clue-interp{ display:block; color:#8a4b12; font-size:.86rem; font-weight:700; line-height:1.55; }
+  .clue-tag{
+    display:inline-block; margin-left:8px; padding:0 9px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.74rem; letter-spacing:.06em;
+    border:2px solid #000; border-radius:999px; background:#fff;
+  }
+  .clue-tag.exposed{ background:var(--red); color:#fff; }
+  .clue-tag.phase{ background:#e2d8f5; color:#4a3570; }
+  .mood-phase-tag{
+    display:inline-block; margin-right:8px; padding:0 10px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem;
+    border:2px solid #000; border-radius:999px; background:#e2d8f5; color:#4a3570;
+  }
+  @keyframes clueNew{ from{ transform:scale(.97); } to{ transform:scale(1); } }
+  .clue-empty{ color:#7a63a8; font-size:.9rem; margin:6px 0 0; }
+
+  .hidden{ display:none !important; }
+
+  /* ---------- End screens (clear / bad end) ---------- */
+  #endScreen{ display:none; padding-top:14px; }
+  #endScreen.show{ display:block; animation:endIn .55s ease; }
+  @keyframes endIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
+  .end-frame{
+    position:relative; border:3px solid #000; border-radius:22px; overflow:hidden;
+    box-shadow:0 8px 0 #000, 0 18px 44px rgba(0,0,0,.55); background:#7d5aa8;
+  }
+  #endScreen.clear .end-frame{ box-shadow:0 8px 0 #000, 0 18px 54px rgba(242,179,61,.30); }
+  .end-frame img{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .end-locks{
+    position:absolute; top:14px; left:14px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.92rem; letter-spacing:.1em;
+    background:rgba(10,2,22,.78); color:var(--gold);
+    border:3px solid #000; border-radius:999px; padding:3px 16px;
+  }
+  .end-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; text-align:center;
+    font-size:clamp(1.7rem,6vw,2.6rem); letter-spacing:.08em; line-height:1.35;
+    margin:24px 0 0; color:var(--ink); text-shadow:3px 3px 0 var(--red-d);
+  }
+  #endScreen.bad .end-title{ text-shadow:3px 3px 0 #3a2456; }
+  .end-dialogue{
+    position:relative; margin:24px auto 0; max-width:760px;
+    background:rgba(18,6,34,.92); border:3px solid #000; border-radius:18px;
+    box-shadow:0 5px 0 #000; padding:20px 20px 18px;
+  }
+  .end-line{ margin:0; font-size:1.18rem; line-height:1.8; font-weight:500; white-space:pre-wrap; }
+  .end-subline{
+    margin:12px 0 0; padding-top:12px;
+    border-top:2px dashed rgba(195,155,255,.35);
+    color:var(--ink-dim); line-height:1.7; white-space:pre-wrap;
+  }
+  .end-subline:empty{ display:none; }
+  .end-record{
+    max-width:760px; margin:20px auto 0;
+    background:rgba(20,8,38,.85); border:3px solid #000; border-radius:16px;
+    box-shadow:0 4px 0 #000; padding:14px 16px 16px;
+  }
+  .end-record-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; text-align:center;
+    letter-spacing:.18em; color:var(--gold); margin-bottom:12px;
+  }
+  #endScreen.bad .end-record-title{ color:var(--purple-l); }
+  .end-stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin:0; padding:0;
+  }
+  @media (min-width:700px){ .end-stats{ grid-template-columns:repeat(3,1fr); } }
+  .end-stat{
+    background:rgba(255,255,255,.06); border:2px solid rgba(195,155,255,.35);
+    border-radius:12px; padding:10px 12px; text-align:center;
+  }
+  .end-stat dt{ font-size:.8rem; font-weight:700; letter-spacing:.06em; color:var(--ink-dim); }
+  .end-stat dd{
+    margin:2px 0 0;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.45rem; color:var(--ink);
+  }
+  .end-actions{
+    display:grid; gap:12px; max-width:760px; margin:18px auto 0;
+  }
+  @media (min-width:700px){
+    .end-actions{ grid-template-columns:1fr 1fr; }
+    #endScreen.clear .end-actions{ grid-template-columns:repeat(3,1fr); }
+  }
+  .end-actions .big-btn{ margin-top:0; font-size:1.12rem; padding:14px 8px; }
+  .end-title-btn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+  .end-collection-btn{ background:linear-gradient(180deg,#ffd166,#e09a1f); color:#2b1800; }
+  /* クリア時の本音の番号・NEW・図鑑の収集率 */
+  .end-honne-meta{
+    display:none; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;
+  }
+  .end-honne-meta.show{ display:flex; }
+  .end-honne-no{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.88rem; letter-spacing:.1em;
+    color:var(--purple-l); border:2px solid rgba(195,155,255,.55);
+    border-radius:999px; padding:1px 12px;
+  }
+  .new-badge{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.14em;
+    background:var(--red); color:#fff; border:3px solid #000; border-radius:999px;
+    padding:1px 12px 1px 14px; transform:rotate(-3deg); box-shadow:0 3px 0 #000;
+    animation:newPop .55s ease;
+  }
+  @keyframes newPop{ 0%{ transform:rotate(-3deg) scale(.4);} 60%{ transform:rotate(2deg) scale(1.25);} 100%{ transform:rotate(-3deg) scale(1);} }
+  .end-collection-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.92rem; letter-spacing:.06em;
+    color:var(--gold);
+  }
+
+  /* ---------- 本音コレクション図鑑 ---------- */
+  #collectionScreen{ display:none; padding-top:14px; }
+  #collectionScreen.show{ display:block; animation:endIn .45s ease; }
+  .collection-head{
+    position:relative; max-width:760px; margin:0 auto;
+    background:rgba(20,8,38,.88); border:3px solid #000; border-radius:18px;
+    box-shadow:0 5px 0 #000; padding:20px 20px 18px; text-align:center;
+  }
+  .collection-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:clamp(1.5rem,5.4vw,2.1rem); letter-spacing:.1em; line-height:1.35;
+    margin:0; color:var(--ink); text-shadow:3px 3px 0 var(--red-d);
+  }
+  .collection-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.6rem; letter-spacing:.08em; color:var(--gold); margin-top:8px;
+  }
+  .collection-bar{
+    height:18px; margin:10px auto 0; max-width:440px;
+    background:#160826; border:3px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .collection-bar-fill{
+    height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#e09a1f,var(--gold),#ffd166);
+    transition:width .6s ease;
+  }
+  .collection-note{ margin:12px 0 0; color:var(--ink-dim); line-height:1.7; font-size:.95rem; }
+  .collection-complete{
+    display:none; margin:12px auto 0; max-width:440px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; letter-spacing:.05em;
+    background:var(--gold); color:#2b1800; border:3px solid #000; border-radius:999px;
+    padding:6px 16px; box-shadow:0 3px 0 #000; transform:rotate(-1deg);
+  }
+  .collection-complete.show{ display:block; }
+  .collection-grid{
+    display:grid; grid-template-columns:1fr; gap:14px;
+    max-width:760px; margin:20px auto 0; padding:0; list-style:none;
+  }
+  @media (min-width:700px){ .collection-grid{ grid-template-columns:1fr 1fr; } }
+  .honne-card{
+    position:relative; border:3px solid #000; border-radius:6px 18px 18px 18px;
+    box-shadow:0 4px 0 #000; padding:14px 16px 15px; min-height:104px;
+  }
+  .honne-card.collected{ background:#efe6ff; color:#2b1550; transform:rotate(-.35deg); }
+  .honne-card.collected:nth-child(even){ transform:rotate(.35deg); }
+  .honne-card.locked{
+    background:rgba(20,8,38,.72); color:var(--ink-dim);
+    border-style:dashed; border-color:rgba(195,155,255,.5);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .honne-card.highlight{ outline:4px solid var(--gold); outline-offset:2px; }
+  .honne-no{
+    display:inline-block; margin-bottom:8px; padding:0 12px; vertical-align:1px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.12em;
+    background:var(--purple); color:#fff; border:3px solid #000; border-radius:999px;
+  }
+  .honne-card.locked .honne-no{ background:#3a2456; color:var(--ink-dim); align-self:flex-start; }
+  .honne-card .new-badge{ position:absolute; top:-13px; right:12px; }
+  .honne-text{ margin:0; line-height:1.75; font-weight:500; font-size:1rem; }
+  .honne-keyhole{ width:34px; color:#57406e; }
+  .honne-keyhole svg{ width:100%; display:block; }
+  .honne-locked-text{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.25rem; letter-spacing:.3em; color:#8a76b8; margin:0;
+  }
+  .collection-back{ max-width:760px; margin:22px auto 0; }
+  .collection-back .big-btn{ margin-top:0; background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+
+  /* ---------- Key unlock overlay ---------- */
+  #unlockOverlay{
+    position:fixed; inset:0; z-index:50; display:none;
+    align-items:center; justify-content:center; flex-direction:column; gap:6px;
+    background:rgba(10,2,22,.78);
+  }
+  #unlockOverlay.show{ display:flex; }
+  .unlock-stage{ position:relative; width:230px; height:230px; }
+  /* 鍵穴（幅110px）の円中心は要素中心より30.6px上。鍵の回転中心・光・輪・火花を円中心に合わせる */
+  .unlock-stage::before{
+    content:""; position:absolute; left:50%; top:calc(50% - 30.6px); width:250px; height:250px;
+    border-radius:50%; transform:translate(-50%,-50%) scale(.6); opacity:0;
+    background:radial-gradient(circle, rgba(255,222,130,.75), rgba(242,179,61,.3) 42%, transparent 70%);
+  }
+  .unlock-stage::after{
+    content:""; position:absolute; left:50%; top:calc(50% - 30.6px); width:170px; height:170px;
+    border-radius:50%; border:4px solid rgba(255,209,102,.9);
+    transform:translate(-50%,-50%) scale(.45); opacity:0;
+  }
+  #unlockOverlay.show .unlock-stage::before{ animation:unlockGlow 1.9s ease-out forwards; }
+  #unlockOverlay.show .unlock-stage::after{ animation:unlockRing 1s ease-out .85s forwards; }
+  @keyframes unlockGlow{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.6); }
+    45%{ opacity:.95; }
+    100%{ opacity:.55; transform:translate(-50%,-50%) scale(1.18); }
+  }
+  @keyframes unlockRing{
+    0%{ opacity:.95; transform:translate(-50%,-50%) scale(.45); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.5); }
+  }
+  .unlock-hole{ position:absolute; left:50%; top:50%; width:110px; transform:translate(-50%,-50%); color:#0d0318;
+    filter:drop-shadow(0 0 22px rgba(242,179,61,.55)); }
+  .unlock-hole svg{ width:100%; display:block; }
+  .unlock-key{ position:absolute; left:50%; top:50%; width:150px; color:var(--gold);
+    transform:translate(-88%,calc(-50% - 30.6px)) rotate(-70deg); transform-origin:88% 50%;
+    filter:drop-shadow(0 0 14px rgba(242,179,61,.8)); }
+  .unlock-key svg{ width:100%; display:block; }
+  #unlockOverlay.show .unlock-key{ animation:keyTurn 1.5s cubic-bezier(.6,-0.2,.3,1.25) forwards; }
+  @keyframes keyTurn{
+    0%{ transform:translate(-88%,calc(-50% - 30.6px)) rotate(-70deg); opacity:0; }
+    25%{ opacity:1; }
+    45%{ transform:translate(-88%,calc(-50% - 30.6px)) rotate(-70deg); }
+    75%{ transform:translate(-88%,calc(-50% - 30.6px)) rotate(25deg); }
+    100%{ transform:translate(-88%,calc(-50% - 30.6px)) rotate(0deg); }
+  }
+  .unlock-text{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.5rem; letter-spacing:.2em;
+    color:var(--gold); text-shadow:3px 3px 0 #000; opacity:0;
+  }
+  #unlockOverlay.show .unlock-text{ animation:unlockText .5s ease .95s forwards; }
+  @keyframes unlockText{ from{ opacity:0; transform:translateY(10px) scale(.9);} to{ opacity:1; transform:none;} }
+  .spark{ position:absolute; left:50%; top:calc(50% - 30.6px); width:8px; height:8px; border-radius:50%; background:var(--gold); opacity:0; }
+  #unlockOverlay.show .spark{ animation:sparkFly .8s ease-out 1s forwards; }
+  @keyframes sparkFly{ 0%{ opacity:1; transform:translate(0,0) scale(1);} 100%{ opacity:0; transform:translate(var(--dx),var(--dy)) scale(.3);} }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-gear svg, .next-hint{ animation:none; }
+    .stage-box.trap-hit, .spot-btn.feinting .spot-ring, .heart-ico.healed{ animation:none; }
+    .stage-box img.pose, .stage-box img.pose.fade-in, .stage-box img.pose.empty-sink{ animation:none; }
+    .opening-frame img.pose, .opening-frame img.pose.fade-in{ animation:none; }
+    .title-keyvisual{ animation:none; }
+    .title-sparkle, .floating-key{ animation:none; opacity:.45; }
+    .title-hero.title-enter .title-pill, .title-hero.title-enter .logo-frame,
+    .title-hero.title-enter .subtitle, .title-hero.title-enter .catchcopy,
+    .title-hero.title-enter .title-actions{ animation:none; }
+    .stage-box.fx-key, .dialogue.mood-pulse{ animation:none; }
+    .stage-fx .fx-glow, .stage-fx .fx-ring, .stage-fx .fx-flash,
+    .stage-fx .fx-sparks span, .stage-fx .fx-key-icon{ animation:none !important; opacity:0 !important; }
+    .lock-ico.just-opened, .lock-ico.just-opened::after, .heart-ico.heart-hit{ animation:none; }
+    .clue-list li.new, .clue-list li.just-exposed{ animation:none; }
+    #unlockOverlay.show .unlock-key{ animation:none; transform:translate(-88%,calc(-50% - 30.6px)) rotate(0deg); opacity:1; }
+    #unlockOverlay.show .unlock-text{ animation:none; opacity:1; }
+    #unlockOverlay.show .spark{ animation:none; opacity:0; }
+    #unlockOverlay.show .unlock-stage::before, #unlockOverlay.show .unlock-stage::after{ animation:none; opacity:0; }
+    #endScreen.show, #openingScreen.show, #collectionScreen.show{ animation:none; }
+    .new-badge{ animation:none; }
+    .collection-bar-fill{ transition:none; }
+  }
+
+  /* ============================================================
+     2026-12 改善：スクロール不要の対面レイアウト／存在感／テンポ
+     PC: 左=手がかり 中央=ラチェ+セリフ 右=行動。スマホ: 上HUD・中央・下行動
+     ============================================================ */
+  :root{ --silver:#c8c2d8; --plaid:repeating-linear-gradient(90deg, rgba(232,58,82,.55) 0 10px, rgba(20,4,14,.55) 10px 20px), repeating-linear-gradient(0deg, rgba(232,58,82,.35) 0 10px, rgba(20,4,14,.35) 10px 20px); }
+  .hud{ border-radius:8px; box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(200,194,216,.28); }
+  .sound-btn,.lang-toggle{ border-radius:6px; }
+  .lang-toggle button{ min-height:40px; }
+  .sound-btn{ min-height:40px; }
+  #roundGroup .round-val{ font-family:"Zen Old Mincho",serif; font-weight:900; font-size:1.05rem; color:var(--gold); letter-spacing:.08em; }
+  .hud.title-mode #roundGroup{ display:none; }
+  .settings-wrap{ position:relative; }
+  .settings-btn{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.8rem; background:var(--panel2); color:var(--ink); border:3px solid #000; border-radius:6px; padding:6px 12px; min-height:40px; cursor:pointer; box-shadow:0 3px 0 #000; }
+  .settings-pop{ position:absolute; right:0; top:calc(100% + 10px); z-index:60; width:min(322px,88vw); max-height:calc(100dvh - 84px); overflow-y:auto; background:rgba(16,5,32,.97); border:3px solid #000; border-radius:8px; box-shadow:0 6px 0 #000, inset 0 0 0 1px rgba(200,194,216,.3); padding:14px; display:none; }
+  .settings-pop.show{ display:block; }
+  .settings-pop h3{ margin:0 0 8px; font-family:"Zen Old Mincho",serif; font-size:.95rem; letter-spacing:.14em; color:var(--gold); }
+  .settings-pop .seg{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .settings-pop .seg button{ flex:1; min-height:44px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; color:var(--ink-dim); background:var(--panel2); border:2px solid #000; border-radius:6px; padding:6px 4px; }
+  .settings-pop .seg button.active{ background:var(--gold); color:#231200; }
+  .settings-pop .motion-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.92rem; font-weight:700; }
+  .settings-pop .motion-row button{ min-height:44px; min-width:76px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:var(--ink); background:var(--panel2); border:2px solid #000; border-radius:6px; }
+  .settings-pop .motion-row button.active{ background:var(--red); color:#fff; }
+  .settings-pop .vol-row{ display:grid; grid-template-columns:92px minmax(0,1fr) 44px; align-items:center; gap:8px; min-height:44px; font-size:.88rem; font-weight:700; }
+  .settings-pop .vol-row input[type="range"]{ width:100%; min-width:0; height:36px; margin:0; accent-color:var(--gold); cursor:pointer; }
+  .settings-pop .vol-val{ text-align:right; font-variant-numeric:tabular-nums; color:var(--gold); font-weight:900; }
+  .settings-pop .mute-row{ margin-bottom:14px; }
+  .settings-pop .mute-row button.active{ background:var(--red); color:#fff; }
+
+  /* タイトルは1画面に収める（遊び方を開いたときだけスクロール） */
+  .title-hero{ min-height:min(780px, calc(100dvh - 122px)); border-radius:12px; }
+  .logo-frame{ border-radius:8px; }
+  .big-btn{ border-radius:8px; }
+
+  /* ---------- ゲーム画面：100dvh固定、スクロールなし ---------- */
+  body.game-mode, body.opening-mode{ overflow:hidden; height:100dvh; }
+  body.game-mode .wrap, body.opening-mode .wrap{
+    max-width:none; width:100%; height:100dvh; height:100svh;
+    display:flex; flex-direction:column; gap:10px;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  body.game-mode .hud, body.opening-mode .hud{ flex:0 0 auto; padding:6px 12px; }
+  #gameScreen{ flex:1 1 auto; min-height:0; }
+  .game-layout{ position:relative; height:100%; display:grid; gap:14px;
+    grid-template-columns:minmax(208px,min(17.5vw,332px)) minmax(0,1fr) minmax(218px,min(18.5vw,356px)); }
+  .side-left{ min-height:0; display:flex; flex-direction:column; gap:10px; }
+  .center-col{ min-height:0; display:flex; flex-direction:column; gap:10px; }
+  .side-right{ min-height:0; display:flex; flex-direction:column; gap:10px; }
+  .stage{ flex:1 1 auto; min-height:0; margin-top:0; display:flex; align-items:center; justify-content:center; }
+  .stage-box{ width:min(100%, 1020px, calc((100dvh - 218px) * 1.3333)); aspect-ratio:4/3;
+    border-radius:10px; box-shadow:0 6px 0 #000, 0 14px 36px rgba(0,0,0,.55), inset 0 0 0 1px rgba(200,194,216,.35); }
+  /* 気分で距離感と呼吸が変わる：油断=緩い呼吸／警戒=速く鋭い／甘え=近い */
+  .stage-box{ --pose-scale:1.012; --breathe-dur:5.2s; }
+  .stage-box.mood-careless{ --pose-scale:1.008; --breathe-dur:6.4s; }
+  .stage-box.mood-guarded{ --pose-scale:1.004; --breathe-dur:3.9s; box-shadow:0 6px 0 #000, 0 0 0 2px rgba(232,58,82,.35), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box.mood-clingy{ --pose-scale:1.045; --breathe-dur:4.8s; box-shadow:0 6px 0 #000, 0 0 26px rgba(232,58,82,.28), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box img.pose{ animation:breathe var(--breathe-dur) ease-in-out infinite; transition:rotate .35s ease, filter .4s ease; }
+  .stage-box img.pose.fade-in{ animation:breathe var(--breathe-dur) ease-in-out infinite, faceIn .38s ease; }
+  .stage-box.mood-careless img.pose{ filter:saturate(.92) brightness(1.03); }
+  .stage-box.mood-guarded img.pose{ filter:contrast(1.07) saturate(1.05); }
+  .stage-box.mood-clingy img.pose{ filter:saturate(1.08) brightness(1.02) sepia(.12); }
+  /* 視線の手がかりは「傾き＋横移動」、待機の揺れは「縦の小さな沈み」。
+     意味のない動きを手がかりと読み違えないよう、軸を分ける */
+  .stage-box.glance-left img.pose{ rotate:.9deg; translate:-7px 0; }
+  .stage-box.glance-right img.pose{ rotate:-.9deg; translate:7px 0; }
+  .stage-box.glance-hair img.pose{ rotate:-2deg; translate:5px -5px; }
+  .stage-box.idle-tilt img.pose{ translate:0 3px; }
+  .stage-box.freeze img.pose{ animation-play-state:paused; filter:saturate(.55) contrast(1.08); }
+  @keyframes breathe{ 0%,100%{ translate:0 0; scale:var(--pose-scale,1.01); } 50%{ translate:0 -4px; scale:calc(var(--pose-scale,1.01) + .005); } }
+  .spot-label{ border-radius:4px; }
+  .spot-btn .spot-ring{ border-radius:46% 54% 52% 48% / 54% 46% 54% 46%; }
+  .stage-box.tutorial-spots .spot-btn .spot-ring{ border-color:rgba(242,179,61,.85); border-style:dashed; animation:tutPulse 1.1s ease-in-out infinite; }
+  @keyframes tutPulse{ 0%,100%{ transform:scale(1); opacity:.75; } 50%{ transform:scale(1.07); opacity:1; } }
+  .tutorial-highlight{ outline:4px solid var(--gold) !important; outline-offset:2px; animation:tutBtn 1.1s ease-in-out infinite; }
+  @keyframes tutBtn{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.22); } }
+
+  .dialogue{ flex:0 0 auto; width:100%; max-width:none; margin:0; height:clamp(104px,16.5dvh,134px);
+    overflow:visible; border-radius:8px; padding:18px 18px 24px;
+    box-shadow:0 5px 0 #000, inset 0 0 0 1px rgba(200,194,216,.25); }
+  .dialogue::before{ content:""; position:absolute; left:0; right:0; top:0; height:7px; background:var(--plaid); opacity:.8; }
+  .name-tag{ border-radius:4px; top:-14px; z-index:2; }
+  #dialogueText,#openingText{ font-size:clamp(1rem,1.35vw,1.16rem); line-height:1.65; max-height:100%; overflow-y:auto; scrollbar-width:thin; }
+  .next-hint{ background:rgba(10,2,22,.85); border:2px solid rgba(242,179,61,.6); border-radius:999px; padding:1px 12px; }
+  .next-hint.typing-hint{ color:var(--ink-dim); border-color:rgba(201,184,232,.45); animation:none; font-size:.78rem; }
+
+  .phase-note{ margin:0; max-width:none; min-height:0; height:3.1em; overflow-y:auto; scrollbar-width:thin;
+    text-align:left; font-size:.9rem; line-height:1.55; color:var(--ink-dim); }
+  .action-head{ margin:0; max-width:none; justify-content:space-between; }
+  .actions{ margin:0; max-width:none; display:flex; flex-direction:column; gap:9px; flex:1 1 auto; min-height:0; }
+  .act-btn{ flex:1 1 0; min-height:56px; border-radius:8px; display:grid; grid-template-columns:34px 1fr; column-gap:9px;
+    align-items:center; align-content:center; text-align:left; padding:8px 12px; font-size:1rem; }
+  .act-btn .act-ico{ grid-row:1 / span 2; width:30px; height:30px; color:rgba(255,255,255,.92); }
+  .act-btn .act-ico svg{ width:100%; height:100%; display:block; }
+  .act-btn small{ margin-top:2px; font-size:.74rem; line-height:1.4; }
+  #calloutBtn{ color:#2b1800; } #calloutBtn .act-ico{ color:#5a3403; }
+  #openBtn{ max-width:none; margin:0; flex:0 0 auto; min-height:62px; font-size:1.16rem;
+    background:var(--plaid), linear-gradient(180deg,#f04a63,var(--red-d)); background-blend-mode:multiply; }
+  #nextRoundBtn{ margin:0; flex:0 0 auto; min-height:62px; background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+  #clueToggleBtn{ display:none; }
+
+  .guide-note{ max-width:none; margin:0; flex:0 1 auto; max-height:34%; overflow-y:auto; scrollbar-width:thin;
+    border-radius:6px; font-size:.9rem; line-height:1.62; padding:10px 13px; }
+  .guide-skip{ display:block; margin-top:8px; min-height:44px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900; font-size:.82rem; color:#5a3403; background:transparent; border:2px dashed rgba(90,52,3,.6); border-radius:6px; padding:4px 14px; }
+  .clues{ max-width:none; margin:0; flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+    border-radius:4px 10px 10px 10px; transform:none; padding:12px 14px; }
+  .clues-title{ font-family:"Zen Old Mincho",serif; }
+  .clues-sub{ display:block; margin-top:2px; font-size:.76rem; line-height:1.5; }
+  .clue-list{ grid-template-columns:1fr; overflow-y:auto; scrollbar-width:thin; min-height:0; font-size:.88rem; }
+  .clue-list li{ padding-top:3px; padding-bottom:3px; }
+  #revealReopenBtn{ display:none; min-height:48px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    color:#2b1550; background:#efe6ff; border:3px solid #000; border-radius:8px; box-shadow:0 4px 0 #000; }
+  #revealReopenBtn.show{ display:block; }
+
+  /* ネタバレは左側のドロワー。顔は隠さず、閉じてステージも見られる */
+  .reveal-note{ position:absolute; z-index:30; left:0; top:0; bottom:0; width:min(372px,94vw);
+    max-width:none; margin:0; overflow-y:auto; scrollbar-width:thin; border-radius:8px;
+    box-shadow:0 6px 0 #000, 14px 0 34px rgba(0,0,0,.5); font-size:.92rem; }
+  .reveal-note.show{ display:block; animation:drawerIn .32s ease; }
+  @keyframes drawerIn{ from{ transform:translateX(-16px); opacity:0; } to{ transform:none; opacity:1; } }
+  .reveal-close{ margin-left:auto; min-width:44px; min-height:44px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900; font-size:1rem; color:#fff; background:var(--red-d); border:3px solid #000; border-radius:6px; }
+
+  /* オープニングも1画面 */
+  #openingScreen{ flex:1 1 auto; min-height:0; padding-top:0; }
+  #openingScreen.show{ display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; }
+  .opening-frame{ flex:0 1 auto; width:min(920px,100%,calc((100dvh - 252px) * 1.3333)); aspect-ratio:4/3; border-radius:10px; }
+  #openingScreen .dialogue{ width:min(920px,100%); }
+
+  /* 演出軽減 */
+  body.reduce-motion .bg-gear svg, body.reduce-motion .next-hint,
+  body.reduce-motion .stage-box img.pose, body.reduce-motion .opening-frame img.pose,
+  body.reduce-motion .title-keyvisual, body.reduce-motion .title-sparkle,
+  body.reduce-motion .floating-key, body.reduce-motion .stage-box.tutorial-spots .spot-ring,
+  body.reduce-motion .tutorial-highlight{ animation:none !important; }
+  body.reduce-motion .stage-fx .fx-glow, body.reduce-motion .stage-fx .fx-ring,
+  body.reduce-motion .stage-fx .fx-flash, body.reduce-motion .stage-fx .fx-sparks span,
+  body.reduce-motion .stage-fx .fx-key-icon{ animation:none !important; opacity:0 !important; }
+
+  /* ---------- スマホ縦：HUD / ラチェ+セリフ / 行動2列×2段+決定 ---------- */
+  @media (max-width:899px){
+    /* 配分：HUDと行動まわりを圧縮し、浮いた高さを主画像とセリフ欄へ回す */
+    body.game-mode .wrap, body.opening-mode .wrap{ padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap:6px; }
+    .hud, body.game-mode .hud, body.opening-mode .hud{ gap:4px; flex-wrap:nowrap; padding:4px 6px; }
+    .hud .group{ gap:6px; }
+    .hud .label{ display:none; }
+    .hud button{ white-space:nowrap; }
+    #roundGroup{ display:none; }
+    .lock-ico{ width:16px; height:19px; } .heart-ico{ width:16px; height:14px; }
+    #lockIcons{ gap:4px; } #heartIcons{ gap:3px; }
+    .lang-toggle{ border-width:2px; }
+    .lang-toggle button{ padding:4px 6px; font-size:.72rem; min-height:38px; min-width:40px; }
+    .lang-toggle button + button{ border-left-width:2px; }
+    .sound-btn,.settings-btn{ padding:4px 7px; font-size:.72rem; min-height:40px; min-width:44px; }
+    #roundGroup .round-val{ font-size:.92rem; }
+    .game-layout{ grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:6px; }
+    .center-col{ order:1; gap:6px; }
+    /* 右カラムはグリッド化：決定ボタンと手がかりボタンを横並びにして1行分浮かせる */
+    .side-right{ order:2; display:grid; gap:6px;
+      grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+      grid-template-areas:"phase phase" "head head" "actions actions" "open clue"; }
+    .phase-note{ grid-area:phase; }
+    .action-head{ grid-area:head; }
+    .actions{ grid-area:actions; }
+    #openBtn,#nextRoundBtn{ grid-area:open; }
+    #clueToggleBtn{ grid-area:clue; }
+    .side-left{ position:absolute; z-index:28; left:0; right:0; bottom:0; max-height:62dvh; display:none; }
+    #gameScreen.clues-open .side-left{ display:flex; }
+    .clues{ box-shadow:0 -6px 30px rgba(0,0,0,.55), 0 4px 0 #000; }
+    .guide-note{ max-height:none; box-shadow:0 -6px 30px rgba(0,0,0,.45), 0 4px 0 #000; }
+    /* 主画像：素材の比率（668x572≒1.168）で画面幅いっぱいまで広げる。
+       高さが足りない端末ではステージ実寸に合わせて縮み、はみ出して
+       セリフ欄に重なる（＝タップを邪魔する）ことがない */
+    .stage{ container-type:size; }
+    .stage-box{ aspect-ratio:1.168; width:min(100%, calc((100dvh - 446px) * 1.168));
+      width:min(100cqw, 116.8cqh); }
+    /* 隠し場所のタップ領域を広げ、ラベルも大きく */
+    #spot0{ width:38%; height:50%; }
+    #spot1{ width:38%; height:50%; }
+    #spot2{ right:22%; width:36%; height:46%; }
+    .spot-btn .spot-ring{ inset:4% 6%; }
+    .spot-label{ font-size:.92rem; padding:4px 16px; }
+    #spot0 .spot-label{ bottom:6%; }
+    #spot1 .spot-label{ bottom:6%; }
+    /* セリフ欄：ラウンド開始の「様子＋台詞＋ヒント」（日英とも5〜6行）まで
+       内部スクロールなしで収まる高さ。文字は0.94remまで */
+    .dialogue{ height:172px; padding:15px 14px 14px; }
+    #dialogueText,#openingText{ font-size:.94rem; line-height:1.52; }
+    .phase-note{ height:2.84em; font-size:.78rem; line-height:1.42; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .action-head{ font-size:.85rem; }
+    .action-pip{ width:12px; height:12px; }
+    .actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:none; }
+    .actions.callout-unlocked{ grid-template-columns:1fr 1fr; }
+    .actions.callout-unlocked .act-btn{ min-height:44px; }
+    .actions.callout-unlocked #calloutBtn{ grid-column:1 / -1; min-height:44px; }
+    .act-btn{ min-height:50px; grid-template-columns:24px 1fr; column-gap:7px; padding:6px 9px; font-size:.92rem; }
+    .act-btn .act-ico{ width:22px; height:22px; }
+    .act-btn small{ display:none; }
+    #openBtn{ min-height:52px; font-size:.95rem; letter-spacing:.03em; padding:10px 8px; }
+    #nextRoundBtn{ min-height:52px; font-size:.95rem; letter-spacing:.03em; padding:10px 8px; }
+    #clueToggleBtn{ display:block; min-height:52px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif;
+      font-weight:900; font-size:.92rem; color:#2b1550; background:#efe6ff; border:3px solid #000; border-radius:8px; box-shadow:0 4px 0 #000; }
+    .reveal-note{ left:0; right:0; top:auto; bottom:0; width:auto; max-height:58dvh; }
+    .opening-frame{ aspect-ratio:1.168; width:min(100%, calc((100dvh - 238px) * 1.168)); }
+    .title-hero{ min-height:min(720px, calc(100dvh - 104px)); }
+  }
+  /* 縦に余裕のある端末：画像を少し縦長にして顔を大きく、セリフと案内も広げる */
+  @media (max-width:899px) and (min-height:780px){
+    .stage-box{ aspect-ratio:1.04; width:min(100%, calc((100dvh - 492px) * 1.04));
+      width:min(100cqw, 104cqh); }
+    .dialogue{ height:176px; }
+    .act-btn{ min-height:56px; }
+    .actions.callout-unlocked .act-btn{ min-height:48px; }
+    .actions.callout-unlocked #calloutBtn{ min-height:48px; }
+    #openBtn,#nextRoundBtn,#clueToggleBtn{ min-height:56px; }
+    .opening-frame{ aspect-ratio:1.04; width:min(100%, calc((100dvh - 246px) * 1.04)); }
+  }
+  @media (max-width:899px) and (max-height:700px){
+    .side-right{ grid-template-areas:"head head" "actions actions" "open clue"; }
+    .phase-note{ display:none; }
+    .act-btn{ min-height:46px; }
+    .actions.callout-unlocked .act-btn{ min-height:42px; }
+    .actions.callout-unlocked #calloutBtn{ min-height:42px; }
+    #openBtn,#nextRoundBtn,#clueToggleBtn{ min-height:50px; }
+    .dialogue{ height:150px; }
+  }
+  /* 狭い端末（360px幅など）でも英語HUDがはみ出さないよう、さらに詰める */
+  @media (max-width:380px){
+    .lock-ico{ width:14px; height:17px; } .heart-ico{ width:14px; height:13px; }
+    .lang-toggle button{ padding:4px 5px; font-size:.68rem; min-width:36px; }
+    .sound-btn,.settings-btn{ padding:4px 6px; font-size:.68rem; min-width:40px; }
+    .spot-label{ font-size:.88rem; padding:4px 13px; }
+    #clueToggleBtn{ font-size:.85rem; }
+  }
+
+  .dialogue.rel-late .name-tag{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+
+  /* ============================================================
+     関係性の変化（錠前の段数＝継続変化。気分＝一時変化とは別軸）
+     1段目: 遠く・冷たく・見下ろす余裕
+     2段目: 本気で勝ちにくる、鋭い距離
+     3段目: 近く・温かく・少し素直
+     ============================================================ */
+  .stage-box{ --rel-zoom:0; --rel-breath:1; transition:box-shadow .8s ease; }
+  .stage-box::after{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    transition:background .8s ease, box-shadow .8s ease;
+  }
+  .stage-box.rel-0{ --rel-zoom:-.02; --rel-breath:1.18;
+    box-shadow:0 6px 0 #000, 0 14px 36px rgba(0,0,0,.6), inset 0 0 0 1px rgba(160,150,205,.3); }
+  .stage-box.rel-0::after{
+    background:radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(38,30,92,.34) 100%);
+    box-shadow:inset 0 0 64px rgba(24,16,72,.5);
+  }
+  .stage-box.rel-1{ --rel-zoom:.004; --rel-breath:.92;
+    box-shadow:0 6px 0 #000, 0 0 0 2px rgba(232,58,82,.42), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box.rel-1::after{
+    background:linear-gradient(180deg, rgba(184,31,56,.10), transparent 34%, transparent 72%, rgba(20,4,14,.22));
+    box-shadow:inset 0 0 46px rgba(120,10,34,.34);
+  }
+  .stage-box.rel-2{ --rel-zoom:.024; --rel-breath:1.06;
+    box-shadow:0 6px 0 #000, 0 0 34px rgba(242,179,61,.34), 0 14px 36px rgba(0,0,0,.55); }
+  .stage-box.rel-2::after{
+    background:radial-gradient(ellipse at 50% 40%, rgba(255,196,110,.15), transparent 55%, rgba(150,40,70,.20) 100%);
+    box-shadow:inset 0 0 54px rgba(242,179,61,.20);
+  }
+  .stage-box img.pose{ animation:breathe calc(var(--breathe-dur) * var(--rel-breath)) ease-in-out infinite; }
+  .stage-box img.pose.fade-in{ animation:breathe calc(var(--breathe-dur) * var(--rel-breath)) ease-in-out infinite, faceIn .38s ease; }
+  @keyframes breathe{
+    0%,100%{ translate:0 var(--act-y,0px); scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + var(--day-zoom,0) + var(--act-zoom,0)); }
+    50%{ translate:0 calc(var(--act-y,0px) - 4px); scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + var(--day-zoom,0) + var(--act-zoom,0) + .005); }
+  }
+  @keyframes faceIn{
+    from{ opacity:.2; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + var(--day-zoom,0) + var(--act-zoom,0) + .02); }
+    to{ opacity:1; scale:calc(var(--pose-scale,1.01) + var(--rel-zoom,0) + var(--day-zoom,0) + var(--act-zoom,0)); }
+  }
+  .stage-box.rel-0.idle-tilt img.pose{ translate:0 2px; }
+  .stage-box.rel-1.idle-tilt img.pose{ translate:0 3px; }
+  .stage-box.rel-2.idle-tilt img.pose{ translate:0 4px; }
+  /* 段が上がる瞬間の波紋（気分変化の紫とは違う、金と薔薇色） */
+  .stage-box.fx-rel .fx-glow{
+    background:radial-gradient(circle, rgba(255,222,130,.8), rgba(232,120,150,.34) 45%, transparent 70%);
+    animation:fxGlow 1.5s ease-out forwards;
+  }
+  .stage-box.fx-rel .fx-ring{ border-color:rgba(255,209,102,.95); animation:fxRing 1.4s ease-out forwards; }
+  .stage-box.fx-rel .fx-sparks span{ animation:fxSpark 1.15s ease-out var(--delay) forwards; }
+  .dialogue{ transition:box-shadow .8s ease; }
+  .dialogue.rel-0 .name-tag{ background:linear-gradient(180deg,#e83a52,#b81f38); color:#fff; }
+  .dialogue.rel-1{ box-shadow:0 5px 0 #000, 0 0 22px rgba(184,31,56,.34), inset 0 0 0 1px rgba(232,120,140,.35); }
+  .dialogue.rel-1 .name-tag{ background:linear-gradient(180deg,#7b1e4d,#4a1030); color:#ffd9e2; }
+  .dialogue.rel-2{ box-shadow:0 5px 0 #000, 0 0 26px rgba(242,179,61,.32), inset 0 0 0 1px rgba(255,209,102,.4); }
+  .dialogue.rel-2 .name-tag{ background:linear-gradient(180deg,#ffd166,#d98a16); color:#2b1800; }
+
+  /* ============================================================
+     演技レイヤー（表情コマ＋距離・傾き・赤面の段階）
+     手がかりの視線は横軸（glance-*）、待機と感情の揺れは縦軸と
+     距離（act-*）に分け、意味のない動きを手がかりと読み違えない。
+     頬杖・髪を触るポーズは手の位置が変わるため、選択中の常時
+     表示には使わず、待機・対話・結果の「一時的な演技」に限る。
+     ============================================================ */
+  @property --act-zoom{ syntax:"<number>"; inherits:false; initial-value:0; }
+  @property --act-y{ syntax:"<length>"; inherits:false; initial-value:0px; }
+  .stage-box{ --act-zoom:0; --act-y:0px; --day-zoom:0;
+    transition:box-shadow .8s ease, --act-zoom .45s ease, --act-y .45s ease; }
+  .stage-box.act-close{ --act-zoom:.038; }              /* 身を乗り出す・距離が近い */
+  .stage-box.act-away{ --act-zoom:-.03; --act-y:3px; }  /* 身体が少し後ろに引ける */
+  .stage-box.act-recoil{ --act-zoom:-.018; --act-y:-2px; }
+  .stage-box.act-sink{ --act-y:5px; }                   /* ため息・肩の力が抜ける */
+  .stage-box.act-rise{ --act-y:-3px; }                  /* 肩をすくめる */
+  .stage-box.act-tilt-l img.pose{ rotate:-1.15deg; }
+  .stage-box.act-tilt-r img.pose{ rotate:1.15deg; }
+  .stage-box.act-sigh img.pose{ filter:saturate(.88) brightness(1.02); }
+  /* 机を指で叩く：縦の小さな弾みだけ（横には動かさない） */
+  .stage-box.act-tap img.pose{ animation:breathe calc(var(--breathe-dur) * var(--rel-breath)) ease-in-out infinite, actTap .52s ease-in-out 2; }
+  @keyframes actTap{ 0%,100%{ translate:0 0; } 40%{ translate:0 3px; } }
+  /* 赤面の段階：頬の位置にだけ薄く重ねる（1=わずか、2=はっきり） */
+  .stage-box::before{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0;
+    transition:opacity .5s ease; mix-blend-mode:screen;
+    background:
+      radial-gradient(ellipse 17% 11% at 37% 40%, rgba(255,110,140,.55), transparent 70%),
+      radial-gradient(ellipse 17% 11% at 61% 40%, rgba(255,110,140,.55), transparent 70%);
+  }
+  .stage-box.blush-1::before{ opacity:.45; }
+  .stage-box.blush-2::before{ opacity:.9; }
+  /* DAYごとの距離感（関係性の段とは別に、日で少しずつ近づく） */
+  .stage-box.day-1{ --day-zoom:-.014; }
+  .stage-box.day-2{ --day-zoom:-.006; }
+  .stage-box.day-3{ --day-zoom:0; }
+  .stage-box.day-4{ --day-zoom:.004; }
+  .stage-box.day-5{ --day-zoom:.01; }
+  .stage-box.day-6{ --day-zoom:.016; }
+  .stage-box.day-7{ --day-zoom:.02; }
+  body.reduce-motion .stage-box{ transition:none; }
+  body.reduce-motion .stage-box::before{ transition:none; }
+
+  /* ---------- 本音獲得の演出（クリア画面） ---------- */
+  .end-honne-unlock{
+    display:none; align-items:center; gap:14px; margin:0 0 14px;
+    padding:12px 16px 12px 12px; position:relative; overflow:hidden;
+    border:3px solid #000; border-radius:8px;
+    background:radial-gradient(ellipse at 18% 50%, rgba(242,179,61,.34), transparent 55%),
+      linear-gradient(180deg,#2b1550,#1a0a33);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(255,209,102,.45);
+  }
+  .end-honne-unlock.show{ display:flex; animation:honneUnlockIn .5s ease; }
+  @keyframes honneUnlockIn{ from{ opacity:0; transform:translateY(8px) scale(.98);} to{ opacity:1; transform:none;} }
+  .end-honne-unlock.is-complete{
+    background:radial-gradient(ellipse at 18% 50%, rgba(255,255,255,.5), transparent 55%),
+      linear-gradient(180deg,#ffd166,#e09a1f);
+    color:#2b1800;
+  }
+  .unlock-mini{ position:relative; width:74px; height:74px; flex:0 0 auto; }
+  /* 鍵穴（幅38px）の円中心は要素中心より10.6px上。鍵の回転中心と輪を円中心に合わせる */
+  .unlock-mini-ring{
+    position:absolute; left:50%; top:calc(50% - 10.6px); width:66px; height:66px; border-radius:50%;
+    border:4px solid rgba(255,209,102,.95); opacity:0;
+    transform:translate(-50%,-50%) scale(.4);
+  }
+  .end-honne-unlock.show .unlock-mini-ring{ animation:honneRing 1.1s ease-out .55s forwards; }
+  @keyframes honneRing{
+    0%{ opacity:.95; transform:translate(-50%,-50%) scale(.4); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(1.45); }
+  }
+  .unlock-mini-hole{
+    position:absolute; left:50%; top:50%; width:38px; color:#0d0318;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 10px rgba(242,179,61,.75));
+  }
+  .unlock-mini-hole svg{ width:100%; display:block; }
+  .unlock-mini-key{
+    position:absolute; left:50%; top:50%; width:58px; color:var(--gold);
+    transform:translate(-88%,calc(-50% - 10.6px)) rotate(-64deg); transform-origin:88% 50%;
+    filter:drop-shadow(0 0 9px rgba(242,179,61,.9));
+  }
+  .end-honne-unlock.is-complete .unlock-mini-key{ color:#7a4a03; }
+  .unlock-mini-key svg{ width:100%; display:block; }
+  .end-honne-unlock.show .unlock-mini-key{ animation:honneKeyTurn 1.35s cubic-bezier(.6,-.2,.3,1.25) forwards; }
+  @keyframes honneKeyTurn{
+    0%{ transform:translate(-88%,calc(-50% - 10.6px)) rotate(-64deg); opacity:0; }
+    22%{ opacity:1; }
+    42%{ transform:translate(-88%,calc(-50% - 10.6px)) rotate(-64deg); }
+    74%{ transform:translate(-88%,calc(-50% - 10.6px)) rotate(22deg); }
+    100%{ transform:translate(-88%,calc(-50% - 10.6px)) rotate(0deg); opacity:1; }
+  }
+  .end-honne-unlock-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.12rem; letter-spacing:.08em; color:var(--gold);
+    text-shadow:2px 2px 0 rgba(0,0,0,.65);
+  }
+  .end-honne-unlock.is-complete .end-honne-unlock-title{ color:#2b1800; text-shadow:none; }
+  .end-honne-unlock-sub{ margin-top:3px; line-height:1.6; font-size:.94rem; color:var(--ink); }
+  .end-honne-unlock.is-complete .end-honne-unlock-sub{ color:#4a2c04; font-weight:700; }
+  .end-honne-meta .new-badge{ font-size:.95rem; padding:2px 16px 2px 18px; }
+
+  /* ---------- 本音図鑑：閉じた鍵穴／開いた錠前 ---------- */
+  .collection-head.complete{
+    background:radial-gradient(ellipse at 50% 0%, rgba(242,179,61,.38), transparent 62%),
+      rgba(20,8,38,.92);
+    box-shadow:0 5px 0 #000, 0 0 38px rgba(242,179,61,.42), inset 0 0 0 1px rgba(255,209,102,.55);
+  }
+  .collection-head.complete::before, .collection-head.complete::after{
+    content:""; position:absolute; width:22px; aspect-ratio:1; pointer-events:none;
+    background:linear-gradient(180deg,#ffe9a8,var(--gold));
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.9));
+    animation:titleTwinkle 3.4s ease-in-out infinite;
+  }
+  .collection-head.complete::before{ left:18px; top:16px; }
+  .collection-head.complete::after{ right:18px; top:16px; animation-delay:-1.6s; }
+  .collection-head.complete .collection-rate{ font-size:1.9rem; text-shadow:0 0 18px rgba(242,179,61,.75); }
+  .collection-complete.show{ position:relative; overflow:hidden; animation:completePop .6s cubic-bezier(.2,1.4,.4,1); }
+  .collection-complete.show::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.75) 50%, transparent 68%);
+    transform:translateX(-110%); animation:completeShine 2.2s ease .35s infinite;
+  }
+  @keyframes completePop{ 0%{ transform:rotate(-1deg) scale(.8);} 60%{ transform:rotate(1deg) scale(1.06);} 100%{ transform:rotate(-1deg) scale(1);} }
+  @keyframes completeShine{ 0%{ transform:translateX(-110%);} 55%,100%{ transform:translateX(110%);} }
+  .honne-card{ padding-right:58px; }
+  .honne-card.collected{
+    background:linear-gradient(180deg,#f6efff,#e9dcff);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(242,179,61,.5);
+  }
+  .honne-card.collected::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:5px;
+    background:var(--plaid); opacity:.55; border-radius:0 0 3px 3px;
+  }
+  .honne-card.locked{
+    background:radial-gradient(ellipse at 50% 58%, rgba(155,93,229,.20), transparent 62%),
+      rgba(16,6,32,.82);
+    box-shadow:0 4px 0 #000, inset 0 0 34px rgba(0,0,0,.55);
+  }
+  .honne-lock-ico{
+    position:absolute; top:10px; right:13px; width:32px; height:38px;
+    color:#6b5490; pointer-events:none;
+  }
+  .honne-lock-ico svg{ width:100%; height:100%; display:block; }
+  .honne-card.collected .honne-lock-ico{
+    color:var(--gold); transform:rotate(-13deg);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.8));
+  }
+  .honne-card .new-badge{ right:54px; }
+  .honne-keyhole{
+    width:56px; height:66px; display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 42%, rgba(195,155,255,.28), rgba(20,8,38,.9) 68%);
+    border:2px solid rgba(195,155,255,.5); border-radius:50%;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.7), 0 0 14px rgba(155,93,229,.28);
+  }
+  .honne-keyhole svg{ width:30px; }
+  .honne-card.highlight.is-new{
+    outline:4px solid var(--gold); outline-offset:2px;
+    box-shadow:0 4px 0 #000, 0 0 34px rgba(242,179,61,.65);
+    animation:honneCardOpen 1.15s cubic-bezier(.2,1.3,.4,1);
+  }
+  .honne-card.highlight.is-new .honne-lock-ico{ animation:lockOpenPop 1.15s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes honneCardOpen{
+    0%{ transform:rotate(-1.4deg) scale(.96); }
+    45%{ transform:rotate(.8deg) scale(1.035); }
+    100%{ transform:rotate(-.35deg) scale(1); }
+  }
+  @keyframes lockOpenPop{
+    0%{ transform:rotate(0) scale(1); }
+    40%{ transform:rotate(-26deg) scale(1.5); }
+    100%{ transform:rotate(-13deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .end-honne-unlock.show, .collection-complete.show,
+    .honne-card.highlight.is-new, .honne-card.highlight.is-new .honne-lock-ico{ animation:none; }
+    .end-honne-unlock.show .unlock-mini-key{ animation:none; opacity:1; transform:translate(-88%,calc(-50% - 10.6px)) rotate(0deg); }
+    .end-honne-unlock.show .unlock-mini-ring, .collection-complete.show::after{ animation:none; opacity:0; }
+    .collection-head.complete::before, .collection-head.complete::after{ animation:none; opacity:.7; }
+  }
+  body.reduce-motion .end-honne-unlock.show, body.reduce-motion .collection-complete.show,
+  body.reduce-motion .honne-card.highlight.is-new,
+  body.reduce-motion .honne-card.highlight.is-new .honne-lock-ico{ animation:none !important; }
+  body.reduce-motion .end-honne-unlock.show .unlock-mini-key{
+    animation:none !important; opacity:1; transform:translate(-88%,calc(-50% - 10.6px)) rotate(0deg);
+  }
+  body.reduce-motion .end-honne-unlock.show .unlock-mini-ring,
+  body.reduce-motion .collection-complete.show::after{ animation:none !important; opacity:0; }
+  body.reduce-motion .collection-head.complete::before,
+  body.reduce-motion .collection-head.complete::after{ animation:none !important; opacity:.7; }
+  body.reduce-motion .stage-box.fx-rel .fx-glow, body.reduce-motion .stage-box.fx-rel .fx-ring,
+  body.reduce-motion .stage-box.fx-rel .fx-sparks span{ animation:none !important; opacity:0 !important; }
+  #revealNextBtn{ margin-top:14px; }
+  #clueToggleBtn.has-guide{ background:var(--gold); color:#2b1800; }
+  @media (max-width:899px){
+    .side-left{ display:flex; pointer-events:none; }
+    .side-left .clues{ display:none; pointer-events:auto; }
+    #gameScreen.clues-open .side-left .clues{ display:flex; }
+    .side-left .guide-note{ display:none; }
+    #gameScreen.clues-open .side-left .guide-note.show{ display:block; pointer-events:auto; max-height:26dvh; }
+    #revealReopenBtn{ pointer-events:auto; }
+    #gameScreen.clues-open #revealReopenBtn.show{ display:block; }
+    #revealReopenBtn.show{ display:none; }
+  }
+
+  /* ---------- 記録と実績 ---------- */
+  .title-sub-actions{ grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .title-actions .howto-btn, .title-actions .collection-btn, .title-actions .records-btn{
+    font-size:.95rem; letter-spacing:.02em; padding:12px 4px; line-height:1.35;
+  }
+  .title-actions .records-btn, .end-records-btn{
+    background:linear-gradient(180deg,#8e2438,#571426); color:#ffe9ee;
+  }
+  @media (max-width:759px){
+    .title-sub-actions{ gap:8px; }
+    .title-actions .howto-btn, .title-actions .collection-btn, .title-actions .records-btn{
+      font-size:.84rem; min-height:52px;
+    }
+  }
+  .end-actions{ grid-template-columns:1fr 1fr; }
+  .end-actions .big-btn{ font-size:1.02rem; letter-spacing:.04em; line-height:1.35; }
+  #endScreen.bad #endReplayBtn{ grid-column:1 / -1; }
+  @media (min-width:700px){
+    #endScreen.clear .end-actions{ grid-template-columns:repeat(4,1fr); }
+    #endScreen.bad .end-actions{ grid-template-columns:repeat(3,1fr); }
+    #endScreen.bad #endReplayBtn{ grid-column:auto; }
+  }
+  /* ---------- エンディングごとの専用画像 ---------- */
+  .end-frame img{ animation:endImgIn .9s ease; }
+  @keyframes endImgIn{ from{ transform:scale(1.045); } to{ transform:scale(1); } }
+  /* 切り取り位置は顔と見せ場が残る場所へ（スマホで高さを抑えたとき用）。
+     NORMALは小さく振る手と寂しげな顔、TRUEは涙ぐんだ顔と胸の前で抱えた鍵を残す */
+  #endScreen[data-ending="story-normal"] .end-frame img{ object-position:47% 42%; }
+  #endScreen[data-ending="story-friend"] .end-frame img{ object-position:50% 43%; }
+  #endScreen[data-ending="story-true"] .end-frame img{ object-position:50% 50%; }
+  #endScreen[data-ending="story-bad"] .end-frame img{ object-position:50% 45%; }
+  #endScreen[data-ending="story-normal"] .end-frame{
+    box-shadow:0 8px 0 #000, 0 18px 54px rgba(150,130,220,.30);
+  }
+  #endScreen[data-ending="story-true"] .end-frame{
+    box-shadow:0 8px 0 #000, 0 18px 60px rgba(242,179,61,.45);
+  }
+  #endScreen[data-ending="story-friend"] .end-frame{
+    box-shadow:0 8px 0 #000, 0 18px 54px rgba(232,58,82,.32);
+  }
+  @media (prefers-reduced-motion: reduce){ .end-frame img{ animation:none; } }
+  body.reduce-motion .end-frame img{ animation:none; }
+  /* スマホ：画像・台詞・ボタンを1画面に。記録はボタンの下へ回す */
+  @media (max-width:759px){
+    #endScreen{ padding-top:8px; }
+    #endScreen.show{ display:flex; flex-direction:column; }
+    .end-frame{ order:1; }
+    .end-frame img{ height:min(56.25vw, 33dvh); aspect-ratio:auto; }
+    .end-locks{ top:10px; left:10px; font-size:.82rem; padding:2px 12px; }
+    .end-title{ order:2; font-size:1.32rem; margin:12px 0 0; }
+    .end-dialogue{ order:3; width:100%; margin:18px 0 0; padding:16px 14px 12px; }
+    .end-line{ font-size:1rem; line-height:1.65; }
+    .end-subline{ font-size:.9rem; line-height:1.6; margin-top:8px; padding-top:8px; }
+    .end-honne-meta{ margin-bottom:8px; }
+    .end-honne-unlock{ margin-bottom:10px; padding:8px 12px 8px 8px; gap:10px; }
+    .end-honne-unlock .unlock-mini{ width:52px; height:52px; }
+    .end-honne-unlock-title{ font-size:1rem; }
+    .end-honne-unlock-sub{ font-size:.86rem; line-height:1.5; }
+    .end-actions{ order:4; width:100%; margin:12px 0 0; gap:8px; }
+    .end-actions .big-btn{ min-height:48px; padding:10px 6px; font-size:.95rem; }
+    .end-record{ order:5; width:100%; margin:16px 0 0; }
+  }
+  #recordsScreen{ display:none; padding-top:14px; }
+  #recordsScreen.show{ display:block; animation:endIn .45s ease; }
+  .records-head{
+    position:relative; max-width:760px; margin:0 auto;
+    background:radial-gradient(ellipse at 50% 0%, rgba(232,58,82,.26), transparent 62%),
+      rgba(20,8,38,.9);
+    border:3px solid #000; border-radius:12px;
+    box-shadow:0 5px 0 #000, inset 0 0 0 1px rgba(200,194,216,.3);
+    padding:20px 20px 18px; text-align:center;
+  }
+  .records-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:clamp(1.5rem,5.4vw,2.1rem); letter-spacing:.1em; line-height:1.35;
+    margin:0; color:var(--ink); text-shadow:3px 3px 0 var(--red-d);
+  }
+  .records-rate{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.45rem; letter-spacing:.08em; color:var(--gold); margin-top:8px;
+  }
+  .records-bar{
+    height:18px; margin:10px auto 0; max-width:440px;
+    background:#160826; border:3px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .records-bar-fill{
+    height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#b81f38,var(--red),#ffd166);
+    transition:width .6s ease;
+  }
+  .records-note{ margin:12px 0 0; color:var(--ink-dim); line-height:1.7; font-size:.95rem; }
+  .records-section-title{
+    display:flex; align-items:center; gap:12px;
+    max-width:760px; margin:26px auto 0;
+    font-family:"Zen Old Mincho",serif; font-weight:900; font-size:1.08rem;
+    letter-spacing:.2em; color:var(--gold);
+  }
+  .records-section-title::after{
+    content:""; flex:1; border-top:2px dashed rgba(195,155,255,.45);
+  }
+  .records-stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    max-width:760px; margin:14px auto 0; padding:0;
+  }
+  @media (min-width:700px){ .records-stats{ grid-template-columns:repeat(4,1fr); } }
+  .records-stat{
+    background:rgba(255,255,255,.06); border:2px solid rgba(195,155,255,.35);
+    border-radius:8px; padding:10px 10px 11px; text-align:center;
+    box-shadow:inset 0 0 0 1px rgba(200,194,216,.14);
+  }
+  .records-stat dt{ font-size:.8rem; font-weight:700; letter-spacing:.05em; color:var(--ink-dim); line-height:1.5; }
+  .records-stat dd{
+    margin:3px 0 0;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.22rem; line-height:1.4; color:var(--ink); overflow-wrap:anywhere;
+  }
+  .achievement-list{
+    display:grid; grid-template-columns:1fr; gap:14px;
+    max-width:760px; margin:14px auto 0; padding:0; list-style:none;
+  }
+  @media (min-width:700px){ .achievement-list{ grid-template-columns:1fr 1fr; } }
+  .achievement-card{
+    position:relative; display:flex; gap:14px; min-height:104px;
+    border:3px solid #000; border-radius:6px 18px 18px 18px;
+    box-shadow:0 4px 0 #000; padding:15px 16px;
+  }
+  .achievement-card.unlocked{
+    background:linear-gradient(180deg,#f6efff,#e9dcff); color:#2b1550;
+    transform:rotate(-.3deg);
+    box-shadow:0 4px 0 #000, inset 0 0 0 1px rgba(242,179,61,.5);
+  }
+  .achievement-card.unlocked:nth-child(even){ transform:rotate(.3deg); }
+  .achievement-card.unlocked::before{
+    content:""; position:absolute; left:14px; right:14px; top:0; height:5px;
+    background:var(--plaid); opacity:.55; border-radius:0 0 3px 3px;
+  }
+  .achievement-card.locked{
+    background:radial-gradient(ellipse at 18% 50%, rgba(155,93,229,.18), transparent 58%),
+      rgba(16,6,32,.82);
+    color:var(--ink-dim); border-style:dashed; border-color:rgba(195,155,255,.5);
+    box-shadow:0 4px 0 #000, inset 0 0 34px rgba(0,0,0,.5);
+  }
+  .ach-lock-ico{ flex:0 0 34px; width:34px; height:40px; color:#6b5490; pointer-events:none; }
+  .ach-lock-ico svg{ width:100%; height:100%; display:block; }
+  .achievement-card.unlocked .ach-lock-ico{
+    color:var(--gold); transform:rotate(-13deg);
+    filter:drop-shadow(0 0 7px rgba(242,179,61,.8));
+  }
+  .ach-body{ flex:1; min-width:0; }
+  .ach-name-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .ach-name{
+    margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.08rem; line-height:1.4; letter-spacing:.03em;
+  }
+  .ach-status{
+    flex:0 0 auto; padding:1px 10px;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.78rem; letter-spacing:.08em;
+    border:2px solid #000; border-radius:999px; background:#3a2456; color:var(--ink-dim);
+  }
+  .achievement-card.unlocked .ach-status{ background:var(--gold); color:#2b1800; }
+  .ach-cond{ margin:6px 0 0; line-height:1.65; font-size:.95rem; }
+  .ach-progress{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .ach-progress-bar{
+    flex:1; height:12px; background:#160826;
+    border:2px solid #000; border-radius:999px; overflow:hidden;
+  }
+  .achievement-card.unlocked .ach-progress-bar{ background:#d9c8f5; }
+  .ach-progress-fill{
+    height:100%; border-radius:999px;
+    background:linear-gradient(90deg,#e09a1f,var(--gold),#ffd166);
+  }
+  .ach-progress-text{
+    min-width:46px; text-align:right;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.88rem;
+  }
+  .records-back{ max-width:760px; margin:22px auto 0; }
+  .records-back .big-btn{ margin-top:0; background:linear-gradient(180deg,#4a3570,#2e1c4d); }
+
+  /* 実績達成の小さな通知（画面上部、操作は邪魔しない） */
+  #achievementToasts{
+    position:fixed; z-index:90;
+    top:calc(12px + env(safe-area-inset-top, 0px)); left:50%;
+    transform:translateX(-50%);
+    width:min(420px, calc(100vw - 28px)); pointer-events:none;
+  }
+  .achievement-toast{
+    display:flex; align-items:center; gap:12px;
+    padding:10px 16px 11px;
+    background:linear-gradient(180deg,#2b1550,#170833);
+    border:3px solid #000; border-radius:8px;
+    box-shadow:0 5px 0 #000, 0 0 26px rgba(242,179,61,.35),
+      inset 0 0 0 1px rgba(255,209,102,.45);
+    opacity:0; transform:translateY(-14px) rotate(-1deg);
+    transition:opacity .32s ease, transform .32s ease;
+  }
+  .achievement-toast.show{ opacity:1; transform:translateY(0) rotate(-1deg); }
+  .ach-toast-ico{
+    flex:0 0 38px; width:38px; color:var(--gold);
+    filter:drop-shadow(0 0 8px rgba(242,179,61,.85));
+  }
+  .ach-toast-ico svg{ width:100%; display:block; }
+  .ach-toast-text{ display:grid; gap:1px; min-width:0; }
+  .ach-toast-label{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:.76rem; letter-spacing:.22em; color:var(--gold);
+  }
+  .ach-toast-name{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.05rem; line-height:1.35; color:var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce){
+    #recordsScreen.show{ animation:none; }
+    .records-bar-fill{ transition:none; }
+    .achievement-toast{ transition:none; transform:rotate(-1deg); }
+  }
+  body.reduce-motion #recordsScreen.show{ animation:none !important; }
+  body.reduce-motion .achievement-toast{ transition:none !important; transform:rotate(-1deg); }
+
+  /* ---------- 大型アップデート：メニュー／選択肢／指摘 ---------- */
+  .title-actions{ gap:10px; }
+  .title-actions .story-btn{ background:linear-gradient(180deg,#f04a63,var(--red-d)); }
+  .title-actions .quick-btn{ background:linear-gradient(180deg,#4a3570,#2e1c4d); font-size:1.08rem; min-height:54px; padding:12px; }
+  .title-sub-actions{ grid-template-columns:1fr 1fr; }
+  .title-actions .settings-title-btn{ background:linear-gradient(180deg,#3a2a5e,#241543); color:#e8e2ff; font-size:.95rem; letter-spacing:.02em; padding:12px 4px; line-height:1.35; }
+  .story-new-btn{ background:none; border:none; color:var(--ink-dim); font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:.85rem; text-decoration:underline; cursor:pointer; padding:4px; min-height:32px; }
+  .story-new-btn.hidden{ display:none; }
+  @media (max-width:759px){
+    .title-actions{ gap:8px; }
+    .title-actions .big-btn{ min-height:50px; padding:11px 8px; }
+    .title-actions .quick-btn{ font-size:1rem; min-height:48px; }
+    .title-actions .howto-btn,.title-actions .collection-btn,.title-actions .records-btn,.title-actions .settings-title-btn{ font-size:.84rem; min-height:46px; }
+    .catchcopy{ display:none; }
+  }
+  .choice-panel{ display:none; gap:8px; margin:8px 0; }
+  .choice-panel.show{ display:grid; }
+  .choice-panel .choice-label{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.85rem; letter-spacing:.14em; color:var(--gold); }
+  .choice-btn{ min-height:48px; cursor:pointer; text-align:left; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.98rem; line-height:1.4; color:#fff; background:linear-gradient(180deg,#4a3570,#2e1c4d); border:3px solid #000; border-radius:8px; box-shadow:0 4px 0 #000; padding:10px 14px; }
+  .choice-btn:hover{ border-color:var(--gold); }
+  .choice-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #000; }
+  .callout-pick-note{ display:none; margin:8px 0 0; padding:9px 11px; background:rgba(242,179,61,.16); border:2px solid var(--gold); border-radius:8px; font-size:.9rem; font-weight:700; line-height:1.55; }
+  .callout-pick-note.show{ display:block; }
+  /* キャンセルは説明文の下に全幅で固定。リストが長くても常に見えて押せる */
+  .callout-pick-note .callout-cancel-btn{ display:block; width:100%; margin-top:9px; min-height:48px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1rem; letter-spacing:.08em; background:#2b1550; color:#fff; border:3px solid #000; border-radius:6px; padding:8px 12px; box-shadow:0 3px 0 #000; }
+  .callout-pick-note .callout-cancel-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #000; }
+  .clue-list li.pickable{ cursor:pointer; outline:2px dashed rgba(242,179,61,.75); outline-offset:2px; border-radius:6px; min-height:48px; padding-top:9px; padding-bottom:9px; padding-right:8px; margin:5px 0; }
+  .clue-list li.pickable:hover,.clue-list li.pickable:focus{ background:rgba(242,179,61,.28); }
+  /* 手がかりシート自体の閉じるボタン（スマホのみ表示）。
+     シートが下部のトグルボタンを覆っても、ここから必ず閉じられる */
+  .clues-close-btn{ display:none; margin-left:auto; min-width:48px; min-height:48px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.15rem; line-height:1; color:#fff; background:var(--red-d); border:3px solid #000; border-radius:6px; box-shadow:0 3px 0 #000; }
+  .clues-close-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #000; }
+  /* シート内はヘッダーと指摘案内（キャンセル含む）を固定し、手がかりリストだけスクロール */
+  .clues-head{ flex:0 0 auto; }
+  .callout-pick-note{ flex:0 0 auto; }
+  .clue-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  @media (max-width:899px){
+    .clues-close-btn{ display:block; }
+    /* シートが画面を覆い尽くさない高さに制限し、内部はリストだけスクロール */
+    .side-left{ max-height:min(78dvh, calc(100dvh - 64px)); }
+    .clues{ min-height:0; }
+    /* 指摘選択中は解説とネタバレ再表示を引っ込め、選択肢とキャンセルに高さを回す */
+    #gameScreen.callout-picking .side-left .guide-note.show{ display:none; }
+    #gameScreen.callout-picking #revealReopenBtn.show{ display:none; }
+  }
+  .clue-list li.verified-true{ opacity:.92; }
+  .clue-tag.verified{ background:#2e7d5b; color:#fff; }
+  /* 行動ボタンは名前中心。説明はホバー／フォーカス時とタイトル属性で */
+  @media (hover:hover) and (min-width:900px){
+    .act-btn small{ display:none; }
+    .act-btn:hover small,.act-btn:focus-visible small{ display:block; }
+  }
+  .reveal-detail-btn{ margin-top:10px; min-height:44px; cursor:pointer; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.92rem; background:#2b1550; color:var(--gold); border:2px solid #000; border-radius:8px; padding:8px 16px; }
+  .reveal-detail{ display:none; }
+  .reveal-detail.show{ display:block; }
+  .reveal-short{ margin-top:8px; font-weight:700; line-height:1.65; }
+  .honne-hint{ margin:6px 0 0; font-size:.85rem; line-height:1.6; color:var(--ink-dim); }
+  .settings-pop .diff-note{ margin:-6px 0 14px; font-size:.82rem; line-height:1.55; color:var(--ink-dim); }
+
+  /* ---------- 操作ボタンの視認性（装飾に覆われて見えない／押せない対策） ----------
+     無効ボタンを半透明にすると、背景の歯車モチーフが透けて
+     「何か被さっている」ように見える。無効でも不透明のまま
+     彩度と明度だけ落とし、押せない理由（説明文）は常に見せる。
+     装飾レイヤーはすべて pointer-events:none で、行動カラムは
+     装飾より上の層に置く。 */
+  .bg-gear, .title-shade, .title-keyvisual, .floating-key, .title-sparkles,
+  .stage-fx, .end-locks, #achievementToasts{ pointer-events:none; }
+  .side-right{ position:relative; z-index:6; }
+  /* 押せる／押せないで色は変えない。少しだけ暗く・影を浅くする程度 */
+  .act-btn{ position:relative; }
+  .act-btn:disabled{
+    opacity:1; cursor:not-allowed;
+    filter:saturate(.72) brightness(.84);
+    box-shadow:0 2px 0 #000;
+  }
+  #openBtn:disabled, .big-btn:disabled{
+    opacity:1; cursor:not-allowed;
+    filter:saturate(.72) brightness(.84);
+  }
+  /* 説明文は状態によらず常に出し、高さも固定して名前が動かないように */
+  @media (min-width:900px){
+    .act-btn small{ display:block; min-height:5.6em; }
+    .act-btn > span:not(.act-ico){ min-height:2.5em; display:flex; align-items:center; }
+  }
+  @media (max-width:899px){
+    .actions #calloutBtn small{
+      display:block; font-size:.7rem; line-height:1.35; margin-top:1px;
+      min-height:2.7em;
+    }
+    .actions.callout-unlocked #calloutBtn{ height:64px; min-height:64px; }
+  }
+  @media (max-width:899px) and (max-height:700px){
+    .actions.callout-unlocked #calloutBtn{ height:58px; min-height:58px; }
+  }
+  /* 指摘が使える印は小さな点と細い枠だけ。色は変えない */
+  #calloutBtn.ready{ outline:2px solid rgba(255,233,168,.95); outline-offset:2px; }
+  #calloutBtn.ready::after{
+    content:""; position:absolute; top:8px; right:8px;
+    width:10px; height:10px; border-radius:50%;
+    background:#fff; border:2px solid #000;
+  }
+  /* 推奨の強調も枠だけ。明滅で色を変えない */
+  .tutorial-highlight{ animation:none; outline:3px dashed var(--gold) !important; outline-offset:2px; }
+  /* 決定ボタンと「次のラウンドへ」は同じ場所・同じ色 */
+  #nextRoundBtn{
+    background:var(--plaid), linear-gradient(180deg,#f04a63,var(--red-d));
+    background-blend-mode:multiply; color:#fff;
+  }
+  /* 手がかりボタンの色も状態で変えない（印は小さな点） */
+  #clueToggleBtn{ position:relative; }
+  #clueToggleBtn.has-guide{ background:#efe6ff; color:#2b1550; }
+  #clueToggleBtn.has-guide::after{
+    content:""; position:absolute; top:7px; right:7px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--gold); border:2px solid #000;
+  }
+  /* 選択肢は行動ボタンを押し下げず、上に重ねて出す */
+  .choice-panel.show{
+    position:absolute; z-index:8; left:0; right:0; top:64px;
+    background:rgba(16,5,32,.97); border:3px solid #000; border-radius:8px;
+    box-shadow:0 6px 0 #000; padding:12px; margin:0;
+  }
+  @media (max-width:899px){ .choice-panel.show{ top:0; } }
+  /* ホバーでボタンが浮いて場所が変わらないように */
+  .big-btn:hover{ transform:none; box-shadow:0 6px 0 #000; }
+  /* 手がかりが多いとき、リストの行が縮んで重ならずスクロールするように */
+  .clue-list{ grid-auto-rows:max-content; align-content:start; }
+
+  /* ============================================================
+     ボタンの色の役割統一（ベストプラクティス対応）
+     地色は深紫1色に統一し、区別はアイコンと名前で行う。
+     強調色は鍵の金1色だけ。決定・選択中・推奨にだけ使う。
+     押せる／押せないは色だけでなく明度・影・印でも分ける。
+     ボタンの位置・順番・大きさは変えない。
+     ============================================================ */
+  :root{
+    --btn-base:linear-gradient(180deg,#6a4fa3,#46306f);
+    --btn-base-hover:linear-gradient(180deg,#7a5db5,#51387e);
+    --btn-sunken:linear-gradient(180deg,#2c1e47,#211433);
+    --btn-primary:linear-gradient(180deg,#ffd166,#f2b33d);
+    --btn-primary-ink:#2b1800;
+  }
+  /* 行動ボタン5つ：同じ地色。アイコンと名前で区別する */
+  .act-btn, #feintBtn, #askBtn, #provokeBtn, #waitBtn, #calloutBtn{
+    background:var(--btn-base); color:#fff;
+    border:3px solid #000; box-shadow:0 5px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s, background .12s;
+  }
+  .act-btn .act-ico, #calloutBtn .act-ico{ color:#fff; }
+  .act-btn small, #calloutBtn small{ color:#efe7ff; opacity:1; }
+  /* 押せる印：右上の白い点。色に頼らない状態表示 */
+  .act-btn::before{
+    content:""; position:absolute; top:8px; right:8px; z-index:1;
+    width:10px; height:10px; border-radius:50%;
+    background:#f4ecff; border:2px solid #000;
+    box-shadow:0 1px 0 rgba(0,0,0,.55);
+  }
+  /* 押せない：沈んだ地色＋影なし＋空洞の印。理由（説明文）は常時表示のまま */
+  .act-btn:disabled, #feintBtn:disabled, #askBtn:disabled,
+  #provokeBtn:disabled, #waitBtn:disabled, #calloutBtn:disabled{
+    background:var(--btn-sunken); color:#cbbce6;
+    box-shadow:0 1px 0 #000, inset 0 0 0 1px rgba(201,184,232,.16);
+    filter:none; cursor:not-allowed;
+  }
+  .act-btn:disabled::before{
+    background:transparent; border-color:rgba(201,184,232,.55); box-shadow:none;
+  }
+  .act-btn:disabled .act-ico, #calloutBtn:disabled .act-ico{ color:#9d8ab8; }
+  .act-btn:disabled small{ color:#b7a6d6; }
+  /* 指摘が使える時だけ金の枠と金の点（推奨表示） */
+  #calloutBtn.ready{ outline:3px solid var(--gold); outline-offset:2px; }
+  #calloutBtn.ready::before{ background:var(--gold); }
+  #calloutBtn.ready::after{ content:none; }
+  .tutorial-highlight{ outline:3px dashed var(--gold) !important; outline-offset:2px; }
+
+  /* 大ボタン共通：地色は行動ボタンと同じ深紫 */
+  .big-btn{
+    background:var(--btn-base); color:#fff;
+    box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s, background .12s;
+  }
+  /* 主役だけ金の無地：タイトルのSTORY、決定、次のラウンド、再戦 */
+  .title-actions .story-btn, #openBtn, #nextRoundBtn, #revealNextBtn, #endReplayBtn{
+    background:var(--btn-primary); color:var(--btn-primary-ink);
+    box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  /* タイトルの脇役はすべて地色に揃える */
+  .title-actions .quick-btn, .title-actions .howto-btn,
+  .title-actions .collection-btn, .title-actions .records-btn,
+  .title-actions .settings-title-btn,
+  .end-collection-btn, .end-records-btn, .end-title-btn,
+  .collection-back .big-btn, .records-back .big-btn{
+    background:var(--btn-base); color:#fff;
+  }
+  /* 決定がまだ押せない間は沈んだ地色。選んだ瞬間に金へ変わって主役になる */
+  #openBtn:disabled, .big-btn:disabled{
+    background:var(--btn-sunken); color:#cbbce6;
+    box-shadow:0 1px 0 #000, inset 0 0 0 1px rgba(201,184,232,.16);
+    filter:none; cursor:not-allowed;
+  }
+  /* 手がかり・ネタバレ再表示も地色に揃え、案内がある時だけ金の点 */
+  #clueToggleBtn, #revealReopenBtn{
+    background:var(--btn-base); color:#fff;
+    box-shadow:0 4px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+  }
+  #clueToggleBtn.has-guide{ background:var(--btn-base); color:#fff; }
+
+  /* ホバー／フォーカス／押下：位置は動かさず、明るさと枠で反応する */
+  @media (hover:hover){
+    .act-btn:hover:not(:disabled), .big-btn:hover:not(:disabled),
+    .choice-btn:hover, #clueToggleBtn:hover, #revealReopenBtn:hover{
+      filter:brightness(1.13);
+      box-shadow:0 6px 0 #000, inset 0 0 0 2px rgba(255,255,255,.42);
+    }
+    .act-btn:hover:not(:disabled){ box-shadow:0 5px 0 #000, inset 0 0 0 2px rgba(255,255,255,.42); }
+  }
+  .act-btn:focus-visible, .big-btn:focus-visible, .choice-btn:focus-visible,
+  #clueToggleBtn:focus-visible, #revealReopenBtn:focus-visible{
+    outline:3px solid var(--gold); outline-offset:3px;
+  }
+  .act-btn:active:not(:disabled), .choice-btn:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 #000, inset 0 0 0 2px rgba(255,255,255,.30);
+  }
+  .big-btn:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #000, inset 0 0 0 2px rgba(255,255,255,.30);
+  }
+
+  /* 会話選択肢：台詞ウィンドウのすぐ上に重ねて出し、視線移動なしで気付ける */
+  .dialogue-wrap{ position:relative; flex:0 0 auto; z-index:9; }
+  .choice-panel{ display:none; }
+  .choice-panel.show{
+    position:absolute; z-index:20; left:50%; right:auto; top:auto;
+    bottom:calc(100% + 12px); transform:translateX(-50%);
+    width:min(580px,100%); margin:0; padding:12px;
+    background:rgba(16,5,32,.97); border:3px solid var(--gold); border-radius:10px;
+    box-shadow:0 6px 0 #000, 0 16px 36px rgba(0,0,0,.55);
+    animation:choiceIn .28s ease;
+  }
+  /* 台詞へ向かう小さな矢印 */
+  .choice-panel.show::after{
+    content:""; position:absolute; left:50%; bottom:-11px;
+    width:16px; height:16px; transform:translateX(-50%) rotate(45deg);
+    background:rgba(16,5,32,.97);
+    border-right:3px solid var(--gold); border-bottom:3px solid var(--gold);
+  }
+  @keyframes choiceIn{
+    from{ opacity:0; transform:translate(-50%,12px) scale(.98); }
+    to{ opacity:1; transform:translate(-50%,0) scale(1); }
+  }
+  .choice-panel .choice-label{ color:var(--gold); }
+  .choice-btn{
+    background:var(--btn-base); color:#fff;
+    border:3px solid #000; box-shadow:0 4px 0 #000, inset 0 0 0 2px rgba(255,255,255,.20);
+    transition:transform .08s, box-shadow .12s, filter .12s;
+  }
+  @media (max-width:899px){
+    .choice-panel.show{ width:100%; bottom:calc(100% + 10px); padding:10px; }
+    .choice-btn{ min-height:48px; font-size:.95rem; padding:9px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .choice-panel.show{ animation:none; }
+  }
+  body.reduce-motion .choice-panel.show{ animation:none !important; }
+
+  /* ============================================================
+     文字量削減：段階的開示／ツールチップ／はみ出し防止
+     行動ボタンは名前＋アイコン＋（押せない理由だけ）。
+     説明は「？」タップ／長押し／ホバーの吹き出しで出す。
+     ============================================================ */
+  .act-wrap{ position:relative; display:flex; min-width:0; }
+  .actions .act-wrap{ flex:1 1 0; min-height:0; }
+  .act-wrap .act-btn{
+    flex:1 1 auto; width:100%; height:100%; min-height:56px;
+    padding-right:44px; font-size:.97rem; overflow-wrap:anywhere;
+  }
+  .act-btn .act-name{ min-height:0; line-height:1.3; overflow-wrap:anywhere; }
+  .act-btn small.act-reason{
+    display:block; min-height:1.35em; margin-top:2px;
+    font-size:.74rem; line-height:1.35; font-weight:700;
+    overflow-wrap:anywhere;
+  }
+  /* 押せる印の点は「？」と重ならない位置へ */
+  .act-btn::before{ top:7px; right:46px; }
+  .act-help{
+    position:absolute; right:7px; top:50%; transform:translateY(-50%);
+    width:32px; height:32px; padding:0; z-index:3; cursor:pointer;
+    display:grid; place-items:center;
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1rem; line-height:1;
+    color:#efe7ff; background:rgba(10,2,22,.55);
+    border:2px solid rgba(244,236,255,.65); border-radius:50%;
+  }
+  .act-help:hover, .act-help:focus-visible, .act-help[aria-expanded="true"]{
+    background:var(--gold); color:#231200; border-color:#000; outline:none;
+  }
+  #actTip{
+    position:fixed; z-index:90; display:none;
+    width:max-content; max-width:min(300px,86vw);
+    background:rgba(16,5,32,.98); color:var(--ink);
+    border:3px solid var(--gold); border-radius:10px;
+    box-shadow:0 6px 0 #000, 0 16px 36px rgba(0,0,0,.55);
+    padding:10px 13px 11px; font-size:.9rem; line-height:1.6;
+    overflow-wrap:anywhere; pointer-events:none;
+  }
+  #actTip.show{ display:block; }
+  #actTip .tip-title{
+    font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    color:var(--gold); letter-spacing:.06em; margin-bottom:2px;
+  }
+  /* 手がかり：副題は短い札だけ。空なら場所も取らない */
+  .clues-sub:empty{ display:none; }
+  .clue-list li{ overflow-wrap:anywhere; }
+  /* 進行ガイドは短文1つ。2行分だけ確保して配置を跳ねさせない */
+  .phase-note{ overflow:hidden; overflow-wrap:anywhere; }
+  /* 選択肢パネルが画面からはみ出さない */
+  .choice-panel.show{ max-height:min(54dvh,440px); overflow-y:auto; }
+  .choice-btn{ overflow-wrap:anywhere; }
+  /* 隠し場所ラベル（ENの結果表示含む）は折り返して切れない */
+  .spot-label{
+    white-space:normal; width:max-content; max-width:min(190px,44vw);
+    text-align:center; line-height:1.3; overflow-wrap:anywhere;
+  }
+  /* 全般のはみ出し防止 */
+  .big-btn{ line-height:1.32; overflow-wrap:anywhere; }
+  .hud .group{ min-width:0; }
+  .game-layout > *, .title-sub-actions > *, .end-actions > *,
+  .collection-grid > *, .records-stats > *, .achievement-list > *,
+  .end-stats > *{ min-width:0; }
+  .howto, .guide-note, .reveal-note, .collection-note, .records-note,
+  .end-line, .end-subline, .end-title, .collection-title, .records-title{
+    overflow-wrap:anywhere;
+  }
+  .settings-pop .vol-row{ grid-template-columns:minmax(70px,92px) minmax(0,1fr) 42px; }
+  .settings-pop .vol-row > span:first-child{ overflow-wrap:anywhere; line-height:1.35; }
+  .settings-pop .motion-row > span{ overflow-wrap:anywhere; }
+  @media (max-width:899px){
+    .actions .act-wrap{ min-height:52px; }
+    .actions.callout-unlocked .act-wrap-callout{ grid-column:1 / -1; height:60px; min-height:60px; }
+    .act-wrap .act-btn{
+      min-height:52px; padding:6px 38px 6px 8px;
+      grid-template-columns:20px 1fr; column-gap:6px;
+      font-size:.88rem; letter-spacing:0;
+    }
+    .act-btn .act-ico{ width:20px; height:20px; }
+    .act-btn .act-name, .act-btn small.act-reason{
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .act-btn small.act-reason{ display:block; font-size:.68rem; min-height:1.35em; }
+    .act-btn::before{ right:36px; }
+    .act-help{ width:30px; height:30px; right:5px; font-size:.92rem; }
+    .phase-note{ height:auto; min-height:1.42em; }
+    /* 台詞は2〜3行分だけ。浮いた高さは主画像へ */
+    .dialogue{ height:140px; }
+  }
+  @media (max-width:899px) and (max-height:780px){
+    .actions .act-wrap{ min-height:50px; }
+  }
+  @media (max-width:899px) and (min-height:780px){
+    .actions .act-wrap{ min-height:56px; }
+    .actions.callout-unlocked .act-wrap-callout{ height:60px; min-height:60px; }
+    .dialogue{ height:146px; }
+  }
+  @media (max-width:899px) and (max-height:700px){
+    .actions .act-wrap{ min-height:46px; }
+    .actions.callout-unlocked .act-wrap-callout{ height:58px; min-height:58px; }
+    .act-wrap .act-btn{ min-height:46px; }
+    .phase-note{ display:none; }
+    .dialogue{ height:128px; }
+  }
+  .title-sub-actions .big-btn{ letter-spacing:.02em; }
+  @media (max-width:759px){
+    .title-actions .big-btn{ font-size:1rem; letter-spacing:.05em; }
+    .title-actions .story-btn, .title-actions .quick-btn{ font-size:1.02rem; }
+    .title-sub-actions .big-btn{ font-size:.82rem; letter-spacing:.01em; padding:11px 4px; }
+  }
+  @media (max-width:380px){
+    .sound-btn, .settings-btn{ font-size:.66rem; padding:4px 5px; }
+    .act-wrap .act-btn{
+      padding:6px 36px 6px 7px; grid-template-columns:18px 1fr;
+      column-gap:5px; font-size:.82rem;
+    }
+    .act-btn .act-ico{ width:18px; height:18px; }
+    .act-btn::before{ right:34px; }
+  }
+
+  /* ============================================================
+     タイトル刷新：キービジュアルA（歯車に腰掛ける全身）＋
+     安全ピンなし・背景カードなしの透過ロゴ。
+     ロゴは絵の余白に直接置き、影だけで浮かせる。
+     ============================================================ */
+  .title-hero{
+    background:linear-gradient(180deg,#b79ad6 0%,#7a5aa8 55%,#2b1550 100%);
+  }
+  .title-shade{
+    background:
+      radial-gradient(620px 420px at 16% 88%, rgba(21,8,38,.42), transparent 68%),
+      linear-gradient(0deg, rgba(14,5,25,.46), transparent 34%);
+  }
+  .logo-mark{
+    width:min(470px,100%); margin-left:-8px;
+    transform:rotate(-2deg);
+    filter:drop-shadow(0 10px 16px rgba(36,16,63,.38));
+  }
+  .logo-mark img{ display:block; width:100%; height:auto; }
+  .title-hero.title-enter .logo-mark{
+    animation:logoIn .8s cubic-bezier(.2,1.35,.4,1) .12s backwards;
+  }
+  .title-pill{ margin-bottom:8px; }
+  .subtitle{
+    margin-top:4px; color:#2b1550;
+    text-shadow:0 2px 0 rgba(255,255,255,.55);
+  }
+  .catchcopy{
+    max-width:420px; color:#3a1c66; font-weight:900;
+    text-shadow:0 1px 0 rgba(255,255,255,.5);
+  }
+  /* きらめき・浮遊する鍵は顔に被らない位置へ */
+  .title-sparkles .floating-key{ left:52% !important; top:15% !important; }
+  .title-sparkles .floating-key.fk2{ left:94% !important; top:62% !important; }
+  .title-sparkles .title-sparkle:nth-child(5){ --x:66%; --y:40%; }
+  .title-sparkles .title-sparkle:nth-child(6){ --x:95%; --y:10%; }
+
+  /* PC：ヒーローを広げ、左にロゴとボタン、右に全身を大きく */
+  @media (min-width:900px){
+    .hud.title-mode, .title-hero, .howto{
+      width:min(1240px, calc(100vw - 40px));
+      margin-left:50%; transform:translateX(-50%);
+    }
+    .title-hero{
+      height:min(760px, calc(100dvh - 122px)); min-height:600px;
+    }
+    .title-keyvisual{ object-position:70% 50%; }
+    .title-content{ max-width:560px; padding:34px 46px; }
+    .title-actions{ width:min(430px,100%); margin-top:20px; }
+  }
+  @media (min-width:900px) and (max-width:1120px){
+    .title-keyvisual{ object-position:82% 50%; }
+    .title-content{ max-width:470px; padding:28px 34px; }
+    .logo-mark{ width:min(390px,100%); }
+    .subtitle{ font-size:1.35rem; }
+    .title-actions{ width:min(360px,100%); }
+  }
+  /* タブレット縦〜小さいPC：顔とロゴを離し、ボタンは左に寄せる */
+  @media (min-width:760px) and (max-width:899px){
+    .title-hero{ height:min(700px, calc(100dvh - 110px)); min-height:560px; }
+    .title-keyvisual{ object-position:78% 50%; }
+    .title-content{ max-width:440px; padding:28px 32px; }
+    .logo-mark{ width:min(360px,100%); }
+    .title-actions{ width:min(330px,100%); }
+  }
+
+  /* モバイル：ロゴ上、全身（ブーツまで）中、ボタン下を1画面に */
+  @media (max-width:759px){
+    .title-hero{
+      height:min(760px, calc(100dvh - 104px)); min-height:540px;
+    }
+    .title-keyvisual{
+      right:-52px; bottom:232px; height:342px;
+      -webkit-mask-image:
+        linear-gradient(180deg, transparent 0, #000 44px),
+        linear-gradient(90deg, transparent 0, #000 96px);
+      -webkit-mask-composite:source-in;
+      mask-image:
+        linear-gradient(180deg, transparent 0, #000 44px),
+        linear-gradient(90deg, transparent 0, #000 96px);
+      mask-composite:intersect;
+    }
+    .title-shade{
+      background:
+        radial-gradient(500px 320px at 6% 97%, rgba(14,5,25,.78), transparent 70%),
+        linear-gradient(180deg,
+          rgba(21,8,38,.20) 0%, rgba(21,8,38,0) 26%,
+          rgba(14,5,25,0) 64%, rgba(14,5,25,.90) 92%);
+    }
+    .title-content{ padding:16px 18px 18px; }
+    .title-pill{ display:none; }
+    .logo-mark{ width:min(318px,86vw); margin-left:-4px; }
+    .subtitle{ font-size:1.22rem; margin-top:2px; }
+    .title-actions{ width:100%; }
+    .floating-key{ display:none; }
+  }
+  @media (min-width:560px) and (max-width:759px){
+    .title-keyvisual{ right:-70px; bottom:238px; height:430px; }
+    .logo-mark{ width:min(360px,62vw); }
+    .subtitle{ font-size:1.35rem; }
+    .title-actions{ width:min(520px,100%); }
+  }
+  /* 背の低い端末：ロゴと全身を少し縮めてボタンまで収める */
+  @media (max-width:759px) and (max-height:700px){
+    .title-hero{ height:calc(100dvh - 96px); min-height:500px; }
+    .title-keyvisual{ right:-38px; bottom:224px; height:240px; }
+    .logo-mark{ width:min(220px,62vw); }
+    .subtitle{ font-size:1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .title-hero.title-enter .logo-mark{ animation:none; }
+  }
+  body.reduce-motion .title-hero.title-enter .logo-mark{ animation:none !important; }
