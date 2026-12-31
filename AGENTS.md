@@ -17,6 +17,7 @@ Browser psychological game. RACHE hides a gold key in her right hand, left hand,
 - `js/asset-loader.js` — image loading: fetch Base64 source, cache as Data URI, preload/lazy rules.
 - `js/i18n/ja-dialogue.js`, `js/i18n/en-dialogue.js` — dialogue data per language.
 - `js/i18n/ui-text.js` — UI strings, language selection, `t()` helper.
+- `js/dialogue-generator.js` — template-based line generation (no external service); mixes generated idle/wait lines with handwritten ones, never affects clue truth.
 - `js/game-core.js` — SVG parts, DOM refs, state, BALANCE constants, audio, expressions/poses, dialogue view, opening, clues log.
 - `js/actions.js` — post-open reveal analysis and player actions.
 - `js/story.js` — story text, spot gestures, 7-day scenario, settings, memory, callout, story progress/autosave.

@@ -1677,7 +1677,8 @@ setInterval(function(){
     var lines = D.relBoredLines[rel];
     var idx = pickBagIndex("relBored." + rel, lines.length);
     var boredExpr = rel === 0 ? "cheek" : rel === 1 ? "lean" : "shyhair";
-    speak(function(){ return D.relBoredLines[rel][idx]; },
+    var generated = Math.random() < 0.5 ? generateLine("idle") : null;
+    speak(function(){ return generated || D.relBoredLines[rel][idx]; },
       { expr: boredExpr, blush: rel >= 2 ? 1 : 0 }).then(function(){
         if (!busy && !resolved) setExpression(moodExpression());
         setActing(null, 0);

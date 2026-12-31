@@ -557,8 +557,9 @@ waitBtn.addEventListener("click", async function(){
     await speak(function(){
       var arr = gestureKind === "guarded" ? D.waitGuardedGestures
         : gestureKind === "hair" ? D.waitHairGestures : D.waitGestures;
+      var generatedWait = Math.random() < 0.4 ? generateLine("wait") : null;
       return fillSpot(arr[Math.min(gestureIdx, arr.length - 1)], gaze) +
-        D.waitLines[lineIdx];
+        (generatedWait || D.waitLines[lineIdx]);
     }, { expr: guarded ? "lean" : "sleepy", waitClick: true,
          actCls: guarded ? "act-close" : "act-tap" });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("wait");

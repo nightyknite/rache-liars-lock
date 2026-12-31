@@ -12,7 +12,7 @@ const manifest = JSON.parse(readFileSync('assets-src/manifest.json', 'utf8'));
 // Only files the game actually uses; legacy/unreferenced files never ship.
 const DIST_FILES = [
   'index.html', 'README.md', 'README.en.md', 'css/style.css',
-  'js/asset-loader.js', 'js/game-core.js', 'js/actions.js', 'js/story.js', 'js/round-flow.js',
+  'js/asset-loader.js', 'js/dialogue-generator.js', 'js/game-core.js', 'js/actions.js', 'js/story.js', 'js/round-flow.js',
   'js/i18n/ja-dialogue.js', 'js/i18n/en-dialogue.js', 'js/i18n/ui-text.js',
 ];
 
