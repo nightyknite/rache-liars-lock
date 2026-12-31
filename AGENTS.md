@@ -50,7 +50,7 @@ State lives in globals grouped by concern in `js/game-core.js` (round state, loc
 - No duplicate image data in HTML/JS. One image, one file.
 - Expressions/poses/reveals preload (fetch + decode); ending images load lazily only when shown (spoiler care). Title images load first.
 - `setAssetImage` always records the latest request; stale async loads never overwrite newer images. On fetch failure the previous image stays and the next request retries. Asset fetches use `cache: "no-cache"` revalidation so replaced art is not served stale.
-- Legacy unreferenced files awaiting manual deletion: `js/app-1.js`, `js/app-2.js`, `js/app-3.js`, `js/assets-4.js`, `js/app-5.js`, `js/app-6.js`, `js/assets-7.js`. `tools/build.mjs` copies only an explicit whitelist, so they never ship.
+- `tools/build.mjs` copies only an explicit whitelist of files the game uses.
 - Relative paths only, so the GitHub Pages project URL works.
 
 ## Audio
