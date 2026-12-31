@@ -1563,9 +1563,9 @@ function glance(spot, ms, isClue){
   stageBox.classList.add(spot === 0 ? "glance-left" : spot === 1 ? "glance-right" : "glance-hair");
   /* 髪への視線は「前髪を気にする」仕草で。ただし手がかりの時だけ。
      ホバーや選択（プレイヤー起因）では髪を触らせない＝誤ヒント防止 */
-  poseImg.src = spot === 0 ? PRESENCE_IMAGES.glanceLeft
+  setAssetImage(poseImg, spot === 0 ? PRESENCE_IMAGES.glanceLeft
     : spot === 2 && isClue ? EXPR_IMAGES.shyhair
-    : PRESENCE_IMAGES.glanceRight;
+    : PRESENCE_IMAGES.glanceRight);
   return new Promise(function(resolve){
     setTimeout(function(){
       if (token === glanceToken){
@@ -1936,8 +1936,8 @@ function showOpeningLine(){
   var openingExpr = line.expr === "sleepy" ? "cheek"
     : line.expr === "shy" ? "shyhair" : line.expr;
   var src = EXPR_IMAGES[openingExpr] || EXPR_IMAGES.normal;
-  if (img.getAttribute("src") !== src){
-    img.src = src;
+  if (img.dataset.assetPath !== src){
+    setAssetImage(img, src);
     img.classList.remove("fade-in");
     void img.offsetWidth;
     img.classList.add("fade-in");
