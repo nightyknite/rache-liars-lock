@@ -3842,12 +3842,12 @@ ja: {
   howtoBtn: "遊び方", howtoBtnClose: "遊び方を閉じる",
   howtoHtml:
     '<h2>勝ち方</h2>' +
-    '<p>鍵は<b>右手・左手・髪の中</b>のどこか。残りは空と<span class="trap-word"><b>罠</b></span>。鍵を3回当てると本音が聞ける。罠でハート−1、0で終了。</p>' +
+    '<p>鍵は<b>右手・左手・髪の中</b>のどこか。残りは空と<span class="trap-word"><b>罠</b></span>。鍵を3回当てると本音が聞ける。罠でハート−1、0で終了。QUICKの練習ラウンドは錠前・ハートに計上しない。</p>' +
     '<h2>流れ</h2>' +
     '<ul><li>RACHEの<b>様子</b>を見る（気分で反応の意味が変わる）</li>' +
     '<li>場所を選ぶ（選ぶだけでは開かない）</li>' +
     '<li><b>行動3回まで</b>で手がかりを集める</li>' +
-    '<li>一番鍵らしい場所を開ける。行動1回だけで当てると<b>ハート+1</b></li></ul>' +
+    '<li>一番鍵らしい場所を開ける。行動1回で、手がかりが指した場所を当てると<b>ハート+1</b>（QUICKは1プレイ1回、STORYは1日1回）</li></ul>' +
     '<h2>様子と反応</h2>' +
     '<div class="mood-table">' +
     '<div class="mood-row"><span class="mood-look">欠伸して、気が緩んでいる</span><br>視線→<b>鍵</b>／挑発で避ける→<b>鍵</b>／選ぶふりで止める→<b>鍵</b></div>' +
@@ -3860,14 +3860,14 @@ ja: {
     '<li><b>質問する</b>：中身を聞く。様子が2択に絞れる</li>' +
     '<li><b>挑発する</b>：避けている場所を口走る</li>' +
     '<li><b>黙って待つ</b>：視線の先が光る</li>' +
-    '<li><b>イカサマ指摘</b>（2段目から・1回だけ）：手がかり2つ集めて、疑わしい1つを指摘</li></ul>' +
-    '<p>解説は練習と1段目だけ。以後は手がかりメモに事実だけ残る。同じ行動の繰り返しは反応が薄くなる。</p>' +
+    '<li><b>イカサマ指摘</b>（2段目から）：手がかり2つ集めて、疑わしい1つを指摘。QUICKは1プレイ1回、STORYは1日1回だけ使える切り札</li></ul>' +
+    '<p>解説は練習と1段目（EASYは2段目まで）だけ。以後は手がかりメモに事実だけ残る。同じ行動・同じ行動順の繰り返しは、彼女に覚えられて反応が薄くなる。順番を変えると記憶も薄れる。</p>' +
     '<h2>錠前が開くと</h2>' +
     '<ul><li><b>2段目</b>：イカサマ指摘が解禁</li>' +
     '<li><b>3段目</b>：途中で気分が変わることがある（台詞で知らせる）</li>' +
     '<li>開くほど、距離が近づく</li></ul>' +
     '<h2>モード・難易度</h2>' +
-    '<p><b>STORY</b>は7晩。選択で結末が変わる。<b>QUICK</b>は錠前3つ。EASYは行動4回、HARDは解説なし・気分変化が強い。</p>' +
+    '<p><b>STORY</b>は7晩、ハート3つ。選択で結末が変わる。<b>QUICK</b>は錠前3つ。EASYはハート3つ・解説長め、NORMAL/HARDはハート2つ。HARDは解説なし・気分変化が強く、空2連続でハート−1。</p>' +
     '<h2>その他</h2>' +
     '<p>本音図鑑（全20）・記録・実績はタイトルから。音量は設定から。</p>' +
     '<h2>キー</h2>' +
@@ -3915,7 +3915,7 @@ ja: {
   calloutDescNeedSuspect: "指摘できる手がかりなし",
   calloutDescNoActions: "行動なし",
   calloutDescUsed: "使用済み（1回まで）",
-  calloutTip: "疑わしい手がかりを1つ指摘する。当たればその手がかりだけ嘘、外れれば本当。手がかり2つ集めてから、1ラウンド1回。",
+  calloutTip: "疑わしい手がかりを1つ指摘する。当たればその手がかりだけ嘘、外れれば本当。手がかり2つ集めてから。QUICKは1プレイ1回、STORYは1日1回だけの切り札。",
   noActionsReason: "行動なし",
   actHelpLabel: function(name){ return name + "の説明"; },
   cluesTitle: "手がかり",
@@ -4010,12 +4010,12 @@ ja: {
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
     if (left <= 0) return "<b>" + name + "</b>を開ける？";
-    if (used === 1) return "<b>" + name + "</b>。今当てれば<b>ハート+1</b>。";
+    if (used === 1) return "<b>" + name + "</b>。手がかりが指した場所なら、今当てて<b>ハート+1</b>。";
     return "<b>" + name + "</b>。行動するか、開けてね。";
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left <= 0) return "<b>1か所開けて</b>。";
-    if (used === 1) return "今当てれば<b>ハート+1</b>。";
+    if (used === 1) return "手がかりが指した場所を今当てれば<b>ハート+1</b>（回数制限あり）。";
     return "行動あと<b>" + left + "回</b>。";
   },
   phaseKeyOpened: function(locks, healed){
@@ -4219,12 +4219,12 @@ en: {
   howtoBtn: "How to play", howtoBtnClose: "Close how to play",
   howtoHtml:
     '<h2>How to win</h2>' +
-    '<p>The key is in her <b>right hand, left hand, or hair</b>. The rest are empty and a <span class="trap-word"><b>trap</b></span>. Find the key 3 times to hear how she really feels. A trap costs 1 heart; at 0 it ends.</p>' +
+    '<p>The key is in her <b>right hand, left hand, or hair</b>. The rest are empty and a <span class="trap-word"><b>trap</b></span>. Find the key 3 times to hear how she really feels. A trap costs 1 heart; at 0 it ends. The QUICK practice round does not count toward locks or hearts.</p>' +
     '<h2>One round</h2>' +
     '<ul><li>Watch <b>how she acts</b> — her mood changes what reactions mean</li>' +
     '<li>Pick a spot (picking does not open it)</li>' +
     '<li>Use <b>up to 3 actions</b> to gather clues</li>' +
-    '<li>Open the likeliest key spot. Find it with one action for <b>+1 heart</b></li></ul>' +
+    '<li>Open the likeliest key spot. Find it with one action, at the spot a clue pointed to, for <b>+1 heart</b> (once per QUICK run, once per STORY day)</li></ul>' +
     '<h2>Mood and reactions</h2>' +
     '<div class="mood-table">' +
     '<div class="mood-row"><span class="mood-look">Yawning, loose and drowsy</span><br>Eyes → <b>key</b> / avoids → <b>key</b> / stops a fake pick → <b>key</b></div>' +
@@ -4237,14 +4237,14 @@ en: {
     '<li><b>Ask her</b>: what is inside — narrows her mood to two</li>' +
     '<li><b>Provoke her</b>: she blurts out the spot she avoids</li>' +
     '<li><b>Wait in silence</b>: where her eyes drift lights up</li>' +
-    '<li><b>Call out a bluff</b> (from the 2nd lock, once): gather 2 clues, then call out the one you suspect</li></ul>' +
-    '<p>Guides appear only in practice and the first lock; after that the memo keeps facts only. Repeating one action makes reactions go flat.</p>' +
+    '<li><b>Call out a bluff</b> (from the 2nd lock): gather 2 clues, then call out the one you suspect. Once per QUICK run, once per STORY day — a trump card</li></ul>' +
+    '<p>Guides appear only in practice and the first lock (EASY: through the second); after that the memo keeps facts only. Repeating one action — or the same order of actions — lets her memorize you and hide her reactions. Changing your order lets the memory fade.</p>' +
     '<h2>As locks open</h2>' +
     '<ul><li><b>2nd lock</b>: Call out a bluff unlocks</li>' +
     '<li><b>3rd lock</b>: her mood may change partway (she announces it)</li>' +
     '<li>Each lock brings her closer</li></ul>' +
     '<h2>Modes and difficulty</h2>' +
-    '<p><b>STORY</b> runs seven nights; choices change the ending. <b>QUICK</b> is three locks. EASY gives four actions; HARD has no guide and stronger mood shifts.</p>' +
+    '<p><b>STORY</b> runs seven nights with three hearts; choices change the ending. <b>QUICK</b> is three locks. EASY has three QUICK hearts and longer guides; NORMAL/HARD have two. HARD has no guide, stronger mood shifts, and two empties in a row cost a heart.</p>' +
     '<h2>More</h2>' +
     '<p>Confessions (20), records, and achievements are on the title screen. Volume lives in Settings.</p>' +
     '<h2>Keys</h2>' +
@@ -4292,7 +4292,7 @@ en: {
   calloutDescNeedSuspect: "No clue to call out",
   calloutDescNoActions: "No actions left",
   calloutDescUsed: "Used (once only)",
-  calloutTip: "Call out one clue you suspect. Right: only that clue was a lie. Wrong: only that clue was true. Needs 2 clues; once per round.",
+  calloutTip: "Call out one clue you suspect. Right: only that clue was a lie. Wrong: only that clue was true. Needs 2 clues. Once per QUICK run, once per STORY day — a trump card.",
   noActionsReason: "No actions left",
   actHelpLabel: function(name){ return name + " — what it does"; },
   cluesTitle: "Clues",
@@ -4387,12 +4387,12 @@ collectionNote: "Each clear leaves one confession. 20 in all.",
   ]; },
   phaseSelected: function(name, feintUsed, left, used){
     if (left <= 0) return "Open her <b>" + name + "</b>?";
-    if (used === 1) return "Her <b>" + name + "</b>. Key now = <b>+1 heart</b>.";
+    if (used === 1) return "Her <b>" + name + "</b>. If a clue pointed here, the key now = <b>+1 heart</b>.";
     return "Her <b>" + name + "</b> — act, or open it.";
   },
   phaseAfterAction: function(left, feintUsed, tut, used, calloutState){
     if (left <= 0) return "<b>Open one spot.</b>";
-    if (used === 1) return "Key now = <b>+1 heart</b>.";
+    if (used === 1) return "Find the key where a clue pointed, now, for <b>+1 heart</b> (limited uses).";
     return "<b>" + left + "</b> action" + (left > 1 ? "s" : "") + " left.";
   },
   phaseKeyOpened: function(locks, healed){
@@ -4801,6 +4801,23 @@ var difficulty = "normal"; /* easy | normal | hard */
 var actionsMax = 3;
 var runActionCounts = {};   /* このプレイ通算の行動回数（適応用） */
 var runSpotOpens = [];      /* このプレイで開けた場所の履歴 */
+/* バランス調整（2026-12-31）：行動順そのものを覚える適応と、
+   回復・指摘の使用回数、空連続、最大ハートを明示的に管理する。
+   正解位置はラウンド開始時に確定し、選択後に変更しない。 */
+var patternCounts = {};     /* "wait>provoke>callout" 等の行動順の回数 */
+var roundActions = [];      /* このラウンドの行動順 */
+var patternLineShown = {};  /* 順番を指摘する台詞を出したパターン */
+var patternDeviationShown = false;
+var calloutsUsedRun = 0;    /* QUICKは1プレイ1回、STORYは1日1回 */
+var healsUsedRun = 0;       /* QUICKは1プレイ1回、STORYは1日1回 */
+var emptyStreak = 0;        /* HARDのみ、空2連続でハート-1 */
+var maxHearts = 3;
+function quickMaxHearts(){ return difficulty === "easy" ? 3 : 2; }
+function resetBalanceRunState(){
+  patternCounts = {}; roundActions = []; patternLineShown = {};
+  patternDeviationShown = false; calloutsUsedRun = 0;
+  healsUsedRun = 0; emptyStreak = 0;
+}
 var calloutPicking = false; /* 指摘する手がかりを選んでいる最中 */
 var choicePending = false;  /* 会話選択肢を表示中 */
 var pendingTransition = null; /* 次へボタンで実行する遷移（日の移行など） */
@@ -4921,7 +4938,7 @@ function achievementConditionMet(id, ctx){
     case "honne10": return honneCollection.length >= 10;
     case "honneComplete": return honneCollection.length >= HONNE_TOTAL;
     case "clears10": return records.clears >= 10;
-    case "fullHeartClear": return !!ctx.clear && ctx.hearts >= 3;
+    case "fullHeartClear": return !!ctx.clear && ctx.hearts >= (ctx.maxHearts || 3);
     case "stage3Perfect": return !!ctx.clear && ctx.stage3Misses === 0;
     default: return false;
   }
@@ -5039,7 +5056,7 @@ function recordRunEnd(state){
   if (typeof memoryOnRunEnd === "function") memoryOnRunEnd(state);
   evaluateAchievements(state.type === "clear"
     ? { clear: true, traps: runStats.traps, hearts: hearts,
-        stage3Misses: runStats.stage3Misses }
+        maxHearts: maxHearts, stage3Misses: runStats.stage3Misses }
     : {});
 }
 var recordsReturnTo = "title"; /* "title" | "end" */
@@ -5090,27 +5107,41 @@ function actionsUsed(){ return actionsMax - actionsLeft; }
    - 挑発で避ける：油断・警戒は鍵、甘えは罠（心配）
    - 選ぶふりで止める：油断は鍵、警戒・甘えは罠（誘い込み／心配）。
      逆の場所では勧めてくる。空では反応が薄いことが多い
-   検証（本番ロジック抽出＋シード固定、9タイプ×3難易度×各10,000回）：
-   クイックNORMALの鍵的中率は、完全ランダム33.2%／発言を信じる46.1%／
-   気分で読み替える定石75.8%／事後確率で最適化する上限89.5%。
-   指摘は行動の手がかり2つから、回復は行動1回だけの早開けのみ。
-   ストーリーNORMAL（各10,000回）：定石の日別勝率98.6/90.6/94.1/78.9/
-   80.6/88.9/80.9%、総ラウンド平均21.8、DAY7再挑戦平均0.27回。
-   適応は一晩で半減し、強まる境目では彼女が予兆を口にする。 */
-var GAZE_Q = [0.72, 0.68, 0.64];        /* 油断・甘えで視線が鍵へ向く確率（警戒では鍵を見る確率が (1-q)/2） */
-var PROVOKE_Q = [0.78, 0.74, 0.70];     /* 挑発で避ける場所が気分のルール通りである確率 */
-var FEINT_Q = [0.78, 0.74, 0.70];       /* 選ぶふりでルール通りの反応が出る確率（薄い反応0.12、逆は残り） */
-var FEINT_EMPTY_NEUTRAL = [0.70, 0.66, 0.62];
-var ASK_HONEST = [0.76, 0.70, 0.64]; /* 質問は正直寄り＋様子が2択に絞れる（下記） */
-/* 質問強化の再測定（本番確率・NORMAL第2段・事後確率で最適に開ける・各20,000回）：
-   開始時の様子で気分が読めている場合、質問単体54.6→57.4%（最弱のまま）、
-   質問＋待つ＋挑発76.0→77.1%で選ぶふり＋待つ＋挑発77.6%とほぼ並ぶ。
-   待つ→挑発→指摘90.7%が依然最強で、最適解の固定は解消していない。
-   気分を読み違えた／読めていない場合は2択が効き、質問入りが最強側に回る
-   （質問＋待つ＋挑発64.3→69.9%、質問＋待つ＋指摘72.1→75.6%）。
-   つまり質問は「気分の読み違いへの保険」という役割になった。 */
-var OPENING_HONEST = 0.50;
-var FATIGUE = [0, 0.35, 0.6];           /* 同じ行動の繰り返しで薄くなる度合い（選ぶふりは1回だけ） */
+   2026-12-31再検証：調整前はNORMALで待つ→挑発→指摘のクリア率が
+   ほぼ100%に張り付き、完全ランダムでも約50%、1行動＋ランダムで
+   約64%だった。行動順の記憶、指摘・回復の回数制限、練習ラウンドの
+   非計上、難易度別ハート等で固定攻略と無思考プレイを抑えた。
+   詳細な前後測定は tools/balance-report.md を参照。 */
+/* BALANCE-BEGIN: tools/balance-sim.mjs がこのJSONを抽出して使う。
+   本番とシミュレーションで数値を二重管理しないための単一の出所。 */
+var BALANCE = {
+  "gazeQ": [0.68, 0.64, 0.60],
+  "provokeQ": [0.74, 0.70, 0.66],
+  "feintQ": [0.74, 0.70, 0.66],
+  "feintEmptyNeutral": [0.70, 0.66, 0.62],
+  "askHonest": [0.72, 0.66, 0.60],
+  "openingHonest": 0.50,
+  "fatigue": [0, 0.35, 0.6],
+  "diffAdj": { "easy": 0.04, "normal": -0.02, "hard": -0.14 },
+  "actions": { "easy": 3, "normal": 3, "hard": 3 },
+  "quickHearts": { "easy": 3, "normal": 2, "hard": 2 },
+  "storyHearts": 3,
+  "seqPenalty": [0, 0.08, 0.16, 0.24],
+  "calloutPerQuickRun": 1,
+  "calloutPerStoryDay": 1,
+  "healCapPerQuickRun": 1,
+  "healCapPerStoryDay": 1,
+  "emptyStreakPenalty": { "easy": 0, "normal": 0, "hard": 2 },
+  "practiceCountsQuick": false
+};
+/* BALANCE-END */
+var GAZE_Q = BALANCE.gazeQ;
+var PROVOKE_Q = BALANCE.provokeQ;
+var FEINT_Q = BALANCE.feintQ;
+var FEINT_EMPTY_NEUTRAL = BALANCE.feintEmptyNeutral;
+var ASK_HONEST = BALANCE.askHonest;
+var OPENING_HONEST = BALANCE.openingHonest;
+var FATIGUE = BALANCE.fatigue;
 
 function stage(){
   if (gameMode === "story"){
@@ -5121,7 +5152,32 @@ function stage(){
 /* 難易度と適応による確率調整。嘘の確率だけを上げるのではなく、
    行動回数・解説・気分変化・適応の強さで難しさを変える */
 function diffAdj(){
-  return difficulty === "easy" ? 0.06 : difficulty === "hard" ? -0.07 : 0;
+  return BALANCE.diffAdj[difficulty] || 0;
+}
+/* 現在の行動順（提案中の行動を含む）が、過去の行動順の先頭と
+   どれだけ一致するか。同じ順番を繰り返すほど反応を隠される。
+   順番を変えればこの補正は掛からず、古い順番の記憶も薄れる。 */
+function patternFamiliarity(action){
+  var seq = roundActions.slice();
+  if (seq[seq.length - 1] !== action) seq.push(action);
+  var familiar = 0;
+  Object.keys(patternCounts).forEach(function(pat){
+    var parts = pat.split(">");
+    if (seq.length > parts.length) return;
+    for (var i = 0; i < seq.length; i++){
+      if (seq[i] !== parts[i]) return;
+    }
+    familiar = Math.max(familiar, patternCounts[pat] || 0);
+  });
+  return familiar;
+}
+function sequencePenalty(action){
+  var familiar = patternFamiliarity(action);
+  if (!familiar) return 0;
+  var pen = BALANCE.seqPenalty[Math.min(familiar, BALANCE.seqPenalty.length - 1)];
+  if (difficulty === "hard") pen *= 1.25;
+  if (difficulty === "easy") pen *= 0.6;
+  return pen;
 }
 function adaptPenalty(action){
   var n = runActionCounts[action] || 0;
@@ -5139,6 +5195,7 @@ function adaptPenalty(action){
   }
   if (difficulty === "hard") pen *= 1.4;
   if (difficulty === "easy") pen *= 0.5;
+  pen += sequencePenalty(action);
   return pen;
 }
 function adjQ(base, action){
@@ -5272,9 +5329,13 @@ function isSuspectable(clue){
 function calloutUnlocked(){
   return gameMode === "story" ? storyDay >= 2 : locks >= 1;
 }
+function calloutLimit(){
+  return gameMode === "story" ? BALANCE.calloutPerStoryDay
+    : BALANCE.calloutPerQuickRun;
+}
 function calloutState(){
   if (!calloutUnlocked()) return "locked";
-  if (calloutUsed) return "used";
+  if (calloutUsed || calloutsUsedRun >= calloutLimit()) return "used";
   /* 指摘は「集めてから暴く」切り札。行動の手がかりが2つそろうまでは使えない。
      最初の発言だけを即座に暴く最適解を防ぎ、推理の積み重ねを報いる */
   if (actionClueCount() < 2 || !roundClues.some(isSuspectable)) return "needClue";
@@ -5311,7 +5372,10 @@ function updateHUD(){
       (gameMode === "story" && i >= storyTarget) ? "none" : "";
   }
   var hs = $("heartIcons").children;
-  for (var j = 0; j < 3; j++) hs[j].classList.toggle("lost", j >= hearts);
+  for (var j = 0; j < 3; j++){
+    hs[j].classList.toggle("lost", j >= hearts);
+    hs[j].style.display = j >= maxHearts ? "none" : "";
+  }
   var pips = $("actionPips").children;
   for (var k = 0; k < pips.length; k++){
     pips[k].style.display = k < actionsMax ? "" : "none";
@@ -7381,6 +7445,7 @@ function spendAction(action){
   actionsLeft--;
   actionCounts[action] = (actionCounts[action] || 0) + 1;
   runActionCounts[action] = (runActionCounts[action] || 0) + 1;
+  roundActions.push(action);
   if (typeof memoryOnAction === "function") memoryOnAction(action);
   updateButtons();
 }
@@ -7465,6 +7530,7 @@ feintBtn.addEventListener("click", async function(){
   }, { expr: expr, waitClick: true });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("feint");
   if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("feint");
+  if (typeof maybePatternReaction === "function") await maybePatternReaction("feint");
   actionGuide(function(){
     var guide = t("guideFeint")[signal];
     return guide ? guide(D.spotNames[spot], tutorial) : "";
@@ -7503,6 +7569,7 @@ askBtn.addEventListener("click", async function(){
   actionGuide(function(){ return t("guideAsk"); });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("ask");
   if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("ask");
+  if (typeof maybePatternReaction === "function") await maybePatternReaction("ask");
   await maybeShiftMood();
   clearActing(); setExpression(moodExpression());
   busy = false; updateButtons(); afterActionNote();
@@ -7543,6 +7610,7 @@ provokeBtn.addEventListener("click", async function(){
     }, { expr: "lean", waitClick: true, actCls: "act-close" });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("provoke");
     if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("provoke");
+    if (typeof maybePatternReaction === "function") await maybePatternReaction("provoke");
     actionGuide(function(){ return t("guideProvoke")(D.spotNames[spot], tutorial); });
   }
   await maybeShiftMood();
@@ -7602,6 +7670,7 @@ waitBtn.addEventListener("click", async function(){
          actCls: guarded ? "act-close" : "act-tap" });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("wait");
     if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("wait");
+    if (typeof maybePatternReaction === "function") await maybePatternReaction("wait");
     actionGuide(function(){ return t("guideWait")(D.spotNames[gaze], tutorial); });
   }
   await maybeShiftMood();
@@ -7668,7 +7737,7 @@ ja: {
   },
   nextDay: "次の日へ",
   difficultyLabel: "難易度",
-  difficultyNote: "EASYは行動4回。HARDは解説なし・気分変化が強い。",
+  difficultyNote: "EASYはQUICKのハート3つ・解説長め。NORMAL/HARDはQUICKのハート2つ。HARDは解説なし・気分変化が強く、空2連続でハート−1。",
   choiceLabel: "どうする？",
   adviceBelieve: "信じる",
   adviceDoubt: "疑う",
@@ -7734,7 +7803,7 @@ en: {
   },
   nextDay: "To the next day",
   difficultyLabel: "Difficulty",
-  difficultyNote: "EASY: four actions. HARD: no guide, stronger mood shifts.",
+  difficultyNote: "EASY: three QUICK hearts, longer guides. NORMAL/HARD: two QUICK hearts. HARD: no guide, stronger mood shifts, two empties in a row cost a heart.",
   choiceLabel: "What do you do?",
   adviceBelieve: "Believe her",
   adviceDoubt: "Doubt her",
@@ -8170,6 +8239,9 @@ function renderExtraSettings(){
 document.querySelectorAll("#difficultySeg button").forEach(function(b){
   b.addEventListener("click", function(){
     difficulty = b.getAttribute("data-diff");
+    if (!started && gameMode === "quick"){
+      maxHearts = quickMaxHearts(); hearts = maxHearts; updateHUD();
+    }
     saveExtraSettings();
     renderSettings();
     sfx("select");
@@ -8202,7 +8274,7 @@ function emptyMemory(){
     calloutHits: 0, calloutMisses: 0,
     believedOpening: 0, doubtedOpening: 0,
     trustedAdvice: 0, doubtedAdvice: 0, comebackWins: 0,
-    choices: {}, secrets: [], endings: [],
+    choices: {}, secrets: [], endings: [], patterns: {},
     lastPlayedAt: null, lastResult: null,
     memoryLineHistory: []
   };
@@ -8232,6 +8304,12 @@ function loadMemory(){
     if (parsed.choices && typeof parsed.choices === "object" &&
         !Array.isArray(parsed.choices)){
       m.choices = parsed.choices;
+    }
+    if (parsed.patterns && typeof parsed.patterns === "object" &&
+        !Array.isArray(parsed.patterns)){
+      Object.keys(parsed.patterns).slice(0, 24).forEach(function(k){
+        if (/^[a-z>]+$/.test(k)) m.patterns[k] = Math.min(9, sanitizeCount(parsed.patterns[k]));
+      });
     }
     ["secrets", "endings", "memoryLineHistory"].forEach(function(k){
       if (Array.isArray(parsed[k])){
@@ -8306,6 +8384,27 @@ function memoryRecordChoice(id, value){
 function memoryRecordSecret(id){
   if (memoryData.secrets.indexOf(id) < 0) memoryData.secrets.push(id);
   saveMemory();
+}
+/* 行動順の長期記憶。次回プレイ開始時に最大2回分だけ引き継ぎ、
+   順番を変えるたびに古い順番の記憶は薄れる。 */
+function memoryRecordPattern(pat){
+  if (!memoryData.patterns) memoryData.patterns = {};
+  Object.keys(memoryData.patterns).forEach(function(k){
+    if (k !== pat){
+      memoryData.patterns[k]--;
+      if (memoryData.patterns[k] <= 0) delete memoryData.patterns[k];
+    }
+  });
+  memoryData.patterns[pat] = Math.min(9, (memoryData.patterns[pat] || 0) + 1);
+  saveMemory();
+}
+function loadPatternMemory(){
+  patternCounts = {};
+  if (memoryData && memoryData.patterns){
+    Object.keys(memoryData.patterns).forEach(function(k){
+      patternCounts[k] = Math.min(2, memoryData.patterns[k] || 0);
+    });
+  }
 }
 function memoryRecordEnding(id){
   if (memoryData.endings.indexOf(id) < 0) memoryData.endings.push(id);
@@ -8560,6 +8659,7 @@ async function resolveCalloutPick(idx){
   $("gameScreen").classList.remove("callout-picking");
   renderClueToggle();
   calloutUsed = true;
+  calloutsUsedRun++;
   busy = true;
   spendAction("callout");
   var hit = isBluffClue(clue);
@@ -8619,6 +8719,7 @@ async function resolveCalloutPick(idx){
     await maybeStoryActionReaction("callout");
   }
   if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("callout");
+  if (typeof maybePatternReaction === "function") await maybePatternReaction("callout");
   await maybeShiftMood();
   clearActing(); setExpression(moodExpression());
   busy = false;
@@ -8635,7 +8736,9 @@ function emptyStory(){
     relation: 0, flags: {}, choices: {},
     retryCount: 0, ending: null,
     runActionCounts: {}, totalRounds: 0,
-    dayWins: [], helpedDay6: false, updatedAt: null
+    dayWins: [], helpedDay6: false, updatedAt: null,
+    patternCounts: {}, calloutsUsedDay: 0, healsUsedDay: 0,
+    emptyStreak: 0, altTrustDone: false, lastDayClose: false
   };
 }
 function loadStory(){
@@ -8661,6 +8764,19 @@ function loadStory(){
     st.totalRounds = sanitizeCount(parsed.totalRounds);
     if (Array.isArray(parsed.dayWins)) st.dayWins = parsed.dayWins.slice(0, 7);
     st.helpedDay6 = !!parsed.helpedDay6;
+    if (parsed.patternCounts && typeof parsed.patternCounts === "object" &&
+        !Array.isArray(parsed.patternCounts)){
+      Object.keys(parsed.patternCounts).slice(0, 24).forEach(function(k){
+        if (/^[a-z>]+$/.test(k)){
+          st.patternCounts[k] = Math.min(9, sanitizeCount(parsed.patternCounts[k]));
+        }
+      });
+    }
+    st.calloutsUsedDay = Math.min(9, sanitizeCount(parsed.calloutsUsedDay));
+    st.healsUsedDay = Math.min(9, sanitizeCount(parsed.healsUsedDay));
+    st.emptyStreak = Math.min(9, sanitizeCount(parsed.emptyStreak));
+    st.altTrustDone = !!parsed.altTrustDone;
+    st.lastDayClose = !!parsed.lastDayClose;
     return st;
   } catch (e) {
     return null; /* 破損時は新規扱いにして壊れない */
@@ -8685,6 +8801,10 @@ function storySaveCheckpoint(phase){
     ? Math.max(0, storyDayRound - 1) : 0;
   storyState.runActionCounts = runActionCounts;
   storyState.totalRounds = roundCount;
+  storyState.patternCounts = patternCounts;
+  storyState.calloutsUsedDay = calloutsUsedRun;
+  storyState.healsUsedDay = healsUsedRun;
+  storyState.emptyStreak = emptyStreak;
   saveStory();
 }
 function renderStoryTitle(){
@@ -8786,6 +8906,15 @@ async function enterStoryDay(withIntro, decayAdapt){
     Object.keys(runActionCounts).forEach(function(k){
       runActionCounts[k] = Math.floor(runActionCounts[k] / 2);
     });
+    Object.keys(patternCounts).forEach(function(k){
+      patternCounts[k] = Math.floor(patternCounts[k] / 2);
+      if (patternCounts[k] <= 0) delete patternCounts[k];
+    });
+  }
+  if (withIntro){
+    /* 指摘と回復は1日1回。新しい日でリセットする */
+    calloutsUsedRun = 0; healsUsedRun = 0; emptyStreak = 0;
+    patternLineShown = {}; patternDeviationShown = false;
   }
   var day = storyDayData(storyDay);
   storyTarget = day.target;
@@ -8830,6 +8959,17 @@ async function enterStoryDay(withIntro, decayAdapt){
       var memoryLine = pickMemoryLine();
       if (memoryLine) await speakLines([{ expr: "normal", text: memoryLine }]);
     }
+    if (storyDay >= 2 && storyState.lastDayClose){
+      storyState.lastDayClose = false;
+      await speakLines([{ expr: "shy", text: lang === "ja"
+        ? "……昨日の接戦、覚えてる。あと少しで、あたしの勝ちだったのに。……今日はどうかな。"
+        : "...I remember how close yesterday was. I almost had you. ...How about today?" }]);
+    }
+    /* 旧セーブ等でDAY6の助言も代替イベントも未体験のままDAY7に来たら救済する */
+    if (storyDay >= 7 && !storyState.helpedDay6 && !storyState.altTrustDone &&
+        typeof maybeStoryAltTrust === "function"){
+      await maybeStoryAltTrust();
+    }
     storySaveCheckpoint("dayStart");
   }
   resolved = false;
@@ -8843,7 +8983,10 @@ function startStory(resume){
     runSpotOpens = [];
     roundCount = 0;
     locks = 0;
-    hearts = 3;
+    maxHearts = BALANCE.storyHearts;
+    hearts = maxHearts;
+    resetBalanceRunState();
+    loadPatternMemory();
     storyDay = 1;
     storyDayKeys = 0;
     storyDayRound = 0;
@@ -8857,7 +9000,15 @@ function startStory(resume){
   runSpotOpens = [];
   roundCount = storyState.totalRounds || 0;
   locks = 0;
+  maxHearts = BALANCE.storyHearts;
   hearts = storyState.hearts;
+  resetBalanceRunState();
+  patternCounts = storyState.patternCounts || {};
+  if (storyState.phase === "mid"){
+    calloutsUsedRun = storyState.calloutsUsedDay || 0;
+    healsUsedRun = storyState.healsUsedDay || 0;
+    emptyStreak = storyState.emptyStreak || 0;
+  }
   storyDay = storyState.day;
   storyDayKeys = storyState.phase === "mid" ? storyState.dayKeys : 0;
   storyDayRound = storyState.phase === "mid" ? storyState.dayRoundsDone : 0;
@@ -8931,6 +9082,45 @@ async function maybeStoryHelpAdvice(){
   saveStory();
 }
 
+/* DAY6助言の代替信頼イベント。
+   上手に勝って助言が発生しなかった場合でも、信頼を選ぶ機会を失わない。
+   機会は保証するが、信じるかどうかはプレイヤーの選択で決まる。 */
+async function maybeStoryAltTrust(){
+  if (!storyState || storyState.helpedDay6 || storyState.altTrustDone) return;
+  storyState.altTrustDone = true;
+  storyState.helpedDay6 = true;
+  await speak(function(){
+    return lang === "ja"
+      ? "……ねえ、昨日さ。ほんとは助けようとしてた。審査にないことだから、言えなかったけど。……また一人になるの、やだったの。"
+      : "...Hey, about yesterday. I actually wanted to help you. It's not part of the test, so I couldn't say it. ...I just didn't want to be alone again.";
+  }, { expr: "shyhair", waitClick: true, autoMs: 0, blush: 1 });
+  var picked = await showChoices([
+    { label: storyText("adviceBelieve") },
+    { label: storyText("adviceDoubt") }
+  ]);
+  if (picked === 0){
+    storyState.relation += 2;
+    storyState.flags.trustedAdvice = true;
+    memoryData.trustedAdvice++;
+    await speak(function(){
+      return lang === "ja"
+        ? "……信じるんだ。……ありがと。あ、いや。勘違いすんな。……明日、ちゃんと勝ってよ。"
+        : "...You believe me. ...Thanks. Ah — no. Don't get the wrong idea. ...Win properly tomorrow, okay?";
+    }, { expr: "shy", waitClick: true, autoMs: 0 });
+  } else {
+    storyState.flags.doubtedAdvice = true;
+    memoryData.doubtedAdvice++;
+    await speak(function(){
+      return lang === "ja"
+        ? "……ふーん。疑うんだ。まあ、管理人の言葉だもんね。……後悔しても知らないよ。"
+        : "...Huh. You doubt me. Well, I am the keeper, after all. ...Don't blame me if you regret it.";
+    }, { expr: "pout", waitClick: true, autoMs: 0 });
+  }
+  memoryRecordChoice("day6Advice", picked === 0 ? "trusted" : "doubted");
+  saveMemory();
+  saveStory();
+}
+
 /* 適応の予兆：同じ行動を繰り返して対策が強くなる境目で、一度だけ知らせる。
    隠れた数値で急に不利になるのではなく、彼女の態度で分かるようにする */
 async function maybeAdaptWarning(action){
@@ -8941,6 +9131,84 @@ async function maybeAdaptWarning(action){
       ? "……その手、もう慣れたよ。反応、隠しちゃうかも。……変えてみたら？"
       : "...I'm used to that move now. I might start hiding my reactions. ...Try something else?";
   }, { expr: "lean", waitClick: true, autoMs: 1500, actCls: "act-close" });
+}
+
+/* 行動順の記憶への反応。補正が掛かる前に台詞と表情で知らせ、
+   順番を変えたときも自然に反応する。1パターンにつき1回だけ。 */
+async function maybePatternReaction(action){
+  if (tutorial) return;
+  var seq = roundActions.join(">");
+  var familiar = 0, familiarPat = null;
+  Object.keys(patternCounts).forEach(function(pat){
+    var parts = pat.split(">");
+    if (roundActions.length > parts.length) return;
+    for (var i = 0; i < roundActions.length; i++){
+      if (roundActions[i] !== parts[i]) return;
+    }
+    if ((patternCounts[pat] || 0) > familiar){
+      familiar = patternCounts[pat] || 0; familiarPat = pat;
+    }
+  });
+  if (familiar >= 1 && familiarPat && !patternLineShown[familiarPat]){
+    patternLineShown[familiarPat] = true;
+    var specific = familiarPat === "wait>provoke>callout";
+    await speak(function(){
+      if (lang === "ja"){
+        return specific
+          ? "……またその順番？　黙って、煽って、それから指摘。でしょ？　さすがに覚えたっての。"
+          : "……またその順番？　あんた、意外とワンパターンだよね。反応、隠しちゃうよ。";
+      }
+      return specific
+        ? "...That order again? Wait quietly, provoke me, then call me out. Right? I've memorized it."
+        : "...That order again? You're surprisingly predictable. I'll start hiding my reactions.";
+    }, { expr: "lean", waitClick: true, autoMs: 1600, actCls: "act-close" });
+    return;
+  }
+  /* 覚えた順番から外れたら、そのことにも気づく */
+  if (!patternDeviationShown && roundActions.length >= 2){
+    var deviated = Object.keys(patternCounts).some(function(pat){
+      var parts = pat.split(">");
+      return (patternCounts[pat] || 0) >= 2 &&
+        parts[0] === roundActions[0] && parts[1] !== roundActions[1];
+    });
+    if (deviated){
+      patternDeviationShown = true;
+      await speak(function(){
+        return lang === "ja"
+          ? "へえ。今日は違うんだ？　……ちょっと待って。それは聞いてない。"
+          : "Huh. Doing it differently today? ...Wait. I didn't see that coming.";
+      }, { expr: "surprise", waitClick: true, autoMs: 1500, actCls: "act-recoil" });
+    }
+  }
+}
+/* 早開け回復の条件：行動1回で、手がかりが指した場所を当てたときだけ。
+   無思考に1行動してランダムに開けるだけでは回復しない。 */
+function earlyHealSupported(spot){
+  if (actionsUsed() !== 1) return false;
+  return roundClues.some(function(cl){
+    if (cl.type === "opening" || cl.type === "ask"){
+      return cl.box === spot && cl.claim === "key";
+    }
+    if (cl.type === "advice") return cl.box !== spot && cl.claim === "trap";
+    if (cl.type === "wait"){
+      return cl.mood === "guarded" ? (cl.box >= 0 && cl.box !== spot)
+        : cl.box === spot;
+    }
+    if (cl.type === "provoke"){
+      return cl.mood === "clingy" ? (cl.box >= 0 && cl.box !== spot)
+        : cl.box === spot;
+    }
+    if (cl.type === "feint"){
+      return cl.box === spot &&
+        ((cl.mood === "careless" && cl.signal === "stop") ||
+         (cl.mood !== "careless" && cl.signal === "encourage"));
+    }
+    return false;
+  });
+}
+function healLimit(){
+  return gameMode === "story" ? BALANCE.healCapPerStoryDay
+    : BALANCE.healCapPerQuickRun;
 }
 
 /* 日ごとの専用反応（同じ行動への反応・対抗の予兆） */
@@ -9070,6 +9338,9 @@ function storyReplayFromEnd(wasBad){
     storyState.hearts = 3;
     storyState.dayKeys = 0;
     storyState.dayRoundsDone = 0;
+    storyState.calloutsUsedDay = 0;
+    storyState.healsUsedDay = 0;
+    maxHearts = BALANCE.storyHearts;
     saveStory();
     enterStoryDay(true);
   } else {
@@ -9092,6 +9363,9 @@ async function storyAfterRound(content){
     return false;
   }
   storyState.dayWins[storyDay - 1] = dayWon;
+  storyState.lastDayClose = hearts <= 1 || storyDayRound >= storyMaxRounds ||
+    storyDayKeys === storyTarget - 1;
+  storyState.patternCounts = patternCounts;
   saveStory();
   if (storyDay >= 7){
     if (dayWon){
@@ -9104,6 +9378,8 @@ async function storyAfterRound(content){
       storyState.hearts = 3;
       storyState.dayKeys = 0;
       storyState.dayRoundsDone = 0;
+      storyState.calloutsUsedDay = 0;
+      storyState.healsUsedDay = 0;
       saveStory();
       memoryRecordEnding("story-bad");
       await speakLines(day.lose);
@@ -9113,6 +9389,9 @@ async function storyAfterRound(content){
     return true;
   }
   await speakLines(dayWon ? day.win : day.lose);
+  if (storyDay === 6 && typeof maybeStoryAltTrust === "function"){
+    await maybeStoryAltTrust();
+  }
   var nextDay = storyDay + 1;
   var nextHearts = hearts <= 0 ? 2 : Math.min(3, hearts + 1);
   storyState.day = nextDay;
@@ -9157,16 +9436,36 @@ openBtn.addEventListener("click", async function(){
   var spot = selected, content = contents[spot];
   earlyThisRound = actionsUsed() === 1;
   healedThisRound = false;
-  if (readHerMood(spot)) runStats.moodReads++;
-  if (content === "key") runStats.keys++;
-  else if (content === "empty") runStats.empties++;
-  else runStats.traps++;
-  recordOpenResult(content);
-  runSpotOpens.push(spot);
-  if (typeof memoryOnOpen === "function") memoryOnOpen(spot, content);
+  /* QUICKの練習ラウンドは錠前・ハート・記録に計上しない。
+     反応が素直な練習で1段目を無料で開けられないようにする。 */
+  var isPractice = gameMode === "quick" && tutorial &&
+    !BALANCE.practiceCountsQuick;
+  if (!isPractice){
+    if (readHerMood(spot)) runStats.moodReads++;
+    if (content === "key") runStats.keys++;
+    else if (content === "empty") runStats.empties++;
+    else runStats.traps++;
+    recordOpenResult(content);
+    runSpotOpens.push(spot);
+    if (typeof memoryOnOpen === "function") memoryOnOpen(spot, content);
+    /* 行動順を覚える。違う順番を使ったラウンドでは古い記憶が薄れる */
+    if (roundActions.length >= 2){
+      var pat = roundActions.join(">");
+      Object.keys(patternCounts).forEach(function(k){
+        if (k !== pat){
+          patternCounts[k]--;
+          if (patternCounts[k] <= 0) delete patternCounts[k];
+        }
+      });
+      patternCounts[pat] = (patternCounts[pat] || 0) + 1;
+      if (typeof memoryRecordPattern === "function") memoryRecordPattern(pat);
+    }
+    if (content === "empty") emptyStreak++;
+    else emptyStreak = 0;
+  }
   sfx("decide");
   var heartsBeforeOpen = hearts;
-  if (content === "key") keyStreak++; else keyStreak = 0;
+  if (!isPractice){ if (content === "key") keyStreak++; else keyStreak = 0; }
   /* 固まる→視線→開く。開く前の姿は中身で変えない（結果を漏らさない） */
   clearActing();
   setExpression("lean"); setActing("act-close", 0);
@@ -9186,12 +9485,16 @@ openBtn.addEventListener("click", async function(){
     await skippableWait(680);
     await playUnlock();
     var relBefore = stage();
-    if (gameMode === "story") storyDayKeys++;
+    if (isPractice){ /* 練習では錠前は開かない */ }
+    else if (gameMode === "story") storyDayKeys++;
     else locks++;
     if (stage() >= 2) setBgmMode("stage3");
     applyRelationship();
-    if (earlyThisRound && hearts < 3){
+    if (!isPractice && earlyThisRound && hearts < maxHearts &&
+        healsUsedRun < (typeof healLimit === "function" ? healLimit() : 1) &&
+        typeof earlyHealSupported === "function" && earlyHealSupported(spot)){
       hearts++;
+      healsUsedRun++;
       healedThisRound = true;
       showReveal(spot, true);
       var hs = $("heartIcons").children;
@@ -9212,7 +9515,13 @@ openBtn.addEventListener("click", async function(){
       setTimeout(function(){ lockIco.classList.remove("just-opened"); }, 1000);
     }
     var healed = healedThisRound, lockNow = locks;
-    if (gameMode === "story" && typeof storyText === "function"){
+    if (isPractice){
+      setPhase(function(){
+        return lang === "ja"
+          ? "練習おわり。ここからが本番、錠前は<b>3つ</b>。"
+          : "Practice over. Now the real thing — <b>three locks</b>.";
+      });
+    } else if (gameMode === "story" && typeof storyText === "function"){
       var dk = storyDayKeys, dt = storyTarget;
       setPhase(function(){ return storyText("phaseDayKey")(dk, dt, healed); });
     } else {
@@ -9256,7 +9565,9 @@ openBtn.addEventListener("click", async function(){
           D[stageLineKind][stageLineIdx];
       }, { expr: locks === 1 ? "pout" : "shy", waitClick: true });
     }
-    if (gameMode === "quick" && locks >= 3){
+    if (isPractice){
+      showNextButton("next", false);
+    } else if (gameMode === "quick" && locks >= 3){
       showEndScreen({
         type: "clear",
         honneIdx: typeof pickHonneForClear === "function"
@@ -9282,6 +9593,12 @@ openBtn.addEventListener("click", async function(){
     playStageFx("empty", spot);
     poseImg.classList.add("empty-sink");
     sfx("empty");
+    var emptyPenalty = false;
+    if (!isPractice && BALANCE.emptyStreakPenalty[difficulty] &&
+        emptyStreak >= BALANCE.emptyStreakPenalty[difficulty]){
+      hearts--; emptyStreak = 0; emptyPenalty = true; updateHUD();
+      sfx("heartLost", { delay: 0.2 });
+    }
     setPhasePlain("phaseEmpty");
     await skippableWait(520);
     var emptyPicked = pickResultLine("empty", stage());
@@ -9289,12 +9606,31 @@ openBtn.addEventListener("click", async function(){
       { expr: stage() >= 2 ? "shy" : "laugh", waitClick: true,
         actCls: stage() >= 2 ? null : "act-close",
         blush: stage() >= 2 ? 1 : 0 });
+    if (emptyPenalty){
+      await speak(function(){
+        return lang === "ja"
+          ? "……空っぽ2連続。HARDの決まりで、ハート1つもらうね。慎重すぎるのも、ね。"
+          : "...Empty twice in a row. HARD rules — I'll take a heart. Too careful has a price.";
+      }, { expr: "pout", waitClick: true, autoMs: 1600, actCls: "act-close" });
+    }
     if (stage() < 2){
       /* 空っぽを見せた後の、意味ありげな余裕 */
       setExpression("cheek"); setActing("act-sink", 0);
     }
-    if (gameMode === "story" && typeof storyAfterRound === "function" &&
+    if (isPractice){
+      setPhase(function(){
+        return lang === "ja"
+          ? "練習おわり。ここからが本番、錠前は<b>3つ</b>。"
+          : "Practice over. Now the real thing — <b>three locks</b>.";
+      });
+      showNextButton("next", false);
+    } else if (gameMode === "story" && typeof storyAfterRound === "function" &&
         await storyAfterRound(content)) {
+    } else if (hearts <= 0){
+      showEndScreen({
+        type: "bad",
+        gameoverIdx: pickBagIndex("gameoverLine", D.gameoverLines.length)
+      });
     } else {
       if (gameMode === "quick") setPhaseText("phaseEmptyNext", locks, hearts);
       showNextButton("next", false);
@@ -9305,7 +9641,8 @@ openBtn.addEventListener("click", async function(){
     /* 罠：笑いの表情。3段目では心配が勝って、少し困った顔に */
     setExpression(stage() >= 2 ? "pout" : "laugh");
     showReveal(spot);
-    hearts--; updateHUD();
+    if (!isPractice) hearts--;
+    updateHUD();
     var lostHeart = $("heartIcons").children[hearts];
     if (lostHeart){
       lostHeart.classList.remove("heart-hit");
@@ -9342,7 +9679,14 @@ openBtn.addEventListener("click", async function(){
           : "...I've memorized that face — your first trap. ...I'll fool you even better next time.";
       }, { expr: "cheek", waitClick: true, autoMs: 1500, actCls: "act-sink" });
     }
-    if (gameMode === "story" && typeof storyAfterRound === "function" &&
+    if (isPractice){
+      setPhase(function(){
+        return lang === "ja"
+          ? "練習おわり。ここからが本番、錠前は<b>3つ</b>。"
+          : "Practice over. Now the real thing — <b>three locks</b>.";
+      });
+      showNextButton("next", false);
+    } else if (gameMode === "story" && typeof storyAfterRound === "function" &&
         await storyAfterRound(content)) {
       /* 日の終わり／BAD ENDへ遷移済み */
     } else if (hearts <= 0){
@@ -9391,7 +9735,9 @@ function showNextButton(kind, reset){
       return;
     }
     if (reset){
-      locks = 0; hearts = 3; roundCount = 0;
+      locks = 0; maxHearts = quickMaxHearts(); hearts = maxHearts; roundCount = 0;
+      resetBalanceRunState();
+      if (typeof loadPatternMemory === "function") loadPatternMemory();
       resetRunStats();
       updateHUD();
       recordPlayStart();
@@ -9801,6 +10147,8 @@ $("endReplayBtn").addEventListener("click", function(){
   }
   gameMode = "quick";
   runActionCounts = {}; runSpotOpens = [];
+  resetBalanceRunState();
+  if (typeof loadPatternMemory === "function") loadPatternMemory();
   setBgmMode("game");
   $("collectionScreen").classList.remove("show");
   $("recordsScreen").classList.remove("show");
@@ -9809,7 +10157,9 @@ $("endReplayBtn").addEventListener("click", function(){
   setTitleHud(false);
   $("gameScreen").style.display = "block";
   started = true;
-  locks = 0; hearts = 3; roundCount = 0;
+  locks = 0; maxHearts = quickMaxHearts(); hearts = maxHearts; roundCount = 0;
+  resetBalanceRunState();
+  if (typeof loadPatternMemory === "function") loadPatternMemory();
   resetRunStats();
   updateHUD();
   recordPlayStart();
@@ -9827,7 +10177,9 @@ $("endTitleBtn").addEventListener("click", function(){
   $("titleScreen").style.display = "block";
   replayTitleEntrance();
   started = false;
-  locks = 0; hearts = 3; roundCount = 0;
+  locks = 0; maxHearts = quickMaxHearts(); hearts = maxHearts; roundCount = 0;
+  resetBalanceRunState();
+  if (typeof loadPatternMemory === "function") loadPatternMemory();
   resetRunStats();
   updateHUD();
   if (typeof renderStoryTitle === "function") renderStoryTitle();
@@ -9857,8 +10209,9 @@ function playUnlock(){
 /* ================= ラウンド進行 ================= */
 async function nextRound(){
   busy = true; resolved = false; selected = -1;
-  actionsMax = difficulty === "easy" ? 4 : 3;
+  actionsMax = BALANCE.actions[difficulty] || 3;
   actionsLeft = actionsMax; actionCounts = {}; feintUsed = false; calloutUsed = false;
+  roundActions = [];
   calloutPicking = false;
   var pickNote = $("calloutPickNote");
   if (pickNote) pickNote.classList.remove("show");
@@ -9872,6 +10225,7 @@ async function nextRound(){
   /* 読み方解説は練習と1段目だけ。以後は手がかりメモに事実だけ残す。
      HARDは練習だけ。ストーリーはDAY1が序盤にあたる */
   roundGuide = difficulty === "hard" ? tutorial
+    : difficulty === "easy" && gameMode === "quick" ? tutorial || locks <= 1
     : gameMode === "story" ? storyDay === 1
     : tutorial || locks === 0;
   if (gameMode === "story" && typeof storySaveCheckpoint === "function"){
@@ -9885,10 +10239,26 @@ async function nextRound(){
   /* 正解はラウンド開始時に確定し、以後は変更しない */
   var dayMood = gameMode === "story"
     ? [null, null, null, "guarded", null, "clingy", "clingy"][storyDay - 1] : null;
+  /* 連勝すると警戒し、連敗すると油断する。気分は姿で見えるので公平 */
+  var storyWinStreak = 0, storyLoseStreak = 0;
+  if (gameMode === "story" && typeof storyState !== "undefined" &&
+      storyState && Array.isArray(storyState.dayWins)){
+    for (var wi = storyDay - 2; wi >= 0; wi--){
+      if (storyState.dayWins[wi] === true) storyWinStreak++;
+      else break;
+    }
+    for (var li = storyDay - 2; li >= 0; li--){
+      if (storyState.dayWins[li] === false) storyLoseStreak++;
+      else break;
+    }
+  }
   mood = tutorial ? "careless"
     : (gameMode === "quick" && roundCount === 2) ||
       (gameMode === "story" && storyDay === 1 && storyDayRound === 2)
       ? pick(["guarded", "clingy"])
+    : storyWinStreak >= 2 && Math.random() < 0.65 ? "guarded"
+    : storyLoseStreak >= 2 && Math.random() < 0.65
+      ? pick(["careless", "clingy"])
     : dayMood && Math.random() < 0.55 ? dayMood
     : pick(["careless", "guarded", "clingy"]);
   moodInitial = mood;
@@ -10115,7 +10485,9 @@ $("startBtn").addEventListener("click", function(){
   runActionCounts = {}; runSpotOpens = [];
   guideSkipped = false;
   hideEndScreen();
-  locks = 0; hearts = 3; roundCount = 0;
+  locks = 0; maxHearts = quickMaxHearts(); hearts = maxHearts; roundCount = 0;
+  resetBalanceRunState();
+  if (typeof loadPatternMemory === "function") loadPatternMemory();
   resetRunStats();
   updateHUD();
   startOpening();
