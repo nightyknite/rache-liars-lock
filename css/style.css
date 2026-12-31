@@ -2269,3 +2269,10 @@
   .title-actions .big-btn{ min-height:48px; padding:10px 12px; font-size:1.05rem; }
   .title-actions .howto-btn, .title-actions .collection-btn{ min-height:42px; padding:8px 6px; font-size:.9rem; }
 }
+
+/* 遊び方は画面内に収まるオーバーレイ表示にする（埋め込み枠で切れないように） */
+.howto:not([hidden]){
+  position:fixed; inset:12px; z-index:60; margin:0;
+  overflow-y:auto; overscroll-behavior:contain;
+  background:rgba(20,8,38,.97);
+}
