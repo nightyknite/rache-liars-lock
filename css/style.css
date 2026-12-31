@@ -2280,3 +2280,5 @@
 /* 設定ダイアログは常に最前面・画面内に収める */
 .settings-pop{ position:fixed; right:12px; top:64px; z-index:200; max-height:calc(100dvh - 80px); }
 .hud{ position:relative; z-index:150; }
+.howto:not([hidden]){ margin-left:0 !important; transform:none !important; width:auto !important; z-index:300; }
+.settings-pop{ z-index:400; }

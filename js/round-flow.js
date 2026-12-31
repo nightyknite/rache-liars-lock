@@ -1046,6 +1046,9 @@ function setTitleHud(on){
   $("hud").classList.toggle("title-mode", on);
 }
 /* 遊び方はタイトルから開ける形（初期は閉じている） */
+/* オーバーレイは祖先のtransformに影響されないようbody直下へ移す */
+document.body.appendChild($("howto"));
+document.body.appendChild($("settingsPop"));
 var howtoOpen = false;
 function renderHowtoBtn(){
   $("howtoBtn").textContent = t(howtoOpen ? "howtoBtnClose" : "howtoBtn") + (howtoOpen ? " ▴" : " ▾");
