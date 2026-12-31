@@ -1051,6 +1051,13 @@ function renderHowtoBtn(){
   $("howtoBtn").textContent = t(howtoOpen ? "howtoBtnClose" : "howtoBtn") + (howtoOpen ? " ▴" : " ▾");
   $("howtoBtn").setAttribute("aria-expanded", howtoOpen ? "true" : "false");
   $("howto").hidden = !howtoOpen;
+  if (howtoOpen && !$("howtoCloseBtn")){
+    var b = document.createElement("button");
+    b.id = "howtoCloseBtn"; b.type = "button"; b.className = "big-btn";
+    b.textContent = t("howtoBtnClose");
+    b.addEventListener("click", function(){ howtoOpen = false; sfx("back"); renderHowtoBtn(); });
+    $("howto").prepend(b);
+  }
 }
 $("howtoBtn").addEventListener("click", function(){
   howtoOpen = !howtoOpen;
