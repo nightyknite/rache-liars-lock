@@ -48,7 +48,9 @@ State lives in globals grouped by concern in `js/game-core.js` (round state, loc
 ## Images
 - Add/replace: put Base64 (no data-URI prefix) in `assets-src/<category>/<kebab-name>.b64`, register it in `assets-src/manifest.json` with `sha256_16` = first 16 hex chars of SHA-256 of the Base64 text, and reference the source path from code or `data-asset`.
 - No duplicate image data in HTML/JS. One image, one file.
-- Expressions/poses/reveals preload; ending images load lazily only when shown (spoiler care). Title images load first.
+- Expressions/poses/reveals preload (fetch + decode); ending images load lazily only when shown (spoiler care). Title images load first.
+- `setAssetImage` always records the latest request; stale async loads never overwrite newer images. On fetch failure the previous image stays and the next request retries. Asset fetches use `cache: "no-cache"` revalidation so replaced art is not served stale.
+- Legacy unreferenced files awaiting manual deletion: `js/app-1.js`, `js/app-2.js`, `js/app-3.js`, `js/assets-4.js`, `js/app-5.js`, `js/app-6.js`, `js/assets-7.js`. `tools/build.mjs` copies only an explicit whitelist, so they never ship.
 - Relative paths only, so the GitHub Pages project URL works.
 
 ## Audio
@@ -58,7 +60,8 @@ Web Audio synthesis in `js/game-core.js`. Keep composition/scheduling/SFX/volume
 `python3 -m http.server` in repo root, open `http://localhost:8000/`. (fetch of Base64 assets needs http, not file://.)
 
 ## Tests and simulation
-- `node tools/balance-test.mjs` — regression checks.
+- `node tools/balance-test.mjs` — balance regression checks.
+- `node tests/asset-loader.test.mjs` — image loading race/failure regression checks.
 - `node tools/balance-sim.mjs --help` — full balance measurement (see docs/BALANCE.md).
 - After refactors, confirm simulation results are unchanged under the same seed, syntax-check every JS file, and play QUICK + STORY start on PC and phone sizes.
 
