@@ -2256,3 +2256,16 @@
     .title-hero.title-enter .logo-mark{ animation:none; }
   }
   body.reduce-motion .title-hero.title-enter .logo-mark{ animation:none !important; }
+
+/* 低い埋め込み枠（itch.io等）でもタイトルの全ボタンが収まるよう圧縮する */
+@media (max-height:760px){
+  .title-hero{ min-height:0; height:calc(100dvh - 96px); }
+  .title-content{ padding:14px 24px; justify-content:flex-start; overflow-y:auto; }
+  .title-pill{ margin-bottom:6px; font-size:.72rem; }
+  .logo-frame{ width:min(260px,100%); }
+  .subtitle{ font-size:1.15rem; margin-top:8px; }
+  .catchcopy{ font-size:.9rem; line-height:1.5; margin-top:4px; }
+  .title-actions{ gap:8px; margin-top:12px; }
+  .title-actions .big-btn{ min-height:48px; padding:10px 12px; font-size:1.05rem; }
+  .title-actions .howto-btn, .title-actions .collection-btn{ min-height:42px; padding:8px 6px; font-size:.9rem; }
+}
