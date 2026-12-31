@@ -354,6 +354,7 @@ function renderCollection(){
     .classList.toggle("complete", count >= HONNE_TOTAL);
   $("collectionBackBtn").textContent =
     t(collectionReturnTo === "end" ? "collectionBackToEnd" : "endBackToTitle");
+  $("collectionBackTopBtn").textContent = $("collectionBackBtn").textContent;
   var grid = $("collectionGrid");
   grid.innerHTML = "";
   for (var i = 0; i < HONNE_TOTAL; i++){
@@ -446,6 +447,10 @@ $("collectionBackBtn").addEventListener("click", function(){
   sfx("back");
   closeCollection();
 });
+$("collectionBackTopBtn").addEventListener("click", function(){
+  sfx("back");
+  closeCollection();
+});
 /* ================= 記録と実績の画面 ================= */
 function renderRecordsButtons(){
   var label = t("recordsBtn");
@@ -468,6 +473,7 @@ function renderRecords(){
   $("recordsAchTitle").textContent = t("recordsAchTitle");
   $("recordsBackBtn").textContent =
     t(recordsReturnTo === "end" ? "recordsBackToEnd" : "endBackToTitle");
+  $("recordsBackTopBtn").textContent = $("recordsBackBtn").textContent;
   var statsEl = $("recordsStats");
   statsEl.innerHTML = "";
   t("recordsStats")({
@@ -592,6 +598,10 @@ $("endRecordsBtn").addEventListener("click", function(){
   openRecords("end");
 });
 $("recordsBackBtn").addEventListener("click", function(){
+  sfx("back");
+  closeRecords();
+});
+$("recordsBackTopBtn").addEventListener("click", function(){
   sfx("back");
   closeRecords();
 });
