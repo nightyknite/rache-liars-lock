@@ -1,0 +1,122 @@
+{
+  "normal": {
+    "source": "assets-src/expressions/normal.b64",
+    "output": "assets/a4146472628e33a7.webp",
+    "sha256_16": "a4146472628e33a7"
+  },
+  "laugh": {
+    "source": "assets-src/expressions/laugh.b64",
+    "output": "assets/e7a66697d8d4180d.webp",
+    "sha256_16": "e7a66697d8d4180d"
+  },
+  "pout": {
+    "source": "assets-src/expressions/pout.b64",
+    "output": "assets/7c1bc7de54e511f2.webp",
+    "sha256_16": "7c1bc7de54e511f2"
+  },
+  "shy": {
+    "source": "assets-src/expressions/shy.b64",
+    "output": "assets/0288c2fdce183067.webp",
+    "sha256_16": "0288c2fdce183067"
+  },
+  "surprise": {
+    "source": "assets-src/expressions/surprise.b64",
+    "output": "assets/020986aabf5a0e42.webp",
+    "sha256_16": "020986aabf5a0e42"
+  },
+  "sleepy": {
+    "source": "assets-src/expressions/sleepy.b64",
+    "output": "assets/a32d2934134e0aae.webp",
+    "sha256_16": "a32d2934134e0aae"
+  },
+  "cheek": {
+    "source": "assets-src/poses/cheek.b64",
+    "output": "assets/623ebcc49591aee7.webp",
+    "sha256_16": "623ebcc49591aee7"
+  },
+  "lean": {
+    "source": "assets-src/poses/lean.b64",
+    "output": "assets/39a86a84225510ad.webp",
+    "sha256_16": "39a86a84225510ad"
+  },
+  "startle": {
+    "source": "assets-src/poses/startle.b64",
+    "output": "assets/9db80c798fc2ea3a.webp",
+    "sha256_16": "9db80c798fc2ea3a"
+  },
+  "shyhair": {
+    "source": "assets-src/poses/shyhair.b64",
+    "output": "assets/cf7e46139e7ed74f.webp",
+    "sha256_16": "cf7e46139e7ed74f"
+  },
+  "right": {
+    "source": "assets-src/reveals/right.b64",
+    "output": "assets/4fd3e3877faa2505.webp",
+    "sha256_16": "4fd3e3877faa2505"
+  },
+  "left": {
+    "source": "assets-src/reveals/left.b64",
+    "output": "assets/d551c5ec3283ea9d.webp",
+    "sha256_16": "d551c5ec3283ea9d"
+  },
+  "hair": {
+    "source": "assets-src/reveals/hair.b64",
+    "output": "assets/7d76f93200c410e2.webp",
+    "sha256_16": "7d76f93200c410e2"
+  },
+  "blink": {
+    "source": "assets-src/poses/blink.b64",
+    "output": "assets/10be153b6e732268.webp",
+    "sha256_16": "10be153b6e732268"
+  },
+  "glanceLeft": {
+    "source": "assets-src/poses/glanceLeft.b64",
+    "output": "assets/63a3f3bab84fbffa.webp",
+    "sha256_16": "63a3f3bab84fbffa"
+  },
+  "glanceRight": {
+    "source": "assets-src/poses/glanceRight.b64",
+    "output": "assets/bc760b23908e3b1a.webp",
+    "sha256_16": "bc760b23908e3b1a"
+  },
+  "clear": {
+    "source": "assets-src/endings/clear.b64",
+    "output": "assets/36abc487380c0962.webp",
+    "sha256_16": "36abc487380c0962"
+  },
+  "bad": {
+    "source": "assets-src/endings/bad.b64",
+    "output": "assets/91f25f524e9641d7.webp",
+    "sha256_16": "91f25f524e9641d7"
+  },
+  "story-normal": {
+    "source": "assets-src/endings/story-normal.b64",
+    "output": "assets/81c2a3532940546a.webp",
+    "sha256_16": "81c2a3532940546a"
+  },
+  "story-friend": {
+    "source": "assets-src/endings/story-friend.b64",
+    "output": "assets/61b61b9a1cc4e1c4.webp",
+    "sha256_16": "61b61b9a1cc4e1c4"
+  },
+  "story-true": {
+    "source": "assets-src/endings/story-true.b64",
+    "output": "assets/8f0419d272dc9d9b.webp",
+    "sha256_16": "8f0419d272dc9d9b"
+  },
+  "story-bad": {
+    "source": "assets-src/endings/story-bad.b64",
+    "output": "assets/c7e747ba27efc28d.webp",
+    "sha256_16": "c7e747ba27efc28d"
+  },
+  "title-keyvisual": {
+    "source": "assets-src/title/title-keyvisual.b64",
+    "output": "assets/862b3918cc2d1b1f.webp",
+    "sha256_16": "862b3918cc2d1b1f"
+  },
+  "logo": {
+    "source": "assets-src/title/logo.b64",
+    "output": "assets/21d5ccba8a3be4d0.webp",
+    "sha256_16": "21d5ccba8a3be4d0"
+  }
+}
