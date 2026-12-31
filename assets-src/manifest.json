@@ -101,8 +101,8 @@
   },
   "story-true": {
     "source": "assets-src/endings/story-true.b64",
-    "output": "assets/8f0419d272dc9d9b.webp",
-    "sha256_16": "8f0419d272dc9d9b"
+    "output": "assets/58389e82128fde1a.webp",
+    "sha256_16": "58389e82128fde1a"
   },
   "story-bad": {
     "source": "assets-src/endings/story-bad.b64",
