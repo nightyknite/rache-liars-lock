@@ -30,6 +30,32 @@ var GENERATED_PARTS = {
         1: ["……少しは分かった？", "あんたの読み、聞かせて。"],
         2: ["……あたしのこと、分かってきた？", "信じてくれるなら、嬉しいけど。"]
       }
+    },
+    provoke: {
+      open: ["……は？", "……なに。", "……ふうん。"],
+      mid: {
+        careless: ["煽っても無駄だよ。", "余裕、崩れてないけど。"],
+        guarded: ["挑発に乗ると思った？", "そんな手、通用しない。"],
+        clingy: ["意地悪。……でも嫌いじゃない。", "もっと構ってくれてもいいのに。"]
+      },
+      close: {
+        0: ["……で、それだけ？", "次、どうするの。"],
+        1: ["……少しは効いたかも。", "あんた、意外と意地悪だね。"],
+        2: ["……あんたに煽られるの、悪くない。", "もっと本気で来なよ。"]
+      }
+    },
+    ask: {
+      open: ["……ん。", "……答えるけど。", "……聞きたいの。"],
+      mid: {
+        careless: ["素直に答えると思う？", "嘘か本当かは、あんた次第。"],
+        guarded: ["答えは保証しないよ。", "疑うなら、疑いな。"],
+        clingy: ["あたしの言葉、信じてくれる？", "嘘ついたら、嫌いになる？"]
+      },
+      close: {
+        0: ["……信じるかどうかは自由。", "で、どう読むの。"],
+        1: ["……少しは信じてほしいけど。", "あんたの判断、見せて。"],
+        2: ["……あんたには、嘘つきたくないな。", "信じてくれたら、嬉しい。"]
+      }
     }
   },
   en: {
@@ -57,6 +83,32 @@ var GENERATED_PARTS = {
         0: ["...So, what now?", "Got your answer?"],
         1: ["...Figure anything out?", "Let me hear your read."],
         2: ["...Starting to understand me?", "I'd be happy if you trusted me."]
+      }
+    },
+    provoke: {
+      open: ["...Huh?", "...What.", "...Hmm."],
+      mid: {
+        careless: ["Provoking me won't work.", "I'm still perfectly calm."],
+        guarded: ["Did you think I'd take the bait?", "That trick won't work on me."],
+        clingy: ["Meanie. ...I don't hate it, though.", "You could pay me more attention, you know."]
+      },
+      close: {
+        0: ["...Is that all?", "So, what's next?"],
+        1: ["...That might have worked a little.", "You're meaner than you look."],
+        2: ["...Being teased by you isn't so bad.", "Come at me for real."]
+      }
+    },
+    ask: {
+      open: ["...Mm.", "...I'll answer, but.", "...You want to ask."],
+      mid: {
+        careless: ["Think I'll answer honestly?", "True or lie is up to you."],
+        guarded: ["No guarantees on my answer.", "Doubt me if you want."],
+        clingy: ["Will you believe my words?", "Would you hate me if I lied?"]
+      },
+      close: {
+        0: ["...Believe it or not, your choice.", "So, how do you read it?"],
+        1: ["...I wish you'd trust me a little.", "Show me your judgment."],
+        2: ["...I don't want to lie to you.", "I'd be happy if you believed me."]
       }
     }
   }

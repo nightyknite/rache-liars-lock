@@ -453,11 +453,13 @@ askBtn.addEventListener("click", async function(){
   var askFatigue = !tutorial && fatigue > 0 && Math.random() < 0.6;
   var askFatigueIdx = askFatigue
     ? pickBagIndex("askFatigue", D.askFatigueLines.length) : 0;
+  var generatedAsk = Math.random() < 0.3 ? generateLine("ask") : null;
   await speak(function(){
     return D.askGestures[gestureIdx] +
       (askFatigue ? D.askFatigueLines[askFatigueIdx] : "") +
       fillSpot(D.askAnswers[claim][lineIdx], spot) +
-      (moodRead.isNew ? "\n" + t("askMoodLine")(moodPairText(moodRead.pair)) : "");
+      (moodRead.isNew ? "\n" + t("askMoodLine")(moodPairText(moodRead.pair)) : "") +
+      (generatedAsk ? "\n" + generatedAsk : "");
   }, { expr: "normal", waitClick: true });
   actionGuide(function(){ return t("guideAsk"); });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("ask");
@@ -495,11 +497,13 @@ provokeBtn.addEventListener("click", async function(){
     var slipIdx = pickBagIndex("provokeSlip", D.provokeSlips.length);
     var provokeGestureIdx = typeof spotGestureIndex === "function"
       ? spotGestureIndex("provoke", spot) : -1;
+    var generatedProvoke = Math.random() < 0.3 ? generateLine("provoke") : null;
     await speak(function(){
       return (provokeGestureIdx >= 0
         ? spotGestureText("provoke", spot, provokeGestureIdx) : "") +
         D.provokeLeads[leadIdx] +
-        fillSpot(D.provokeSlips[slipIdx], spot);
+        fillSpot(D.provokeSlips[slipIdx], spot) +
+        (generatedProvoke ? "\n" + generatedProvoke : "");
     }, { expr: "lean", waitClick: true, actCls: "act-close" });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("provoke");
     if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("provoke");
