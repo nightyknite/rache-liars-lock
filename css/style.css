@@ -2295,4 +2295,10 @@
 
 /* 通しプレイ確認で見つかった重なり対策 */
 .clue-list{ max-height:38vh; overflow-y:auto; overscroll-behavior:contain; }
-.dialogue-box{ position:relative; z-index:5; }
+.dialogue{ position:relative; z-index:5; }
+
+/* 横画面・低い画面ではステージを潰さずスクロールを許可する */
+@media (max-height:500px){
+  .stage-box{ min-height:240px; }
+  body{ overflow-y:auto; }
+}

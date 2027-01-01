@@ -1647,7 +1647,7 @@ function scheduleBlink(){
     var closedMs = mood === "careless" ? 230 : mood === "guarded" ? 110 : 150;
     setAssetImage(poseImg, PRESENCE_IMAGES.blink);
     setTimeout(function(){
-      if (revealPose || poseImg.getAttribute("src") !== PRESENCE_IMAGES.blink) return;
+      if (revealPose || poseImg.dataset.assetPath !== PRESENCE_IMAGES.blink) return;
       setAssetImage(poseImg, back);
       if (mood !== "guarded" && Math.random() < 0.18){
         setTimeout(function(){
@@ -1655,7 +1655,7 @@ function scheduleBlink(){
               currentExpression !== "sleepy") return;
           setAssetImage(poseImg, PRESENCE_IMAGES.blink);
           setTimeout(function(){
-            if (!revealPose && poseImg.getAttribute("src") === PRESENCE_IMAGES.blink){
+            if (!revealPose && poseImg.dataset.assetPath === PRESENCE_IMAGES.blink){
               setAssetImage(poseImg, EXPR_IMAGES[currentExpression]);
             }
           }, closedMs);
@@ -1678,7 +1678,7 @@ setInterval(function(){
     var idx = pickBagIndex("relBored." + rel, lines.length);
     var boredExpr = rel === 0 ? "cheek" : rel === 1 ? "lean" : "shyhair";
     var generated = Math.random() < 0.5 ? generateLine("idle") : null;
-    speak(function(){ return generated || D.relBoredLines[rel][idx]; },
+    speak(function(){ return generated ? generated() : D.relBoredLines[rel][idx]; },
       { expr: boredExpr, blush: rel >= 2 ? 1 : 0 }).then(function(){
         if (!busy && !resolved) setExpression(moodExpression());
         setActing(null, 0);

@@ -114,10 +114,21 @@ var GENERATED_PARTS = {
   }
 };
 function generateLine(context){
-  var parts = GENERATED_PARTS[lang] && GENERATED_PARTS[lang][context];
-  if (!parts) return null;
+  var base = GENERATED_PARTS[lang] && GENERATED_PARTS[lang][context];
+  if (!base || !base.mid[mood]) return null;
   var rel = Math.min(2, typeof stage === "function" ? stage() : 0);
-  var mid = parts.mid[mood] || parts.mid.careless;
-  var sep = lang === "en" ? " " : "";
-  return pick(parts.open) + sep + pick(mid) + "\n" + pick(parts.close[rel]);
+  var pickIdx = function(arr){ return Math.floor(Math.random() * arr.length); };
+  var openIdx = pickIdx(base.open);
+  var midIdx = pickIdx(base.mid[mood]);
+  var closeIdx = pickIdx(base.close[rel]);
+  var fixedMood = mood;
+  /* 言語切替時は同じ部品番号で再構築し、再抽選しない */
+  return function(){
+    var parts = GENERATED_PARTS[lang] && GENERATED_PARTS[lang][context];
+    if (!parts || !parts.mid[fixedMood]) return "";
+    var sep = lang === "en" ? " " : "";
+    return parts.open[Math.min(openIdx, parts.open.length - 1)] + sep +
+      parts.mid[fixedMood][Math.min(midIdx, parts.mid[fixedMood].length - 1)] + "\n" +
+      parts.close[rel][Math.min(closeIdx, parts.close[rel].length - 1)];
+  };
 }

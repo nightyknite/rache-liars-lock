@@ -12,10 +12,12 @@ function loadAsset(path){
   assetPending[path] = fetch(path, { cache: "no-cache" })
     .then(function(r){ if (!r.ok) throw new Error("asset load failed: " + path); return r.text(); })
     .then(function(b64){
-      var uri = "data:image/webp;base64," + b64.trim();
+      var clean = b64.trim();
+      if (!clean || !/^[A-Za-z0-9+/=\s]+$/.test(clean)) throw new Error("invalid asset: " + path);
+      var uri = "data:image/webp;base64," + clean;
       var im = new Image();
       im.src = uri;
-      var decoded = im.decode ? im.decode().catch(function(){}) : Promise.resolve();
+      var decoded = im.decode ? im.decode() : Promise.resolve();
       return decoded.then(function(){
         assetCache[path] = uri;
         delete assetPending[path];

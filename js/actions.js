@@ -459,7 +459,7 @@ askBtn.addEventListener("click", async function(){
       (askFatigue ? D.askFatigueLines[askFatigueIdx] : "") +
       fillSpot(D.askAnswers[claim][lineIdx], spot) +
       (moodRead.isNew ? "\n" + t("askMoodLine")(moodPairText(moodRead.pair)) : "") +
-      (generatedAsk ? "\n" + generatedAsk : "");
+      (generatedAsk ? "\n" + generatedAsk() : "");
   }, { expr: "normal", waitClick: true });
   actionGuide(function(){ return t("guideAsk"); });
   if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("ask");
@@ -503,7 +503,7 @@ provokeBtn.addEventListener("click", async function(){
         ? spotGestureText("provoke", spot, provokeGestureIdx) : "") +
         D.provokeLeads[leadIdx] +
         fillSpot(D.provokeSlips[slipIdx], spot) +
-        (generatedProvoke ? "\n" + generatedProvoke : "");
+        (generatedProvoke ? "\n" + generatedProvoke() : "");
     }, { expr: "lean", waitClick: true, actCls: "act-close" });
     if (typeof maybeStoryActionReaction === "function") await maybeStoryActionReaction("provoke");
     if (typeof maybeAdaptWarning === "function") await maybeAdaptWarning("provoke");
