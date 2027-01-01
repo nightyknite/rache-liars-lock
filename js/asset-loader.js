@@ -46,7 +46,16 @@ function setAssetImage(img, path){
     return;
   }
   loadAsset(path).then(function(uri){
-    if (uri && img.dataset.assetPath === path) img.src = uri;
+    if (uri && img.dataset.assetPath === path){ img.src = uri; return; }
+    if (!uri && img.dataset.assetPath === path){
+      /* スマホ等で一度失敗しても、少し置いて再取得する */
+      setTimeout(function(){
+        if (img.dataset.assetPath !== path) return;
+        loadAsset(path).then(function(uri2){
+          if (uri2 && img.dataset.assetPath === path) img.src = uri2;
+        });
+      }, 600);
+    }
   });
 }
 
