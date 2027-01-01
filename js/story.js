@@ -1166,10 +1166,12 @@ async function speakLines(lines, autoMs){
     var idx = i;
     await speak(function(){
       var day = storyDayData(storyDay);
-      var src = lines === day.intro ? day.intro
-        : lines === day.win ? day.win
-        : lines === day.lose ? day.lose
-        : lines === day.loseRetry ? day.loseRetry : lines;
+      var jaDay = STORY_DAYS.ja[Math.min(Math.max(storyDay, 1), 7) - 1];
+      var enDay = STORY_DAYS.en[Math.min(Math.max(storyDay, 1), 7) - 1];
+      var src = (lines === jaDay.intro || lines === enDay.intro) ? day.intro
+        : (lines === jaDay.win || lines === enDay.win) ? day.win
+        : (lines === jaDay.lose || lines === enDay.lose) ? day.lose
+        : (lines === jaDay.loseRetry || lines === enDay.loseRetry) ? day.loseRetry : lines;
       return src[Math.min(idx, src.length - 1)].text;
     }, { expr: storyDialogueExpr(lines[idx].expr), waitClick: true,
          autoMs: autoMs == null ? 0 : autoMs,
