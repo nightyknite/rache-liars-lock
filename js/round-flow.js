@@ -355,6 +355,18 @@ function renderCollection(){
   $("collectionBackBtn").textContent =
     t(collectionReturnTo === "end" ? "collectionBackToEnd" : "endBackToTitle");
   $("collectionBackTopBtn").textContent = $("collectionBackBtn").textContent;
+  $("endingGalleryTitle").textContent = lang === "en" ? "Endings" : "エンディング";
+  var gallery = $("endingGallery"); gallery.innerHTML = "";
+  ["story-normal","story-friend","story-bad","story-true","clear","bad"].forEach(function(id){
+    var unlocked = typeof memoryData !== "undefined" && memoryData.endings.indexOf(id) >= 0;
+    var fig = document.createElement("figure");
+    fig.className = unlocked ? "" : "locked";
+    var im = document.createElement("img"); im.alt = "";
+    if (unlocked) setAssetImage(im, END_IMAGES[id]);
+    var cap = document.createElement("figcaption");
+    cap.textContent = unlocked ? id.replace("story-","").toUpperCase() + " END" : "？？？";
+    fig.appendChild(im); fig.appendChild(cap); gallery.appendChild(fig);
+  });
   var grid = $("collectionGrid");
   grid.innerHTML = "";
   for (var i = 0; i < HONNE_TOTAL; i++){

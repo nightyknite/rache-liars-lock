@@ -2302,3 +2302,9 @@
   body.game-mode, body.opening-mode{ overflow-y:auto; height:auto; min-height:100dvh; }
   .stage-box{ width:min(560px,92vw); min-width:min(420px,92vw); min-height:240px; }
 }
+
+.ending-gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:960px; margin:12px auto 24px; }
+.ending-gallery figure{ margin:0; }
+.ending-gallery img{ width:100%; aspect-ratio:16/9; object-fit:cover; border:3px solid #000; border-radius:14px; display:block; background:#7d5aa8; }
+.ending-gallery figcaption{ text-align:center; font-weight:700; margin-top:6px; }
+.ending-gallery .locked img{ filter:brightness(.25) saturate(.4); }
