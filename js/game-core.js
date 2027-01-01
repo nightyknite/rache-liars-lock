@@ -2047,7 +2047,7 @@ function buildSpots(){
   }
 }
 function selectSpot(i){
-  if (busy || resolved || !started || choicePending) return;
+  if (busy || resolved || !started || choicePending || calloutPicking) return;
   if (selected !== i && typeof memoryOnSelectSpot === "function") memoryOnSelectSpot(i);
   selected = i;
   sfx("select", { variant: i });
@@ -2061,7 +2061,7 @@ function selectSpot(i){
 }
 var actTipData = {};
 function updateButtons(){
-  var canAct = started && !busy && !resolved && actionsLeft > 0 && !choicePending;
+  var canAct = started && !busy && !resolved && actionsLeft > 0 && !choicePending && !calloutPicking;
   /* ボタンには名前＋アイコンだけ。押せない理由だけ短く常時表示し、
      説明は「？」のツールチップへ回す（段階的開示） */
   var showReason = started && !busy && !resolved && !choicePending;

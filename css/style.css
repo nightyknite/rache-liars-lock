@@ -2299,6 +2299,6 @@
 
 /* 横画面・低い画面ではステージを潰さずスクロールを許可する */
 @media (max-height:500px){
-  .stage-box{ min-height:240px; }
-  body{ overflow-y:auto; }
+  body.game-mode, body.opening-mode{ overflow-y:auto; height:auto; min-height:100dvh; }
+  .stage-box{ width:min(560px,92vw); min-width:min(420px,92vw); min-height:240px; }
 }
