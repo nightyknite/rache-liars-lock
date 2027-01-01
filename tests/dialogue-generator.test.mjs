@@ -18,3 +18,7 @@ for(const f of ['js/actions.js','js/game-core.js']){
     throw new Error('generated line not invoked in '+f);
 }
 console.log('call-site checks passed');
+const core=fs2.readFileSync('js/game-core.js','utf8');
+if(!/b\.disabled = busy \|\| resolved \|\| choicePending \|\| calloutPicking/.test(core)) throw new Error('spot disable overwritten');
+if(/dialogueOpts\.waitClick\)\{\s*waitResolver = null/.test(core)) throw new Error('refresh skips non-waitClick completion');
+console.log('regression checks passed');

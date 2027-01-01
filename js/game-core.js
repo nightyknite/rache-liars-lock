@@ -1863,7 +1863,7 @@ function refreshDialogue(){
   dialogueText.textContent = fullText;
   dialogueText.scrollTop = 0;
   clearAutoAdvance();
-  if ((wasTyping || waitResolver) && dialogueOpts && dialogueOpts.waitClick){
+  if (wasTyping || waitResolver){
     waitResolver = null;
     afterDialoguePage();
   }
@@ -2114,11 +2114,10 @@ function updateButtons(){
   if (busy || resolved || choicePending) hideActTip();
   else refreshActTip();
   openBtn.disabled = !started || busy || resolved || selected < 0 || choicePending || calloutPicking;
-  for (var si = 0; si < 3; si++) $("spot" + si).disabled = calloutPicking;
   openBtn.textContent = selected < 0 ? t("chooseSpot") : t("spotOpen")[selected];
   for (var j = 0; j < 3; j++){
     var b = $("spot" + j);
-    if (b) b.disabled = busy || resolved || choicePending;
+    if (b) b.disabled = busy || resolved || choicePending || calloutPicking;
   }
   updateHUD();
   updateTutorialHighlight();
