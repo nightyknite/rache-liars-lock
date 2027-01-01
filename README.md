@@ -4,7 +4,7 @@
 
 **[ブラウザで遊ぶ](https://nightyknite.github.io/rache-liars-lock/)**（PC・スマートフォン対応、インストール不要、ゲーム内で日本語／英語切り替え可能）
 
-[English README](README.en.md)
+[English README](README.en.md)　/　[itch.ioで遊ぶ](https://nightyknite.itch.io/rache-liars-lock)
 
 ![RACHE：LIAR'S LOCK タイトル画面](docs/screenshot-title.svg)
 

@@ -4,7 +4,7 @@ A face-to-face psychological browser game against RACHE, a dark-punk girl. She h
 
 **[Play in your browser](https://nightyknite.github.io/rache-liars-lock/)** (PC and mobile, no install needed — Japanese / English toggle in game)
 
-[日本語版 README](README.md)
+[日本語版 README](README.md)　/　[Play on itch.io](https://nightyknite.itch.io/rache-liars-lock)
 
 ![RACHE: LIAR'S LOCK title screen](docs/screenshot-title.svg)
 
