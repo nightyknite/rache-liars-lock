@@ -1862,13 +1862,10 @@ function refreshDialogue(){
   fullText = dialoguePages[dialoguePageIndex] || "";
   dialogueText.textContent = fullText;
   dialogueText.scrollTop = 0;
-  if (wasTyping) afterDialoguePage();
-  else if (waitResolver){
-    var last = dialoguePageIndex >= dialoguePages.length - 1;
-    nextHint.textContent = last ? t("nextHint")
-      : t("nextHint") + " " + (dialoguePageIndex + 1) + "/" + dialoguePages.length;
-    nextHint.classList.remove("typing-hint");
-    nextHint.style.visibility = "visible";
+  clearAutoAdvance();
+  if ((wasTyping || waitResolver) && dialogueOpts && dialogueOpts.waitClick){
+    waitResolver = null;
+    afterDialoguePage();
   }
 }
 function advanceDialogue(fromUser){
@@ -2116,7 +2113,8 @@ function updateButtons(){
   }
   if (busy || resolved || choicePending) hideActTip();
   else refreshActTip();
-  openBtn.disabled = !started || busy || resolved || selected < 0 || choicePending;
+  openBtn.disabled = !started || busy || resolved || selected < 0 || choicePending || calloutPicking;
+  for (var si = 0; si < 3; si++) $("spot" + si).disabled = calloutPicking;
   openBtn.textContent = selected < 0 ? t("chooseSpot") : t("spotOpen")[selected];
   for (var j = 0; j < 3; j++){
     var b = $("spot" + j);
