@@ -2300,7 +2300,10 @@
 /* 横画面・低い画面ではステージを潰さずスクロールを許可する */
 @media (max-height:500px){
   body.game-mode, body.opening-mode{ overflow-y:auto; height:auto; min-height:100dvh; }
-  .stage-box{ width:min(560px,92vw); min-width:min(420px,92vw); min-height:240px; }
+  body.game-mode .wrap, body.opening-mode .wrap{ height:auto; min-height:100dvh; }
+  .game-layout{ height:auto; }
+  .stage{ min-height:300px; }
+  .stage-box{ width:min(520px,92vw); min-width:min(360px,92vw); min-height:270px; }
 }
 
 .ending-gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:960px; margin:12px auto 24px; }
