@@ -1586,7 +1586,7 @@
     #endScreen{ padding-top:8px; }
     #endScreen.show{ display:flex; flex-direction:column; }
     .end-frame{ order:1; }
-    .end-frame img{ height:min(56.25vw, 33dvh); aspect-ratio:auto; }
+    .end-frame{ flex-shrink:0; } .end-frame img{ height:auto; aspect-ratio:16/9; object-fit:contain; }
     .end-locks{ top:10px; left:10px; font-size:.82rem; padding:2px 12px; }
     .end-title{ order:2; font-size:1.32rem; margin:12px 0 0; }
     .end-dialogue{ order:3; width:100%; margin:18px 0 0; padding:16px 14px 12px; }
