@@ -2311,3 +2311,7 @@
 .ending-gallery img{ width:100%; aspect-ratio:16/9; object-fit:cover; border:3px solid #000; border-radius:14px; display:block; background:#7d5aa8; }
 .ending-gallery figcaption{ text-align:center; font-weight:700; margin-top:6px; }
 .ending-gallery .locked img{ filter:brightness(.25) saturate(.4); }
+
+/* itch.io埋め込みでもエンド画像が画面を占有しすぎない */
+.end-frame{ max-width:min(880px,100%); margin:0 auto; flex-shrink:0; }
+.end-frame img{ max-height:52dvh; object-fit:contain; }

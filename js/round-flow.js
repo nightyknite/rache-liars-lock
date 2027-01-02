@@ -676,6 +676,7 @@ function showEndScreen(state){
 }
 function renderEndScreen(){
   if (!endState) return;
+  $("endScreen").scrollTop = 0;
   var storyEnding = endState.type.indexOf("story-") === 0;
   var clear = endState.type === "clear" ||
     (storyEnding && endState.type !== "story-bad");
